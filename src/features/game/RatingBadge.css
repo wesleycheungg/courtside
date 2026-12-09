@@ -1,0 +1,156 @@
+.rating {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  /* Fixed width so the column is a straight edge of pills rather than one
+     that jitters between "6.5" and "10.0". */
+  min-width: 2.75rem;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  color: var(--color-rating-figure);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.rating--below {
+  background-color: var(--color-rating-below);
+}
+
+.rating--par {
+  background-color: var(--color-rating-par);
+}
+
+.rating--best {
+  background-color: var(--color-rating-best);
+}
+
+/* Optical nudge: the glyph's visual centre sits above its box's centre. */
+.rating__star {
+  margin-top: -1px;
+}
+
+/* ── the explainer ────────────────────────────────────────────────────────── */
+
+/*
+ * Wraps the table's scroll container rather than sitting inside it: an
+ * `overflow-x: auto` box clips both axes, so a panel rendered within it would
+ * be cut off. This is what the panel is positioned against.
+ */
+.rating-info {
+  position: relative;
+}
+
+.rating-info__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: inherit;
+  font: inherit;
+}
+
+.rating-info__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+  font-size: 0.5625rem;
+  font-weight: var(--weight-bold);
+  line-height: 1;
+}
+
+.rating-info__trigger[aria-expanded='true'] {
+  color: var(--color-text);
+}
+
+.rating-info__panel {
+  position: absolute;
+  /* Clears the header row the trigger sits in, so the panel hangs from the
+     RTG column rather than covering it. One row of `.box-score th`: text at
+     --text-sm plus --space-3 above and below. */
+  top: 2.6rem;
+  /* Opens leftward: RTG is the last column, so a panel anchored to its left
+     edge would hang off a phone screen. */
+  right: 0;
+  z-index: 1;
+  width: min(16rem, 100%);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-raised);
+  color: var(--color-text);
+  text-align: left;
+  white-space: normal;
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-regular);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 40%);
+}
+
+.rating-info__title {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.rating-info__body {
+  margin-bottom: var(--space-3);
+  color: var(--color-muted);
+  line-height: 1.5;
+}
+
+.rating-info__formula {
+  display: block;
+  margin-bottom: var(--space-3);
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-muted);
+  font-size: 0.6875rem;
+  line-height: 1.6;
+  /* The formula is the one thing here that may need to scroll on a narrow
+     phone; the page itself never does. */
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.rating-info__bands {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.rating-info__band {
+  display: flex;
+  /* Top-aligned, not centred: a band whose label wraps to two lines would
+     otherwise float its dot into the gap between them. */
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--color-muted);
+  line-height: 1.5;
+}
+
+.rating-info__swatch {
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  /* Centres the dot on the first line of the label. */
+  margin-top: 0.3125rem;
+  border-radius: var(--radius-pill);
+}
+
+.rating-info__swatch--below {
+  background-color: var(--color-rating-below);
+}
+
+.rating-info__swatch--par {
+  background-color: var(--color-rating-par);
+}
+
+.rating-info__swatch--best {
+  background-color: var(--color-rating-best);
+}

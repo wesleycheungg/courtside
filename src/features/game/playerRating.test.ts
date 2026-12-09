@@ -189,7 +189,12 @@ describe('calculatePlayerRating', () => {
   });
 
   it('rewards points, rebounds, assists, steals and blocks', () => {
-    const base = line({ minutes: 25, points: 10, fieldGoalsMade: 4, fieldGoalsAttempted: 9 });
+    const base = line({
+      minutes: 25,
+      points: 10,
+      fieldGoalsMade: 4,
+      fieldGoalsAttempted: 9,
+    });
     const rating = calculatePlayerRating(base);
 
     for (const better of [
@@ -204,7 +209,12 @@ describe('calculatePlayerRating', () => {
   });
 
   it('penalises turnovers and missed shots', () => {
-    const base = line({ minutes: 25, points: 10, fieldGoalsMade: 4, fieldGoalsAttempted: 9 });
+    const base = line({
+      minutes: 25,
+      points: 10,
+      fieldGoalsMade: 4,
+      fieldGoalsAttempted: 9,
+    });
     const rating = calculatePlayerRating(base);
 
     for (const worse of [
@@ -221,8 +231,21 @@ describe('calculatePlayerRating', () => {
    * silly — that can leave the scale or pile up on a boundary.
    */
   it.each([
-    ['a 100-point game', line({ minutes: 48, points: 100, fieldGoalsMade: 40, fieldGoalsAttempted: 50 })],
-    ['every stat enormous', line({ minutes: 48, points: 500, rebounds: 99, assists: 99, steals: 99, blocks: 99 })],
+    [
+      'a 100-point game',
+      line({ minutes: 48, points: 100, fieldGoalsMade: 40, fieldGoalsAttempted: 50 }),
+    ],
+    [
+      'every stat enormous',
+      line({
+        minutes: 48,
+        points: 500,
+        rebounds: 99,
+        assists: 99,
+        steals: 99,
+        blocks: 99,
+      }),
+    ],
     ['nothing but turnovers', line({ minutes: 48, turnovers: 60 })],
     ['nothing but missed shots', line({ minutes: 48, fieldGoalsAttempted: 99 })],
   ])('keeps %s inside the scale', (_label, stats) => {
@@ -234,7 +257,14 @@ describe('calculatePlayerRating', () => {
 
   it('reports one decimal place, never a long float', () => {
     const rating = calculatePlayerRating(
-      line({ minutes: 23.7, points: 13, rebounds: 7, assists: 4, fieldGoalsMade: 5, fieldGoalsAttempted: 12 }),
+      line({
+        minutes: 23.7,
+        points: 13,
+        rebounds: 7,
+        assists: 4,
+        fieldGoalsMade: 5,
+        fieldGoalsAttempted: 12,
+      }),
     );
 
     expect(rating * 10).toBe(Math.round(rating * 10));
