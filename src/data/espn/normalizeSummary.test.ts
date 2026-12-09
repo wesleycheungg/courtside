@@ -97,9 +97,42 @@ describe('normalizePlayerGroup', () => {
         assists: 5,
         fieldGoalsMade: 10,
         fieldGoalsAttempted: 19,
+        // Columns this group does not carry, zeroed: a counting stat the
+        // summary leaves out is not a stat we can report as anything else.
+        freeThrowsMade: 0,
+        freeThrowsAttempted: 0,
+        steals: 0,
+        blocks: 0,
+        turnovers: 0,
         plusMinus: -4,
       },
     ]);
+  });
+
+  /** The columns the player rating needs, which ESPN sends in this order. */
+  it('reads free throws, steals, blocks and turnovers by label too', () => {
+    const group = {
+      team: { id: '1', abbreviation: 'BOS', displayName: 'Boston Celtics' },
+      statistics: [
+        {
+          labels: ['MIN', 'PTS', 'FG', 'FT', 'REB', 'AST', 'TO', 'STL', 'BLK'],
+          athletes: [
+            {
+              athlete: { id: '9', displayName: 'Test Player' },
+              stats: ['34', '28', '10-19', '6-7', '9', '5', '3', '2', '1'],
+            },
+          ],
+        },
+      ],
+    };
+
+    expect(normalizePlayerGroup(group)[0]).toMatchObject({
+      freeThrowsMade: 6,
+      freeThrowsAttempted: 7,
+      steals: 2,
+      blocks: 1,
+      turnovers: 3,
+    });
   });
 
   it('drops players who did not appear', () => {
