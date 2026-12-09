@@ -153,6 +153,91 @@ test.describe('game detail', () => {
     await expect(detail.jersey(detail.boxScoreRow('J. Brunson'))).toHaveText('11');
   });
 
+  test('a finished box score rates every player @smoke', async ({ page }) => {
+    const detail = new GameDetailPage(page);
+    await detail.goto(FINAL_GAME, { tab: 'boxscore' });
+
+    await expect(page.getByRole('columnheader', { name: /RTG/ })).toBeVisible();
+    await expect(detail.rating(detail.boxScoreRow('S. Gilgeous-Alexander'))).toHaveText(
+      /9\.5/,
+    );
+
+    // A pill on every row, each leading with a number on the scale. Only the
+    // leading number is matched: the starred pill also carries the text that
+    // tells a screen reader what the star means.
+    const ratings = await detail.rating(detail.boxScoreRows()).allInnerTexts();
+    expect(ratings).toHaveLength(await detail.boxScoreRows().count());
+    expect(ratings.every((value) => /^\d+\.\d\b/.test(value.trim()))).toBe(true);
+  });
+
+  test('the rating column stays visible as the stats scroll @regression', async ({
+    page,
+  }) => {
+    const detail = new GameDetailPage(page);
+    await detail.goto(FINAL_GAME, { tab: 'boxscore' });
+
+    const pill = detail.rating(detail.boxScoreRow('S. Gilgeous-Alexander'));
+    await expect(pill).toBeInViewport();
+
+    // Scroll the table to its far right; the pinned column must not move away.
+    await page
+      .locator('.panel__scroll')
+      .first()
+      .evaluate((node) => node.scrollTo({ left: node.scrollWidth }));
+
+    await expect(pill).toBeInViewport();
+  });
+
+  test('exactly one player in the game is starred @regression', async ({ page }) => {
+    const detail = new GameDetailPage(page);
+    await detail.goto(FINAL_GAME, { tab: 'boxscore' });
+
+    // OKC's Gilgeous-Alexander is the best in this fixture, so the away side
+    // carries no star at all — the award is the game's, not each team's.
+    await expect(detail.playerOfTheGame()).toHaveCount(1);
+    await expect(detail.playerOfTheGame()).toContainText('9.5');
+
+    await detail.teamChip('GSW').click();
+    await expect(detail.playerOfTheGame()).toHaveCount(0);
+  });
+
+  test('a live box score rates every player @regression', async ({ page }) => {
+    const detail = new GameDetailPage(page);
+    await detail.goto(SIM_GAME, { tab: 'boxscore', simTime: simTime.thirdQuarter });
+
+    await expect(detail.rating(detail.boxScoreRow('J. Tatum'))).toHaveText(/8\.8/);
+    // Under five minutes nobody is on this fixture, so no row dashes out.
+    await expect(detail.rating(detail.boxScoreRows())).toHaveCount(
+      await detail.boxScoreRows().count(),
+    );
+  });
+
+  test('the rating header explains itself and closes again @regression', async ({
+    page,
+  }) => {
+    const detail = new GameDetailPage(page);
+    await detail.goto(FINAL_GAME, { tab: 'boxscore' });
+
+    await expect(detail.ratingInfoPanel()).toBeHidden();
+
+    await detail.ratingInfoTrigger().click();
+    await expect(detail.ratingInfoPanel()).toBeVisible();
+    await expect(detail.ratingInfoPanel()).toContainText('Game Score');
+    await expect(detail.ratingInfoPanel()).toContainText('Under 5 minutes');
+
+    // The panel escapes the table's scroll container rather than being
+    // clipped by it: its last line can be reached, which is the thing an
+    // `overflow-x: auto` ancestor would have made impossible. On a phone the
+    // panel is taller than the fold, so reaching it means scrolling.
+    const lastBand = detail.ratingInfoPanel().getByText(/player of the game/);
+    await lastBand.scrollIntoViewIfNeeded();
+    await expect(lastBand).toBeInViewport();
+
+    await page.keyboard.press('Escape');
+    await expect(detail.ratingInfoPanel()).toBeHidden();
+    await expect(detail.ratingInfoTrigger()).toBeFocused();
+  });
+
   test('a box score row opens that player @regression', async ({ page }) => {
     const detail = new GameDetailPage(page);
     await detail.goto(SIM_GAME, { tab: 'boxscore', simTime: simTime.thirdQuarter });

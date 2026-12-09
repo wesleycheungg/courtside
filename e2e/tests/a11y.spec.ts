@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { GameDetailPage } from '../pages/GameDetailPage';
 import { GamesFeedPage } from '../pages/GamesPage';
 import { simTime } from '../support/simClock';
 
@@ -83,6 +84,27 @@ test('the open calendar has no serious or critical a11y violations @regression',
   const feed = new GamesFeedPage(page);
   await feed.goto(simTime.thirdQuarter);
   await feed.openCalendar();
+
+  const blocking = await scan(page, {
+    attach: (name, body) =>
+      void testInfo.attach(name, { body, contentType: 'application/json' }),
+  });
+
+  expect(blocking, blocking.map((v) => `${v.id}: ${v.help}`).join('\n')).toEqual([]);
+});
+
+/**
+ * Likewise the rating explainer: it is a dialog that only exists once opened,
+ * and it sits inside a table header, which is the kind of place a dialog does
+ * not usually go.
+ */
+test('the open rating explainer has no serious or critical a11y violations @regression', async ({
+  page,
+}, testInfo) => {
+  const detail = new GameDetailPage(page);
+  await detail.goto('mock-final-gsw-okc', { tab: 'boxscore' });
+  await detail.ratingInfoTrigger().click();
+  await expect(detail.ratingInfoPanel()).toBeVisible();
 
   const blocking = await scan(page, {
     attach: (name, body) =>

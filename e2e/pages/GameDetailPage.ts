@@ -88,6 +88,27 @@ export class GameDetailPage {
     return row.locator('.box-score__jersey');
   }
 
+  /** The 1–10 rating pill on a box score row. */
+  rating(row: Locator): Locator {
+    return row.locator('.rating');
+  }
+
+  /**
+   * The starred pill, of which a game has at most one. Scoped to the whole
+   * page rather than a row, so a test can assert the count across a side.
+   */
+  playerOfTheGame(): Locator {
+    return this.page.locator('.rating--best');
+  }
+
+  ratingInfoTrigger(): Locator {
+    return this.page.getByRole('button', { name: /How ratings are calculated/ });
+  }
+
+  ratingInfoPanel(): Locator {
+    return this.page.getByRole('dialog', { name: 'How ratings work' });
+  }
+
   /** Each team's quarter values, so a test can check they sum to the total. */
   async quarterTotals(): Promise<{ label: string; cells: number[]; total: number }[]> {
     return this.page.locator('.quarters tbody tr').evaluateAll((rows) =>
