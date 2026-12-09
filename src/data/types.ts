@@ -90,6 +90,18 @@ export interface PlayerStatLine {
   assists: number;
   fieldGoalsMade: number;
   fieldGoalsAttempted: number;
+  /**
+   * The remaining counting stats, carried so the player rating can be computed
+   * from a stat line alone. Required rather than optional: in a played box
+   * score a zero is the truth — a player who stole nothing really did steal
+   * nothing — unlike `plusMinus`, which is genuinely absent before a player
+   * appears, or a jersey the source never sent.
+   */
+  freeThrowsMade: number;
+  freeThrowsAttempted: number;
+  steals: number;
+  blocks: number;
+  turnovers: number;
   /** Absent for a player who has not appeared yet. */
   plusMinus?: number;
 }

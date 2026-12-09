@@ -244,6 +244,33 @@ catch-up as well as the new quality tooling. It is the gate where CI starts bloc
 
 ---
 
+## M9.3 — Player ratings in the box score ☑
+
+**Acceptance criteria**
+
+- ☑ Every row of a live or finished box score carries a 1.0–10.0 rating in an `RTG`
+  column, computed from that stat line alone.
+- ☑ The rating is Game Score judged against the minutes played, so a short stint is
+  neither flattered nor punished for being short. An ordinary rotation night reads about
+  6.5, a strong starter 8.5, a 40-point triple-double 9.6; those anchors are pinned by
+  tests, not described.
+- ☑ The scale is total: no stat line, however extreme, produces a number outside
+  1.0–10.0, and neither end piles up on a clamp.
+- ☑ The pill is orange below 6.0, green at or above it, and cyan with a star for the
+  best player in the game — chosen across both teams, so switching the team chip can
+  never show two stars or move the award.
+- ☑ Under five minutes the rating shows a dash rather than a number, and that player
+  cannot be player of the game.
+- ☑ The `RTG` header opens an explainer giving the formula, the scale and the bands. It
+  is dismissed by Escape, by a press outside, or by the trigger; Escape returns focus.
+- ☑ The rating column stays pinned to the right edge while the other stats scroll under
+  it, so the ninth column is never the one a reader has to go looking for.
+- ☑ Free throws, steals, blocks and turnovers are carried on `PlayerStatLine` end to end
+  and read from the ESPN summary by label, not by column position.
+- ☑ No serious or critical a11y violations on the box score or the open explainer.
+
+---
+
 ## Later
 
 Shot charts · win probability · following and alerts · other leagues (the data model and

@@ -13,9 +13,24 @@
         "homeValue": "12/31",
         "awayShare": 0.43
       },
-      { "label": "Rebounds", "awayValue": "31", "homeValue": "35", "awayShare": 0.47 },
-      { "label": "Assists", "awayValue": "19", "homeValue": "22", "awayShare": 0.46 },
-      { "label": "Turnovers", "awayValue": "9", "homeValue": "11", "awayShare": 0.45 },
+      {
+        "label": "Rebounds",
+        "awayValue": "31",
+        "homeValue": "35",
+        "awayShare": 0.47
+      },
+      {
+        "label": "Assists",
+        "awayValue": "19",
+        "homeValue": "22",
+        "awayShare": 0.46
+      },
+      {
+        "label": "Turnovers",
+        "awayValue": "9",
+        "homeValue": "11",
+        "awayShare": 0.45
+      },
       {
         "label": "Points in paint",
         "awayValue": "38",
@@ -35,7 +50,12 @@
           "rebounds": 2,
           "assists": 7,
           "fieldGoalsMade": 11,
-          "fieldGoalsAttempted": 22
+          "fieldGoalsAttempted": 22,
+          "freeThrowsMade": 6,
+          "freeThrowsAttempted": 7,
+          "steals": 1,
+          "blocks": 0,
+          "turnovers": 4
         },
         {
           "playerId": "nyk-anunoby",
@@ -47,7 +67,12 @@
           "rebounds": 6,
           "assists": 2,
           "fieldGoalsMade": 6,
-          "fieldGoalsAttempted": 12
+          "fieldGoalsAttempted": 12,
+          "freeThrowsMade": 0,
+          "freeThrowsAttempted": 0,
+          "steals": 2,
+          "blocks": 1,
+          "turnovers": 1
         },
         {
           "playerId": "nyk-towns",
@@ -59,7 +84,12 @@
           "rebounds": 11,
           "assists": 3,
           "fieldGoalsMade": 7,
-          "fieldGoalsAttempted": 15
+          "fieldGoalsAttempted": 15,
+          "freeThrowsMade": 3,
+          "freeThrowsAttempted": 4,
+          "steals": 0,
+          "blocks": 1,
+          "turnovers": 3
         },
         {
           "playerId": "nyk-bridges",
@@ -71,7 +101,12 @@
           "rebounds": 4,
           "assists": 3,
           "fieldGoalsMade": 4,
-          "fieldGoalsAttempted": 11
+          "fieldGoalsAttempted": 11,
+          "freeThrowsMade": 2,
+          "freeThrowsAttempted": 2,
+          "steals": 1,
+          "blocks": 0,
+          "turnovers": 1
         },
         {
           "playerId": "nyk-hart",
@@ -83,7 +118,12 @@
           "rebounds": 7,
           "assists": 4,
           "fieldGoalsMade": 3,
-          "fieldGoalsAttempted": 7
+          "fieldGoalsAttempted": 7,
+          "freeThrowsMade": 0,
+          "freeThrowsAttempted": 0,
+          "steals": 2,
+          "blocks": 0,
+          "turnovers": 2
         },
         {
           "playerId": "nyk-mcbride",
@@ -95,7 +135,12 @@
           "rebounds": 1,
           "assists": 0,
           "fieldGoalsMade": 1,
-          "fieldGoalsAttempted": 5
+          "fieldGoalsAttempted": 5,
+          "freeThrowsMade": 0,
+          "freeThrowsAttempted": 0,
+          "steals": 0,
+          "blocks": 0,
+          "turnovers": 1
         }
       ],
       "home": [
@@ -109,7 +154,12 @@
           "rebounds": 9,
           "assists": 5,
           "fieldGoalsMade": 10,
-          "fieldGoalsAttempted": 19
+          "fieldGoalsAttempted": 19,
+          "freeThrowsMade": 5,
+          "freeThrowsAttempted": 6,
+          "steals": 1,
+          "blocks": 1,
+          "turnovers": 3
         },
         {
           "playerId": "bos-brown",
@@ -121,7 +171,12 @@
           "rebounds": 5,
           "assists": 3,
           "fieldGoalsMade": 8,
-          "fieldGoalsAttempted": 17
+          "fieldGoalsAttempted": 17,
+          "freeThrowsMade": 3,
+          "freeThrowsAttempted": 4,
+          "steals": 2,
+          "blocks": 0,
+          "turnovers": 2
         },
         {
           "playerId": "bos-white",
@@ -133,7 +188,12 @@
           "rebounds": 3,
           "assists": 6,
           "fieldGoalsMade": 5,
-          "fieldGoalsAttempted": 11
+          "fieldGoalsAttempted": 11,
+          "freeThrowsMade": 1,
+          "freeThrowsAttempted": 2,
+          "steals": 1,
+          "blocks": 2,
+          "turnovers": 1
         },
         {
           "playerId": "bos-porzingis",
@@ -145,7 +205,12 @@
           "rebounds": 8,
           "assists": 1,
           "fieldGoalsMade": 5,
-          "fieldGoalsAttempted": 10
+          "fieldGoalsAttempted": 10,
+          "freeThrowsMade": 2,
+          "freeThrowsAttempted": 2,
+          "steals": 0,
+          "blocks": 2,
+          "turnovers": 2
         },
         {
           "playerId": "bos-holiday",
@@ -157,7 +222,12 @@
           "rebounds": 4,
           "assists": 5,
           "fieldGoalsMade": 3,
-          "fieldGoalsAttempted": 8
+          "fieldGoalsAttempted": 8,
+          "freeThrowsMade": 0,
+          "freeThrowsAttempted": 0,
+          "steals": 2,
+          "blocks": 0,
+          "turnovers": 1
         },
         {
           "playerId": "bos-pritchard",
@@ -169,7 +239,12 @@
           "rebounds": 2,
           "assists": 2,
           "fieldGoalsMade": 1,
-          "fieldGoalsAttempted": 6
+          "fieldGoalsAttempted": 6,
+          "freeThrowsMade": 0,
+          "freeThrowsAttempted": 0,
+          "steals": 0,
+          "blocks": 0,
+          "turnovers": 1
         }
       ]
     },
@@ -189,9 +264,24 @@
         "homeValue": "16/38",
         "awayShare": 0.47
       },
-      { "label": "Rebounds", "awayValue": "40", "homeValue": "46", "awayShare": 0.47 },
-      { "label": "Assists", "awayValue": "26", "homeValue": "31", "awayShare": 0.46 },
-      { "label": "Turnovers", "awayValue": "15", "homeValue": "9", "awayShare": 0.63 },
+      {
+        "label": "Rebounds",
+        "awayValue": "40",
+        "homeValue": "46",
+        "awayShare": 0.47
+      },
+      {
+        "label": "Assists",
+        "awayValue": "26",
+        "homeValue": "31",
+        "awayShare": 0.46
+      },
+      {
+        "label": "Turnovers",
+        "awayValue": "15",
+        "homeValue": "9",
+        "awayShare": 0.63
+      },
       {
         "label": "Points in paint",
         "awayValue": "36",
@@ -211,7 +301,12 @@
           "rebounds": 4,
           "assists": 7,
           "fieldGoalsMade": 10,
-          "fieldGoalsAttempted": 23
+          "fieldGoalsAttempted": 23,
+          "freeThrowsMade": 3,
+          "freeThrowsAttempted": 3,
+          "steals": 2,
+          "blocks": 0,
+          "turnovers": 4
         },
         {
           "playerId": "gsw-butler",
@@ -223,7 +318,12 @@
           "rebounds": 6,
           "assists": 5,
           "fieldGoalsMade": 8,
-          "fieldGoalsAttempted": 16
+          "fieldGoalsAttempted": 16,
+          "freeThrowsMade": 5,
+          "freeThrowsAttempted": 6,
+          "steals": 2,
+          "blocks": 1,
+          "turnovers": 2
         },
         {
           "playerId": "gsw-green",
@@ -235,7 +335,12 @@
           "rebounds": 9,
           "assists": 8,
           "fieldGoalsMade": 3,
-          "fieldGoalsAttempted": 7
+          "fieldGoalsAttempted": 7,
+          "freeThrowsMade": 0,
+          "freeThrowsAttempted": 0,
+          "steals": 1,
+          "blocks": 1,
+          "turnovers": 3
         },
         {
           "playerId": "gsw-kuminga",
@@ -247,7 +352,12 @@
           "rebounds": 5,
           "assists": 2,
           "fieldGoalsMade": 7,
-          "fieldGoalsAttempted": 14
+          "fieldGoalsAttempted": 14,
+          "freeThrowsMade": 3,
+          "freeThrowsAttempted": 5,
+          "steals": 0,
+          "blocks": 1,
+          "turnovers": 2
         },
         {
           "playerId": "gsw-hield",
@@ -259,7 +369,12 @@
           "rebounds": 3,
           "assists": 1,
           "fieldGoalsMade": 6,
-          "fieldGoalsAttempted": 15
+          "fieldGoalsAttempted": 15,
+          "freeThrowsMade": 0,
+          "freeThrowsAttempted": 0,
+          "steals": 1,
+          "blocks": 0,
+          "turnovers": 1
         },
         {
           "playerId": "gsw-looney",
@@ -271,7 +386,12 @@
           "rebounds": 8,
           "assists": 2,
           "fieldGoalsMade": 2,
-          "fieldGoalsAttempted": 4
+          "fieldGoalsAttempted": 4,
+          "freeThrowsMade": 0,
+          "freeThrowsAttempted": 0,
+          "steals": 0,
+          "blocks": 1,
+          "turnovers": 0
         }
       ],
       "home": [
@@ -285,7 +405,12 @@
           "rebounds": 5,
           "assists": 8,
           "fieldGoalsMade": 14,
-          "fieldGoalsAttempted": 24
+          "fieldGoalsAttempted": 24,
+          "freeThrowsMade": 8,
+          "freeThrowsAttempted": 9,
+          "steals": 3,
+          "blocks": 1,
+          "turnovers": 3
         },
         {
           "playerId": "okc-williams",
@@ -297,7 +422,12 @@
           "rebounds": 6,
           "assists": 4,
           "fieldGoalsMade": 9,
-          "fieldGoalsAttempted": 17
+          "fieldGoalsAttempted": 17,
+          "freeThrowsMade": 4,
+          "freeThrowsAttempted": 4,
+          "steals": 1,
+          "blocks": 1,
+          "turnovers": 2
         },
         {
           "playerId": "okc-holmgren",
@@ -309,7 +439,12 @@
           "rebounds": 12,
           "assists": 3,
           "fieldGoalsMade": 7,
-          "fieldGoalsAttempted": 13
+          "fieldGoalsAttempted": 13,
+          "freeThrowsMade": 4,
+          "freeThrowsAttempted": 4,
+          "steals": 0,
+          "blocks": 3,
+          "turnovers": 2
         },
         {
           "playerId": "okc-dort",
@@ -321,7 +456,12 @@
           "rebounds": 4,
           "assists": 2,
           "fieldGoalsMade": 4,
-          "fieldGoalsAttempted": 9
+          "fieldGoalsAttempted": 9,
+          "freeThrowsMade": 2,
+          "freeThrowsAttempted": 2,
+          "steals": 2,
+          "blocks": 0,
+          "turnovers": 1
         },
         {
           "playerId": "okc-caruso",
@@ -333,7 +473,12 @@
           "rebounds": 3,
           "assists": 6,
           "fieldGoalsMade": 3,
-          "fieldGoalsAttempted": 6
+          "fieldGoalsAttempted": 6,
+          "freeThrowsMade": 2,
+          "freeThrowsAttempted": 2,
+          "steals": 3,
+          "blocks": 1,
+          "turnovers": 1
         },
         {
           "playerId": "okc-wallace",
@@ -345,7 +490,12 @@
           "rebounds": 2,
           "assists": 4,
           "fieldGoalsMade": 6,
-          "fieldGoalsAttempted": 10
+          "fieldGoalsAttempted": 10,
+          "freeThrowsMade": 2,
+          "freeThrowsAttempted": 2,
+          "steals": 1,
+          "blocks": 0,
+          "turnovers": 2
         }
       ]
     },
@@ -365,9 +515,24 @@
         "homeValue": "15/40",
         "awayShare": 0.46
       },
-      { "label": "Rebounds", "awayValue": "52", "homeValue": "44", "awayShare": 0.54 },
-      { "label": "Assists", "awayValue": "33", "homeValue": "27", "awayShare": 0.55 },
-      { "label": "Turnovers", "awayValue": "11", "homeValue": "14", "awayShare": 0.44 },
+      {
+        "label": "Rebounds",
+        "awayValue": "52",
+        "homeValue": "44",
+        "awayShare": 0.54
+      },
+      {
+        "label": "Assists",
+        "awayValue": "33",
+        "homeValue": "27",
+        "awayShare": 0.55
+      },
+      {
+        "label": "Turnovers",
+        "awayValue": "11",
+        "homeValue": "14",
+        "awayShare": 0.44
+      },
       {
         "label": "Points in paint",
         "awayValue": "58",
@@ -387,7 +552,12 @@
           "rebounds": 16,
           "assists": 12,
           "fieldGoalsMade": 13,
-          "fieldGoalsAttempted": 22
+          "fieldGoalsAttempted": 22,
+          "freeThrowsMade": 6,
+          "freeThrowsAttempted": 7,
+          "steals": 2,
+          "blocks": 1,
+          "turnovers": 5
         },
         {
           "playerId": "den-murray",
@@ -399,7 +569,12 @@
           "rebounds": 4,
           "assists": 7,
           "fieldGoalsMade": 11,
-          "fieldGoalsAttempted": 21
+          "fieldGoalsAttempted": 21,
+          "freeThrowsMade": 3,
+          "freeThrowsAttempted": 3,
+          "steals": 1,
+          "blocks": 0,
+          "turnovers": 3
         },
         {
           "playerId": "den-gordon",
@@ -411,7 +586,12 @@
           "rebounds": 9,
           "assists": 3,
           "fieldGoalsMade": 7,
-          "fieldGoalsAttempted": 13
+          "fieldGoalsAttempted": 13,
+          "freeThrowsMade": 2,
+          "freeThrowsAttempted": 3,
+          "steals": 1,
+          "blocks": 1,
+          "turnovers": 1
         },
         {
           "playerId": "den-porter",
@@ -423,7 +603,12 @@
           "rebounds": 8,
           "assists": 2,
           "fieldGoalsMade": 8,
-          "fieldGoalsAttempted": 16
+          "fieldGoalsAttempted": 16,
+          "freeThrowsMade": 1,
+          "freeThrowsAttempted": 2,
+          "steals": 0,
+          "blocks": 0,
+          "turnovers": 1
         },
         {
           "playerId": "den-braun",
@@ -435,7 +620,12 @@
           "rebounds": 5,
           "assists": 4,
           "fieldGoalsMade": 5,
-          "fieldGoalsAttempted": 9
+          "fieldGoalsAttempted": 9,
+          "freeThrowsMade": 2,
+          "freeThrowsAttempted": 2,
+          "steals": 2,
+          "blocks": 0,
+          "turnovers": 1
         },
         {
           "playerId": "den-watson",
@@ -447,7 +637,12 @@
           "rebounds": 3,
           "assists": 1,
           "fieldGoalsMade": 3,
-          "fieldGoalsAttempted": 6
+          "fieldGoalsAttempted": 6,
+          "freeThrowsMade": 0,
+          "freeThrowsAttempted": 0,
+          "steals": 0,
+          "blocks": 1,
+          "turnovers": 1
         }
       ],
       "home": [
@@ -461,7 +656,12 @@
           "rebounds": 11,
           "assists": 9,
           "fieldGoalsMade": 13,
-          "fieldGoalsAttempted": 26
+          "fieldGoalsAttempted": 26,
+          "freeThrowsMade": 7,
+          "freeThrowsAttempted": 8,
+          "steals": 1,
+          "blocks": 0,
+          "turnovers": 6
         },
         {
           "playerId": "lal-james",
@@ -473,7 +673,12 @@
           "rebounds": 8,
           "assists": 10,
           "fieldGoalsMade": 10,
-          "fieldGoalsAttempted": 19
+          "fieldGoalsAttempted": 19,
+          "freeThrowsMade": 4,
+          "freeThrowsAttempted": 5,
+          "steals": 1,
+          "blocks": 1,
+          "turnovers": 4
         },
         {
           "playerId": "lal-reaves",
@@ -485,7 +690,12 @@
           "rebounds": 4,
           "assists": 5,
           "fieldGoalsMade": 7,
-          "fieldGoalsAttempted": 15
+          "fieldGoalsAttempted": 15,
+          "freeThrowsMade": 3,
+          "freeThrowsAttempted": 4,
+          "steals": 2,
+          "blocks": 0,
+          "turnovers": 2
         },
         {
           "playerId": "lal-hachimura",
@@ -497,7 +707,12 @@
           "rebounds": 6,
           "assists": 1,
           "fieldGoalsMade": 6,
-          "fieldGoalsAttempted": 11
+          "fieldGoalsAttempted": 11,
+          "freeThrowsMade": 1,
+          "freeThrowsAttempted": 2,
+          "steals": 0,
+          "blocks": 0,
+          "turnovers": 1
         },
         {
           "playerId": "lal-vanderbilt",
@@ -509,7 +724,12 @@
           "rebounds": 9,
           "assists": 2,
           "fieldGoalsMade": 3,
-          "fieldGoalsAttempted": 7
+          "fieldGoalsAttempted": 7,
+          "freeThrowsMade": 2,
+          "freeThrowsAttempted": 4,
+          "steals": 2,
+          "blocks": 1,
+          "turnovers": 2
         },
         {
           "playerId": "lal-knecht",
@@ -521,7 +741,12 @@
           "rebounds": 3,
           "assists": 0,
           "fieldGoalsMade": 4,
-          "fieldGoalsAttempted": 10
+          "fieldGoalsAttempted": 10,
+          "freeThrowsMade": 0,
+          "freeThrowsAttempted": 0,
+          "steals": 0,
+          "blocks": 0,
+          "turnovers": 2
         }
       ]
     },
@@ -559,8 +784,18 @@
         "homeValue": "44.1",
         "awayShare": 0.52
       },
-      { "label": "Assists", "awayValue": "27.8", "homeValue": "25.3", "awayShare": 0.52 },
-      { "label": "Steals", "awayValue": "7.3", "homeValue": "8.6", "awayShare": 0.46 },
+      {
+        "label": "Assists",
+        "awayValue": "27.8",
+        "homeValue": "25.3",
+        "awayShare": 0.52
+      },
+      {
+        "label": "Steals",
+        "awayValue": "7.3",
+        "homeValue": "8.6",
+        "awayShare": 0.46
+      },
       {
         "label": "Turnovers",
         "awayValue": "14.0",
@@ -569,10 +804,21 @@
       }
     ],
     "teamForm": [
-      { "label": "Streak", "awayValue": "W6", "homeValue": "L3" },
-      { "label": "Last 10", "awayValue": "6-0", "homeValue": "2-5" }
+      {
+        "label": "Streak",
+        "awayValue": "W6",
+        "homeValue": "L3"
+      },
+      {
+        "label": "Last 10",
+        "awayValue": "6-0",
+        "homeValue": "2-5"
+      }
     ],
-    "boxScore": { "away": [], "home": [] },
+    "boxScore": {
+      "away": [],
+      "home": []
+    },
     "topPerformerIds": []
   },
   "mock-sched-phx-sac": {
@@ -607,8 +853,18 @@
         "homeValue": "45.2",
         "awayShare": 0.49
       },
-      { "label": "Assists", "awayValue": "26.4", "homeValue": "29.1", "awayShare": 0.48 },
-      { "label": "Steals", "awayValue": "8.1", "homeValue": "7.4", "awayShare": 0.52 },
+      {
+        "label": "Assists",
+        "awayValue": "26.4",
+        "homeValue": "29.1",
+        "awayShare": 0.48
+      },
+      {
+        "label": "Steals",
+        "awayValue": "8.1",
+        "homeValue": "7.4",
+        "awayShare": 0.52
+      },
       {
         "label": "Turnovers",
         "awayValue": "13.2",
@@ -617,10 +873,21 @@
       }
     ],
     "teamForm": [
-      { "label": "Streak", "awayValue": "W1", "homeValue": "L2" },
-      { "label": "Last 10", "awayValue": "3-3", "homeValue": "2-4" }
+      {
+        "label": "Streak",
+        "awayValue": "W1",
+        "homeValue": "L2"
+      },
+      {
+        "label": "Last 10",
+        "awayValue": "3-3",
+        "homeValue": "2-4"
+      }
     ],
-    "boxScore": { "away": [], "home": [] },
+    "boxScore": {
+      "away": [],
+      "home": []
+    },
     "topPerformerIds": []
   }
 }

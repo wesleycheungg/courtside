@@ -966,3 +966,123 @@ Notes:
 - The sim game never has a `scheduled` state — it is live or final at every
   offset — so the pre-game panel has no simulated-clock coverage. The two
   static `mock-sched-*` fixtures carry it instead.
+
+---
+
+## M9.3 — Player ratings in the box score (2026-12-09)
+
+```
+Tests:    524 vitest (+47: 431 src · 93 api/db/contract) · 136 e2e (+12) · 18 visual
+Coverage: 90.3% statements, 80.6% branches (was 89.9 / 79.9)
+Local:    unit 13.0s · e2e 60s · visual 21.1s
+```
+
+Every row of a live or finished box score now carries a 1.0–10.0 rating: a
+coloured pill pinned to the right edge of the table, orange below 6.0, green at
+or above it, cyan with a star for the best player in the game.
+
+### The formula is two decisions, not one
+
+Game Score is a volume statistic. Feed it straight into a scale and a bench
+player who played eleven good minutes rates below a starter who played
+thirty-four ordinary ones, because the starter simply had more time to
+accumulate. That is not what a rating means to a reader.
+
+So the mapping is in two parts. Game Score summarises the line; then it is
+judged against what those minutes should have produced — a league-average
+player generates about 0.40 Game Score per minute, so `surplus = GmSc − 0.40 ×
+MIN`. A quiet ten minutes and a quiet thirty-four both land near average, which
+is correct, and minutes become a real term in the rating rather than a tiebreak
+dressed up as one.
+
+### Why a logistic rather than a table of anchor points
+
+The first attempt was a piecewise-linear interpolation through hand-picked
+anchors. It hit every anchor exactly, which is its appeal, and it was wrong at
+both ends: the bottom segment was steep enough to rate a quiet bench night 3.3,
+and the top needed a clamp, which piles every great game onto 10.0.
+
+A logistic has no ends to get wrong. It asymptotes to 1 and 10, so no stat line
+— a 70-point game, a 60-turnover one — can leave the scale or stack up on a
+boundary, and the curve is naturally steepest in the middle where the ratings
+actually have to discriminate. Two constants replace nine anchor points:
+
+```
+rating = 1 + 9 · logistic(surplus / 8.8 + 0.452)
+```
+
+`0.452` is not a magic number — it is `logit((6.5 − 1) / 9)`, derived in the
+module from `AVERAGE_RATING`, so the constant that decides where an ordinary
+night lands is spelled as 6.5 rather than hidden in a curve offset.
+
+The anchors are pinned by tests rather than described in a comment: an
+ordinary rotation night 6.4, a strong starter 8.5, a 40-point triple-double
+9.6. Changing `SPREAD` has to come through those tests and be argued for.
+
+### Deliberate design choices
+
+- **Two departures from published Game Score, both recorded in the code.**
+  Total rebounds are weighted 0.5 rather than split 0.7 offensive / 0.3
+  defensive, and there is no personal-fouls term. Neither stat is in
+  `PlayerStatLine`, and inventing one is worse than dropping it.
+- **Player of the Game is the game's, not each team's.** The box score shows
+  one side at a time, so a star picked per team would award two in the same
+  game. `pickPlayerOfTheGame` takes the whole `BoxScore`, and ties break on
+  unrounded rating, then points, then id — the same fixture always names the
+  same player, whichever side is on show.
+- **A minutes floor, not a brave number.** Under five minutes Game Score is
+  noise; one lucky three would read as 9.8 in the first quarter. Those rows
+  dash out and are ineligible for the star. `calculatePlayerRating` itself
+  stays pure and total — a zero line rates 6.5, which is arithmetically right
+  and completely meaningless, and is exactly why `isRated` is a separate
+  question from `calculatePlayerRating`.
+- **Colour is decoration, never the message.** The number carries the value and
+  the band repeats it, so nothing depends on telling cyan from green. Player of
+  the Game is the exception — colour and a star are all it has visually — so it
+  also carries text only a screen reader reads.
+- **Required fields, not optional ones.** `freeThrowsMade`, `steals`, `blocks`
+  and the rest are required on `PlayerStatLine`. In a played box score a zero
+  is the truth; a player who stole nothing really did steal nothing. That is
+  unlike `plusMinus`, which is genuinely absent before a player appears.
+
+### What the tests and the browser caught
+
+- **The ninth column fell off the phone.** Everything passed, and the first
+  screenshot showed `RTG` sitting off the right edge behind a horizontal
+  scroll — the headline feature of the milestone, hidden. The column is now
+  `position: sticky; right: 0` with the panel's own background, so the stats
+  scroll underneath it. No test would have found this; looking at it did.
+- **`overflow-x: auto` clips both axes.** The explainer was first built inside
+  the `<th>`, which sits in `panel__scroll`. Per spec, `visible` on the other
+  axis computes to `auto` when one axis is not visible, so the popover was
+  clipped by the very container that lets the table scroll sideways. The panel
+  is now rendered outside it, which is why `RatingInfo` takes a render prop
+  instead of being a plain component: trigger and panel cannot be siblings.
+- **The lint rule caught a bad hook shape.** The first fix returned refs from
+  `useRatingInfo()` and read them in `BoxScoreTab`; `react-hooks/refs` rejected
+  every property read. It was right to — the refs had no business leaving the
+  component that owns them.
+- **`allInnerTexts()` sees visually-hidden text.** The e2e assertion that every
+  pill reads as `/^\d+\.\d$/` failed on exactly one row: the starred one, whose
+  innerText also carries `Player of the game`. `.visually-hidden` clips, it
+  does not hide.
+
+### Not done
+
+- **The explainer runs past the fold on a phone.** It opens below a table
+  header that is already ~540px down the page, so on a 390×844 viewport about
+  40% of the panel needs a scroll to reach. Capping its height would not help —
+  the problem is where it starts, not how tall it is. The e2e test asserts the
+  last band is reachable rather than that the whole panel is in view, which is
+  the honest assertion for a popover.
+- **No per-team rating average or team rating.** FotMob shows one; it needs a
+  design decision about whether to weight by minutes, and it is not what the
+  milestone asked for.
+- **The rating does not appear on the Summary tab's top performers or stat
+  leaders.** Those panels show a stat line each and could carry a pill, but the
+  milestone's scope was the box score.
+- **No contract test for the four new columns.** They are read by label from
+  `boxscore.players[].statistics[].labels`, which is a `string[]` the schema
+  already parses, so there is no schema change and no snapshot churn. A live
+  assertion that `STL`, `BLK`, `TO` and `FT` are still in that array belongs
+  with the next contract pass.

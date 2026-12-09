@@ -81,6 +81,22 @@
   text-decoration: none;
 }
 
+/*
+ * The rating pins itself to the right edge while the stats scroll under it.
+ * A ninth column does not fit a phone, and the one column a reader came for
+ * should not be the one they have to go looking for. The background is the
+ * panel's own, so the cells it overlaps disappear behind it cleanly.
+ */
+.box-score th.box-score__rating,
+.box-score td.box-score__rating {
+  position: sticky;
+  right: 0;
+  padding-right: 0;
+  padding-left: var(--space-3);
+  background-color: var(--color-surface);
+  text-align: right;
+}
+
 .box-score__player a {
   /* Underline on hover only — 13 underlined names at once is noise. */
   color: inherit;

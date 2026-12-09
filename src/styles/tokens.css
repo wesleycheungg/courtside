@@ -26,6 +26,17 @@
   --color-win: #3ddc97;
   --color-loss: #ff6b6b;
 
+  /* Player rating bands. Below par and par reuse the accent and win hues —
+     they mean the same thing here as everywhere else — while the best player
+     in a game gets a teal the palette has nowhere else, so the one badge that
+     should catch the eye is the one colour nothing else competes with. */
+  --color-rating-below: var(--color-accent);
+  --color-rating-par: var(--color-win);
+  --color-rating-best: #22d3ee;
+  /* Every band is a bright fill, so the figure on top is always the dark
+     surface colour rather than the usual text colour. */
+  --color-rating-figure: var(--color-bg);
+
   /* Type */
   --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --font-body: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;

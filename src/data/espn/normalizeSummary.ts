@@ -150,6 +150,10 @@ export function normalizePlayerGroup(
   const reb = column('REB');
   const ast = column('AST');
   const fg = column('FG');
+  const ft = column('FT');
+  const stl = column('STL');
+  const blk = column('BLK');
+  const to = column('TO');
   const plusMinus = column('+/-');
 
   const at = (stats: string[], index: number): string | undefined =>
@@ -159,6 +163,7 @@ export function normalizePlayerGroup(
     .filter((entry) => !entry.didNotPlay)
     .map((entry) => {
       const [made, attempted] = splitMade(at(entry.stats, fg));
+      const [ftMade, ftAttempted] = splitMade(at(entry.stats, ft));
       const plusMinusRaw = at(entry.stats, plusMinus);
       const parsedPlusMinus = plusMinusRaw === undefined ? NaN : Number(plusMinusRaw);
 
@@ -173,6 +178,11 @@ export function normalizePlayerGroup(
         assists: toNumber(at(entry.stats, ast)),
         fieldGoalsMade: made,
         fieldGoalsAttempted: attempted,
+        freeThrowsMade: ftMade,
+        freeThrowsAttempted: ftAttempted,
+        steals: toNumber(at(entry.stats, stl)),
+        blocks: toNumber(at(entry.stats, blk)),
+        turnovers: toNumber(at(entry.stats, to)),
         ...(Number.isFinite(parsedPlusMinus) ? { plusMinus: parsedPlusMinus } : {}),
       };
     });
