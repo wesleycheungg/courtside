@@ -129,6 +129,88 @@ export interface GameDetail extends Game {
 }
 
 /**
+ * A team as its own page shows it: everything `TeamRef` carries, plus where
+ * the team sits in its conference.
+ *
+ * Deliberately no `streak`. The header chip derives it from the schedule with
+ * `calculateStreak`, for two reasons: the Form panel on the same screen is
+ * reading those same games, so a derived streak cannot contradict the list
+ * underneath it; and ESPN's own `streak` is a bare number whose sign
+ * convention for a losing run has never been observed, Boston having been on
+ * W4 at every capture. A field we cannot read confidently is worse than one
+ * we compute.
+ */
+export interface Team extends TeamRef {
+  conference: ConferenceId;
+  /** Position in the conference, 1-15. Absent before the season has one. */
+  conferenceRank?: number;
+}
+
+/**
+ * One row of the Stats tab: a season measure with its standing in the league.
+ *
+ * `rank` already accounts for direction — for defensive rating and turnovers
+ * a lower value earns a better rank — so 4th means the same good thing in
+ * every row and nothing here records which way the stat ran. `outOf` is
+ * carried rather than assumed to be 30, so the bar scales to the field it was
+ * actually ranked against.
+ */
+export interface TeamStatLine {
+  label: string;
+  /** Formatted for display, like `StatTile.value` — "113.4", "36.5%". */
+  value: string;
+  /** Position in the league, 1 being best. */
+  rank: number;
+  /** How many teams were ranked. */
+  outOf: number;
+}
+
+/**
+ * How available a player is. `unknown` exists because the source's set is not
+ * closed — only `Out` has ever been observed in a capture, while the design
+ * shows Questionable and Probable — so an unfamiliar label is carried through
+ * as itself rather than forced into a bucket it may not belong in.
+ */
+export type InjuryStatus = 'out' | 'questionable' | 'probable' | 'unknown';
+
+export interface Injury {
+  /**
+   * No player id. The league injuries payload carries no `athlete.id`, so an
+   * injury row names a player it cannot link to.
+   */
+  playerName: string;
+  position?: string;
+  /** The body part, e.g. "Ankle". */
+  injury: string;
+  /** The line under the name, e.g. "Game-time decision". */
+  note?: string;
+  status: InjuryStatus;
+  /** Exactly as the source labelled it, so `unknown` still reads as something. */
+  statusLabel: string;
+}
+
+export interface NewsItem {
+  id: string;
+  headline: string;
+  /** The first league or topic category, where the source gives one. */
+  category?: string;
+  /** ISO 8601 UTC instant; `timeAgo` formats it at the edge. */
+  publishedAt: string;
+  thumbnailUrl?: string;
+  /** The article itself, which lives on ESPN rather than here. */
+  url: string;
+}
+
+/** A team's leader in one counting stat, as the Overview cards show it. */
+export interface TeamLeader {
+  stat: 'points' | 'rebounds' | 'assists';
+  playerId: string;
+  name: string;
+  /** The season average, not a total. */
+  value: number;
+}
+
+/**
  * One game on a team's schedule, already oriented to that team.
  *
  * Unlike `Game`, which is neutral and carries away and home, the team page is
@@ -214,6 +296,17 @@ export interface RosterEntry {
   position: string;
   /** As the source formats it; empty where the source omits it. */
   jerseyNumber: string;
+  /**
+   * As the source formats it, e.g. `6' 5"`; empty where it omits one, like
+   * `jerseyNumber`. The team page's Roster tab shows it; the pre-game box
+   * score does not.
+   */
+  height: string;
+  /**
+   * Absent rather than zero where the source omits it — nobody is 0 years
+   * old, so a zero would be a claim and not a gap.
+   */
+  age?: number;
   /** Absent for a player who has not appeared this season. */
   seasonAverages?: SeasonAverages;
 }

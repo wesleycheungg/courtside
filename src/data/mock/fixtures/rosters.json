@@ -11,7 +11,9 @@
         "avgRebounds": "4.6",
         "avgAssists": "5.2",
         "fieldGoalPct": "46.8"
-      }
+      },
+      "height": "6' 1\"",
+      "age": 30
     },
     {
       "playerId": "cle-mobley",
@@ -24,7 +26,9 @@
         "avgRebounds": "9.8",
         "avgAssists": "3.4",
         "fieldGoalPct": "55.2"
-      }
+      },
+      "height": "6' 8\"",
+      "age": 22
     },
     {
       "playerId": "cle-garland",
@@ -37,7 +41,9 @@
         "avgRebounds": "2.9",
         "avgAssists": "7.1",
         "fieldGoalPct": "47.3"
-      }
+      },
+      "height": "6' 5\"",
+      "age": 27
     },
     {
       "playerId": "cle-allen",
@@ -50,7 +56,9 @@
         "avgRebounds": "10.4",
         "avgAssists": "1.8",
         "fieldGoalPct": "63.1"
-      }
+      },
+      "height": "6' 11\"",
+      "age": 32
     },
     {
       "playerId": "cle-strus",
@@ -63,7 +71,9 @@
         "avgRebounds": "4.1",
         "avgAssists": "3.6",
         "fieldGoalPct": "42.0"
-      }
+      },
+      "height": "6' 3\"",
+      "age": 24
     },
     {
       "playerId": "cle-hunter",
@@ -76,7 +86,9 @@
         "avgRebounds": "3.7",
         "avgAssists": "1.4",
         "fieldGoalPct": "48.5"
-      }
+      },
+      "height": "6' 9\"",
+      "age": 29
     },
     {
       "playerId": "cle-wade",
@@ -89,14 +101,18 @@
         "avgRebounds": "3.8",
         "avgAssists": "1.1",
         "fieldGoalPct": "44.6"
-      }
+      },
+      "height": "6' 7\"",
+      "age": 34
     },
     {
       "playerId": "cle-tyson",
       "firstName": "Jaylon",
       "lastName": "Tyson",
       "jersey": "24",
-      "positionAbbrev": "G"
+      "positionAbbrev": "G",
+      "height": "6' 3\"",
+      "age": 26
     }
   ],
   "mil": [
@@ -111,7 +127,9 @@
         "avgRebounds": "11.7",
         "avgAssists": "6.3",
         "fieldGoalPct": "60.4"
-      }
+      },
+      "height": "6' 7\"",
+      "age": 27
     },
     {
       "playerId": "mil-lillard",
@@ -124,7 +142,9 @@
         "avgRebounds": "4.2",
         "avgAssists": "7.4",
         "fieldGoalPct": "43.9"
-      }
+      },
+      "height": "6' 3\"",
+      "age": 32
     },
     {
       "playerId": "mil-portis",
@@ -137,7 +157,9 @@
         "avgRebounds": "7.2",
         "avgAssists": "1.6",
         "fieldGoalPct": "47.1"
-      }
+      },
+      "height": "6' 9\"",
+      "age": 24
     },
     {
       "playerId": "mil-middleton",
@@ -150,7 +172,9 @@
         "avgRebounds": "5.1",
         "avgAssists": "5.3",
         "fieldGoalPct": "49.2"
-      }
+      },
+      "height": "6' 7\"",
+      "age": 29
     },
     {
       "playerId": "mil-lopez",
@@ -163,7 +187,9 @@
         "avgRebounds": "5.0",
         "avgAssists": "1.9",
         "fieldGoalPct": "50.7"
-      }
+      },
+      "height": "7' 0\"",
+      "age": 34
     },
     {
       "playerId": "mil-green",
@@ -176,7 +202,9 @@
         "avgRebounds": "2.3",
         "avgAssists": "1.2",
         "fieldGoalPct": "41.8"
-      }
+      },
+      "height": "6' 5\"",
+      "age": 26
     },
     {
       "playerId": "mil-trent",
@@ -189,14 +217,18 @@
         "avgRebounds": "2.1",
         "avgAssists": "1.5",
         "fieldGoalPct": "44.3"
-      }
+      },
+      "height": "6' 1\"",
+      "age": 31
     },
     {
       "playerId": "mil-livingston",
       "firstName": "Chris",
       "lastName": "Livingston",
       "jersey": "28",
-      "positionAbbrev": "F"
+      "positionAbbrev": "F",
+      "height": "6' 8\"",
+      "age": 23
     }
   ],
   "phx": [
@@ -211,7 +243,9 @@
         "avgRebounds": "3.2",
         "avgAssists": "4.7",
         "fieldGoalPct": "48.5"
-      }
+      },
+      "height": "6' 1\"",
+      "age": 30
     },
     {
       "playerId": "phx-green",
@@ -224,7 +258,9 @@
         "avgRebounds": "4.8",
         "avgAssists": "3.1",
         "fieldGoalPct": "42.6"
-      }
+      },
+      "height": "6' 3\"",
+      "age": 22
     },
     {
       "playerId": "phx-bridges",
@@ -237,7 +273,9 @@
         "avgRebounds": "6.4",
         "avgAssists": "2.5",
         "fieldGoalPct": "45.0"
-      }
+      },
+      "height": "6' 9\"",
+      "age": 27
     },
     {
       "playerId": "phx-brooks",
@@ -250,7 +288,9 @@
         "avgRebounds": "3.3",
         "avgAssists": "1.8",
         "fieldGoalPct": "44.2"
-      }
+      },
+      "height": "6' 7\"",
+      "age": 32
     },
     {
       "playerId": "phx-maluach",
@@ -263,7 +303,9 @@
         "avgRebounds": "4.4",
         "avgAssists": "0.5",
         "fieldGoalPct": "55.1"
-      }
+      },
+      "height": "7' 0\"",
+      "age": 24
     },
     {
       "playerId": "phx-dunn",
@@ -276,7 +318,9 @@
         "avgRebounds": "3.9",
         "avgAssists": "1.0",
         "fieldGoalPct": "43.7"
-      }
+      },
+      "height": "6' 9\"",
+      "age": 29
     },
     {
       "playerId": "phx-gillespie",
@@ -289,14 +333,18 @@
         "avgRebounds": "2.6",
         "avgAssists": "5.4",
         "fieldGoalPct": "46.3"
-      }
+      },
+      "height": "6' 1\"",
+      "age": 34
     },
     {
       "playerId": "phx-peat",
       "firstName": "Koa",
       "lastName": "Peat",
       "jersey": "18",
-      "positionAbbrev": "F"
+      "positionAbbrev": "F",
+      "height": "6' 8\"",
+      "age": 26
     }
   ],
   "sac": [
@@ -311,7 +359,9 @@
         "avgRebounds": "13.1",
         "avgAssists": "6.0",
         "fieldGoalPct": "59.3"
-      }
+      },
+      "height": "6' 11\"",
+      "age": 33
     },
     {
       "playerId": "sac-lavine",
@@ -324,7 +374,9 @@
         "avgRebounds": "4.3",
         "avgAssists": "4.1",
         "fieldGoalPct": "47.9"
-      }
+      },
+      "height": "6' 3\"",
+      "age": 25
     },
     {
       "playerId": "sac-derozan",
@@ -337,7 +389,9 @@
         "avgRebounds": "3.8",
         "avgAssists": "4.4",
         "fieldGoalPct": "47.1"
-      }
+      },
+      "height": "6' 9\"",
+      "age": 30
     },
     {
       "playerId": "sac-murray",
@@ -350,7 +404,9 @@
         "avgRebounds": "6.7",
         "avgAssists": "1.7",
         "fieldGoalPct": "44.5"
-      }
+      },
+      "height": "6' 7\"",
+      "age": 22
     },
     {
       "playerId": "sac-ellis",
@@ -363,7 +419,9 @@
         "avgRebounds": "3.2",
         "avgAssists": "1.9",
         "fieldGoalPct": "49.8"
-      }
+      },
+      "height": "6' 3\"",
+      "age": 27
     },
     {
       "playerId": "sac-monk",
@@ -376,7 +434,9 @@
         "avgRebounds": "3.1",
         "avgAssists": "5.6",
         "fieldGoalPct": "43.2"
-      }
+      },
+      "height": "6' 5\"",
+      "age": 32
     },
     {
       "playerId": "sac-carter",
@@ -389,14 +449,18 @@
         "avgRebounds": "3.4",
         "avgAssists": "2.2",
         "fieldGoalPct": "40.1"
-      }
+      },
+      "height": "6' 1\"",
+      "age": 24
     },
     {
       "playerId": "sac-acuff",
       "firstName": "Darius",
       "lastName": "Acuff Jr.",
       "jersey": "5",
-      "positionAbbrev": "G"
+      "positionAbbrev": "G",
+      "height": "6' 3\"",
+      "age": 29
     }
   ]
 }

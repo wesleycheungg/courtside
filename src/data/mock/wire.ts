@@ -63,6 +63,9 @@ export interface WireRosterPlayer {
   lastName: string;
   jersey: string;
   positionAbbrev: string;
+  /** As a source would format it, e.g. `6' 5"`. */
+  height: string;
+  age: number;
   /** Absent for a player who has not appeared this season — never zeroed. */
   stats?: WireRosterStats;
 }

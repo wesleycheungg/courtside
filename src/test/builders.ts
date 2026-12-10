@@ -208,6 +208,8 @@ export function aRosterEntry(overrides: Overrides<RosterEntry> = {}): RosterEntr
       name: 'Jayson Tatum',
       position: 'F',
       jerseyNumber: '0',
+      height: `6' 8"`,
+      age: 28,
       seasonAverages: {
         points: 27.4,
         rebounds: 8.6,

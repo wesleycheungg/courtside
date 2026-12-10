@@ -1,12 +1,14 @@
 {
   "schema": "roster",
   "snapshotVersion": 1,
-  "fingerprint": "6022db093f73",
+  "fingerprint": "7106bb129f8f",
   "fields": {
     "positionGroups": "array",
     "positionGroups[]": "object",
     "positionGroups[].athletes": "array",
     "positionGroups[].athletes[]": "object",
+    "positionGroups[].athletes[].age": "number|null?",
+    "positionGroups[].athletes[].displayHeight": "string|null?",
     "positionGroups[].athletes[].displayName": "string",
     "positionGroups[].athletes[].id": "string",
     "positionGroups[].athletes[].jersey": "string|null?",

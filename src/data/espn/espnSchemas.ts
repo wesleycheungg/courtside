@@ -303,6 +303,10 @@ export const espnRosterAthleteSchema = z.object({
   id: z.string(),
   displayName: z.string(),
   jersey: z.string().nullish(),
+  // Both have always been present, but `jersey` taught us that an athlete
+  // field can arrive null rather than absent, so neither is assumed.
+  displayHeight: z.string().nullish(),
+  age: z.number().int().positive().nullish(),
   position: z.object({ abbreviation: z.string().optional() }).nullish(),
   statistics: z
     .object({
