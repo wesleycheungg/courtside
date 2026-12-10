@@ -50,15 +50,28 @@ state is a live case, not a hypothetical one.
 ### Derived stats
 
 ```
-Poss  ≈ FGA + 0.44·FTA − ORB + TO        (opponents likewise, off splitId 900)
-ORtg   = 100 · PTS / Poss
-DRtg   = 100 · OppPTS / OppPoss
-NetRtg = ORtg − DRtg
-Pace   = Poss / GP
+TmPoss  ≈ FGA + 0.44·FTA − ORB + TO      (opponents likewise, off splitId 900)
+Poss     = (TmPoss + OppPoss) / 2        one shared estimate, both sides
+ORtg     = 100 · PTS / Poss
+DRtg     = 100 · OppPTS / Poss
+NetRtg   = ORtg − DRtg
+Pace     = Poss / GP
 ```
+
+**Why one shared possession count rather than each side's own** (corrected at step 4,
+having first been written the other way). Basketball alternates possessions, so the two
+estimates should agree — but they drift about a percent apart over a season. Rating the
+offence against the team's own count and the defence against the opponents' reads
+Boston's net as **7.42**, when they actually outscored opponents by **8.75 per 100**.
+The whole of that gap is the choice of denominator. Sharing one estimate makes `NetRtg`
+exactly the point differential per 100 possessions, which is what a reader takes it to
+mean, and it is what Basketball-Reference does. A unit test asserts that identity rather
+than describing it.
 
 League rank is computed across the 30 teams in the same payload, per stat, with a
 direction — `lower` is better for defensive rating and turnovers, `higher` for the rest.
+Ranking reads unrounded values, so rounding never manufactures a tie between two teams
+that are not level.
 
 `Pace` treats every game as 48 minutes, so an overtime game slightly understates it.
 Kept deliberately: it is consistent with ESPN's own `avgPoints` and every other per-game
