@@ -290,6 +290,78 @@ export type EspnGameLog = z.infer<typeof espnGameLogSchema>;
  * `splits` object with no `categories` key — so every level of the statistics
  * tree is optional.
  */
+/**
+ * The single-team endpoint, `nba/teams/{id}`.
+ *
+ * `record.items` repeats the flat name/value shape standings use, so every
+ * lookup has to tolerate a missing stat. `standingSummary` is deliberately
+ * not read anywhere: it is the *division* standing — "2nd in Atlantic
+ * Division" — and the header chip shows the conference.
+ */
+export const espnTeamRecordItemSchema = z.object({
+  type: z.string().optional(),
+  summary: z.string().optional(),
+  stats: z.array(z.object({ name: z.string(), value: z.number() })).optional(),
+});
+
+export const espnTeamDetailSchema = z.object({
+  team: espnTeamSchema.extend({
+    logos: z
+      .array(z.object({ href: z.string(), rel: z.array(z.string()).optional() }))
+      .optional(),
+    standingSummary: z.string().optional(),
+    record: z.object({ items: z.array(espnTeamRecordItemSchema).optional() }).optional(),
+  }),
+});
+
+export type EspnTeamDetail = z.infer<typeof espnTeamDetailSchema>;
+
+/**
+ * A team's season schedule, `nba/teams/{id}/schedule`.
+ *
+ * Three things differ from the scoreboard, all of them load-bearing:
+ * `score` is an object here rather than a bare string; `winner` is **absent**
+ * on a game that has not been played rather than `false`; and the competitor's
+ * team carries no colour, so the teams endpoint remains the only source for
+ * one.
+ */
+export const espnScheduleCompetitorSchema = z.object({
+  id: z.string(),
+  homeAway: z.enum(['home', 'away']),
+  winner: z.boolean().optional(),
+  score: z.object({ value: z.number(), displayValue: z.string().optional() }).optional(),
+  team: espnTeamSchema,
+});
+
+export const espnBroadcastSchema = z.object({
+  type: z.object({ shortName: z.string().optional() }).optional(),
+  media: z.object({ shortName: z.string().optional() }).optional(),
+});
+
+export const espnScheduleEventSchema = z.object({
+  id: z.string(),
+  date: z.string(),
+  competitions: z
+    .array(
+      z.object({
+        competitors: z.array(espnScheduleCompetitorSchema).min(2),
+        // An empty array on a game already played, not an absent key.
+        broadcasts: z.array(espnBroadcastSchema).optional(),
+        status: espnStatusSchema,
+      }),
+    )
+    .min(1),
+});
+
+export const espnTeamScheduleSchema = z.object({
+  team: z.object({ id: z.string() }),
+  events: z.array(espnScheduleEventSchema),
+});
+
+export type EspnTeamSchedule = z.infer<typeof espnTeamScheduleSchema>;
+export type EspnScheduleEvent = z.infer<typeof espnScheduleEventSchema>;
+export type EspnBroadcast = z.infer<typeof espnBroadcastSchema>;
+
 export const espnRosterStatSchema = z.object({
   name: z.string(),
   displayName: z.string().optional(),
