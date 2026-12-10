@@ -362,6 +362,43 @@ export type EspnTeamSchedule = z.infer<typeof espnTeamScheduleSchema>;
 export type EspnScheduleEvent = z.infer<typeof espnScheduleEventSchema>;
 export type EspnBroadcast = z.infer<typeof espnBroadcastSchema>;
 
+/**
+ * The league-wide by-team stats table, `v3/.../statistics/byteam`.
+ *
+ * The whole league in one response, which is what makes a league rank
+ * computable at all. Three things about its shape:
+ *
+ *   - Stat **names live only at the top level**, in `categories[].names`, and
+ *     join to each team's `values` **positionally**.
+ *   - Each category appears twice per team, `splitId: "0"` for the team and
+ *     `"900"` for its opponents. It is a string, and absent on `differential`.
+ *   - `values` are numbers and `totals` are preformatted display strings.
+ *
+ * `ranks` is parsed but never read: those are division ranks, 1-5, with "-"
+ * for most entries. See `src/lib/statRank.ts`.
+ */
+export const espnByTeamCategorySchema = z.object({
+  name: z.string(),
+  splitId: z.string().optional(),
+  names: z.array(z.string()).optional(),
+  values: z.array(z.number()).optional(),
+  totals: z.array(z.string()).optional(),
+  ranks: z.array(z.string()).optional(),
+});
+
+export const espnByTeamStatsSchema = z.object({
+  categories: z.array(espnByTeamCategorySchema),
+  teams: z.array(
+    z.object({
+      team: z.object({ id: z.string(), abbreviation: z.string().optional() }),
+      categories: z.array(espnByTeamCategorySchema),
+    }),
+  ),
+});
+
+export type EspnByTeamStats = z.infer<typeof espnByTeamStatsSchema>;
+export type EspnByTeamEntry = EspnByTeamStats['teams'][number];
+
 export const espnRosterStatSchema = z.object({
   name: z.string(),
   displayName: z.string().optional(),
