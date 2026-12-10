@@ -19,6 +19,15 @@ export const CACHE_TTL_MS = 12_000;
 export const TEAMS_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 /** A roster's season averages only move when one of its games finishes. */
 export const ROSTER_CACHE_TTL_MS = 5 * 60 * 1000;
+/**
+ * A team's record, schedule and season stats only move when one of its games
+ * finishes, like a roster. Five minutes is well inside that, and the by-team
+ * stats table is the whole league in one response — expensive to fetch and
+ * shared by every team page, so it is worth holding.
+ */
+export const TEAM_CACHE_TTL_MS = 5 * 60 * 1000;
+/** Injuries and news are editorial; they update through the day, not live. */
+export const FEED_CACHE_TTL_MS = 5 * 60 * 1000;
 
 interface CacheEntry {
   expiresAt: number;
@@ -144,6 +153,19 @@ export const espnUrls = {
   teamRoster: (teamId: string) => `${ESPN_WEB}/teams/${teamId}/roster?enable=stats`,
   athlete: (id: string) => `${ESPN_WEB}/athletes/${id}`,
   athleteGameLog: (id: string) => `${ESPN_WEB}/athletes/${id}/gamelog`,
+
+  // Team page. Two obvious-looking URLs are dead ends and are not here:
+  // `teams/{id}/injuries` returns `{}`, and `v3/.../teams/{id}/statistics`
+  // 404s. Injuries therefore come league-wide and are filtered before the
+  // response leaves this process.
+  team: (teamId: string) => `${ESPN_SITE}/teams/${teamId}`,
+  teamSchedule: (teamId: string) => `${ESPN_SITE}/teams/${teamId}/schedule`,
+  // No `season` param: ESPN defaults to the current one, so this cannot rot
+  // at a season rollover the way a pinned year would.
+  teamStats: () =>
+    `${ESPN_WEB}/statistics/byteam?region=us&lang=en&contentorigin=espn&limit=40`,
+  injuries: () => `${ESPN_SITE}/injuries`,
+  teamNews: (teamId: string) => `${ESPN_SITE}/news?team=${teamId}`,
 };
 
 /** YYYYMMDD, which is what the scoreboard endpoint expects. */
