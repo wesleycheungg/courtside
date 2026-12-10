@@ -128,6 +128,31 @@ export interface GameDetail extends Game {
   statLeaders: StatLeader[];
 }
 
+/**
+ * One game on a team's schedule, already oriented to that team.
+ *
+ * Unlike `Game`, which is neutral and carries away and home, the team page is
+ * always about one team — so the orientation is done once, in the normalizer,
+ * rather than by every component asking "are we the home side?". `opponent` is
+ * the other club and `teamScore` is ours.
+ */
+export interface TeamScheduleEntry {
+  gameId: string;
+  /** ISO 8601 UTC instant of scheduled tipoff. */
+  startsAt: string;
+  isHome: boolean;
+  opponent: TeamRef;
+  state: GameState;
+  /**
+   * Both absent until the game has been played. A game that has not tipped off
+   * has no score, and 0 would be a claim rather than an absence.
+   */
+  teamScore?: number;
+  opponentScore?: number;
+  /** Where to watch, where the source names somewhere. */
+  broadcast?: string;
+}
+
 export interface PlayEvent {
   id: string;
   periodNumber: number;
