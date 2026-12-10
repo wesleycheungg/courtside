@@ -74,6 +74,43 @@ export function badgeBackground(hex: string): string {
   return blendToBlack(hex, 0.7);
 }
 
+/** Which of the two text colours a team-coloured surface takes. */
+export type OnTeamTone = 'light' | 'dark';
+
+/** Mirrors --color-bg, the dark end of the palette. */
+const NEAR_BLACK = '#0e1116';
+
+/**
+ * WCAG 1.4.3 for large text — 18.66px bold and up, which the team name, the
+ * tab labels and the back chevron all are.
+ */
+export const LARGE_TEXT_CONTRAST = 3;
+
+/**
+ * Whether text on a team-coloured surface should be light or dark.
+ *
+ * A tone, not a colour, so the two outcomes stay in `tokens.css` where every
+ * other colour lives — the component picks a class and the stylesheet decides
+ * what `light` and `dark` actually are.
+ *
+ * **This reaches 3:1, not 4.5:1, and cannot do better.** Six teams read better
+ * with dark text, and three colours — Atlanta and Portland red `#E03A3E`, and
+ * Brooklyn grey `#7A7A7A` — fail 4.5:1 against white *and* near-black, topping
+ * out around 4.4 whichever way they go. No choice of text colour fixes that;
+ * only changing the background would, and the background is the team's.
+ *
+ * So the rule the header has to keep is: **nothing smaller than large text
+ * sits directly on the team colour.** The design already does this — the
+ * record, rank and streak chips each sit on their own darker pill, and the
+ * follow control has its own border — and the test below pins the 3:1 floor
+ * for all 30 so a new team colour cannot quietly drop under it.
+ */
+export function onTeamColor(hex: string): OnTeamTone {
+  if (!/^#[0-9a-fA-F]{6}$/.test(hex)) return 'light';
+
+  return contrastRatio(hex, NEAR_BLACK) > contrastRatio(hex, WHITE) ? 'dark' : 'light';
+}
+
 /**
  * Lightens a team colour just enough to read as a bar against the panel.
  *

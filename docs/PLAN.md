@@ -297,7 +297,11 @@ _Header_
 
 - ☐ The header carries the team's own colour, from the data, with a fallback for a team
   that has none.
-- ☐ Header text switches to dark on a light team colour, clearing AA for all 30 teams.
+- ☐ Header text switches to dark on a light team colour, clearing AA for large text on
+  all 30 of them.
+- ☐ Nothing smaller than large text sits directly on the team colour. Three league
+  colours cannot clear the normal-text ratio against white _or_ near-black, so the
+  chips carry their own pill rather than relying on a text colour that cannot exist.
 - ☐ Record, conference rank, and streak render as chips; the rank chip links to
   standings.
 - ☐ The Follow / Following control carries `aria-pressed`, and its star is filled only

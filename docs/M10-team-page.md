@@ -174,9 +174,16 @@ Unblocked by the remaining tab designs; touches no layout.
   becomes a container, the game link covers it via an `::after` overlay, and the team
   lines become siblings raised above it. The feed's existing tests and visual baselines
   are the check.
-- **Team colour behind header text.** Light team colours (Miami, the Lakers' gold
-  accents) need dark text. `onTeamColor()` decides by contrast and is tested against all
-  30 colours.
+- **Team colour behind header text.** Six teams read better with dark text, and
+  `onTeamColor()` picks by contrast, asserted across all 30 colours read from the
+  fixture rather than a hand-picked list. Measured at step 6: every colour clears
+  **3:1** with the better tone, but **Atlanta and Portland red `#E03A3E` and Brooklyn
+  grey `#7A7A7A` cannot clear 4.5:1 against white or near-black** — they top out around
+  4.4 whichever way they go. No text colour fixes that; only changing the background
+  would, and the background is the team's. So the header's rule is that **nothing
+  smaller than large text sits directly on the team colour**. The design already obeys
+  it — the record, rank and streak chips each sit on their own darker pill — and a test
+  pins both the 3:1 floor and the identity of the three teams that force the rule.
 - **Season trend at 82 games.** Four pixels a bar on a 390px viewport. Minimum bar width
   plus horizontal scroll.
 

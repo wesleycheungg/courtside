@@ -147,3 +147,35 @@ export function formatTipoff(isoInstant: string): string {
     minute: '2-digit',
   });
 }
+
+const MINUTE = 60_000;
+const HOUR = 60 * MINUTE;
+const DAY = 24 * HOUR;
+const WEEK = 7 * DAY;
+
+/**
+ * How long ago something happened, as a news list writes it: "just now",
+ * "42m ago", "3h ago", "2d ago", then a plain date once it is over a week
+ * old, because "9d ago" is harder to place than "1 Dec".
+ *
+ * `now` is a parameter rather than a call to `Date.now()` so the output is a
+ * function of its inputs and the tests need no fake timers.
+ *
+ * Every unit rounds down, so a thing reads as "1h ago" right up until it has
+ * genuinely been two hours. A timestamp in the future — clock skew between
+ * the reader and the publisher — reads as "just now" rather than as a
+ * negative age.
+ */
+export function timeAgo(isoInstant: string, now: number): string {
+  const elapsed = now - new Date(isoInstant).getTime();
+
+  if (Number.isNaN(elapsed) || elapsed < MINUTE) return 'just now';
+  if (elapsed < HOUR) return `${Math.floor(elapsed / MINUTE)}m ago`;
+  if (elapsed < DAY) return `${Math.floor(elapsed / HOUR)}h ago`;
+  if (elapsed < WEEK) return `${Math.floor(elapsed / DAY)}d ago`;
+
+  return new Date(isoInstant).toLocaleDateString(undefined, {
+    month: 'short',
+    day: 'numeric',
+  });
+}
