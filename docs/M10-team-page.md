@@ -73,6 +73,13 @@ direction — `lower` is better for defensive rating and turnovers, `higher` for
 Ranking reads unrounded values, so rounding never manufactures a tie between two teams
 that are not level.
 
+`rankBy` throws on a value it cannot rank rather than returning one. The quiet version
+is worse than useless: `NaN` is not found in the sorted copy, which reads as rank 0,
+which fills the bar completely and presents a broken number as the best in the league.
+**The normalizer must therefore drop a team with no ratings from the field entirely**
+rather than ranking it with a hole where its value should be — a team that has not
+played has no offence yet, not the worst one.
+
 `Pace` treats every game as 48 minutes, so an overtime game slightly understates it.
 Kept deliberately: it is consistent with ESPN's own `avgPoints` and every other per-game
 figure on the page, and the error is well under a possession.
