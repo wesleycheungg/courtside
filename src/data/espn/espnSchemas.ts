@@ -399,6 +399,85 @@ export const espnByTeamStatsSchema = z.object({
 export type EspnByTeamStats = z.infer<typeof espnByTeamStatsSchema>;
 export type EspnByTeamEntry = EspnByTeamStats['teams'][number];
 
+/**
+ * League-wide injuries, `nba/injuries`.
+ *
+ * Team-scoped is not an option: `teams/{id}/injuries` returns `{}`. Groups
+ * are keyed by team id, and **a team with no injuries is absent from the
+ * array entirely** rather than present and empty — which is how the empty
+ * state gets exercised, Boston having had none at capture.
+ *
+ * An injury carries no `athlete.id`, so a row names a player it cannot link
+ * to, and `status` is not modelled as an enum: only "Out" has ever been seen
+ * while the design shows Questionable and Probable.
+ */
+export const espnInjuryItemSchema = z.object({
+  id: z.string().optional(),
+  status: z.string().optional(),
+  shortComment: z.string().optional(),
+  athlete: z.object({
+    displayName: z.string(),
+    position: z.object({ abbreviation: z.string().optional() }).nullish(),
+  }),
+  details: z
+    .object({
+      type: z.string().optional(),
+      detail: z.string().optional(),
+      side: z.string().optional(),
+      returnDate: z.string().optional(),
+    })
+    .optional(),
+  type: z
+    .object({
+      description: z.string().optional(),
+      abbreviation: z.string().optional(),
+    })
+    .optional(),
+});
+
+export const espnInjuriesSchema = z.object({
+  injuries: z.array(
+    z.object({
+      id: z.string(),
+      displayName: z.string().optional(),
+      injuries: z.array(espnInjuryItemSchema),
+    }),
+  ),
+});
+
+export type EspnInjuries = z.infer<typeof espnInjuriesSchema>;
+
+/**
+ * Team news, `nba/news?team={id}`.
+ *
+ * `id` arrives as a number here, unlike every other id ESPN sends us, so it
+ * is accepted either way and stringified at the boundary. `type` is the
+ * useful category — Preview, Recap, Story — where `categories[]` is mostly
+ * "NBA" repeated. Images come in kinds: `header` is a photograph, `stitcher`
+ * a generated matchup graphic.
+ */
+export const espnNewsImageSchema = z.object({
+  type: z.string().optional(),
+  url: z.string(),
+});
+
+export const espnNewsArticleSchema = z.object({
+  id: z.union([z.string(), z.number()]),
+  type: z.string().optional(),
+  headline: z.string(),
+  published: z.string(),
+  images: z.array(espnNewsImageSchema).optional(),
+  links: z.object({ web: z.object({ href: z.string() }).optional() }).optional(),
+});
+
+export type EspnNewsImage = z.infer<typeof espnNewsImageSchema>;
+
+export const espnNewsSchema = z.object({
+  articles: z.array(espnNewsArticleSchema),
+});
+
+export type EspnNews = z.infer<typeof espnNewsSchema>;
+
 export const espnRosterStatSchema = z.object({
   name: z.string(),
   displayName: z.string().optional(),
