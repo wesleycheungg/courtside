@@ -271,7 +271,92 @@ catch-up as well as the new quality tooling. It is the gate where CI starts bloc
 
 ---
 
+## M10 — Team page ☐
+
+A team's own screen, and the favorites mechanism that finally gives Following something
+to list. Working notes, including what ESPN does and does not return, are in
+`docs/M10-team-page.md`.
+
+**Build order.** The data layer first — provider methods, proxy routes, and the pure
+functions behind the derived stats — with no layout attached, then the page on top of
+it. Same reasoning as M2: the seam is the interface, so the page cannot be blocked on
+an endpoint and the endpoints cannot be blocked on a design.
+
+**Acceptance criteria**
+
+_Route and entry points_
+
+- ☐ `/team/:teamId` renders a team page, and a direct hit or a refresh works.
+- ☐ Team names in the standings table, the games feed, and the game detail header all
+  navigate to it.
+- ☐ No feed row nests one interactive element inside another: the game link and the two
+  team links are siblings, and the whole row is still clickable.
+- ☐ The back control returns to the previous screen.
+
+_Header_
+
+- ☐ The header carries the team's own colour, from the data, with a fallback for a team
+  that has none.
+- ☐ Header text switches to dark on a light team colour, clearing AA for all 30 teams.
+- ☐ Record, conference rank, and streak render as chips; the rank chip links to
+  standings.
+- ☐ The Follow / Following control carries `aria-pressed`, and its star is filled only
+  when following.
+
+_Favorites_
+
+- ☐ Favorites go through a `FavoritesStore` interface with localStorage behind it; no
+  component imports the implementation, so a backend can replace it later.
+- ☐ A followed team survives a reload.
+- ☐ Unfollowing raises a toast naming the team, carrying Undo and a dismiss control, and
+  it clears itself after five seconds.
+- ☐ Undo restores the team.
+- ☐ Following raises a short toast with no undo.
+- ☐ Toasts are announced to assistive tech rather than only drawn.
+- ☐ The Following tab lists followed teams, each linking to its team page.
+
+_Tabs_
+
+- ☐ The open tab is reflected in the URL and survives a refresh; `?tab=roster` deep-links
+  straight to the roster.
+- ☐ Form shows the last five results with a W/L chip, opponent, score and margin, each
+  linking to its game; "Show all" expands to the full season and collapses again.
+- ☐ Season trend charts point margin per game, wins above the zero line and losses below,
+  and carries a text summary that conveys the same thing without the chart.
+- ☐ Team leaders show points, rebounds and assists, each linking to that player.
+- ☐ The standings snippet shows the team with its neighbours above and below, marks the
+  team's own row by more than colour, and links to the full table.
+- ☐ The injury report lists player, injury, note and a status badge; a team with no
+  injuries says so rather than rendering an empty panel.
+- ☐ Schedule lists upcoming games with date, opponent, time and TV, then results, newest
+  first.
+- ☐ Roster lists number, name, position, height and age, each row linking to the player.
+- ☐ Stats show offensive, defensive and net rating, 3PT%, rebounds, pace and turnovers,
+  each with a league rank and a bar where fuller means a better rank — including for
+  defensive rating and turnovers, where lower is better.
+- ☐ News shows headline, category, time ago and a thumbnail.
+
+_Data_
+
+- ☐ `getTeam`, `getTeamSchedule`, `getTeamStats`, `getTeamInjuries` and `getTeamNews` are
+  on `DataProvider`; `getTeamRoster` gains height and age.
+- ☐ Margin, form, streak and stat rank are pure functions in `src/lib/`, with unit tests.
+- ☐ The four ratings and the league ranks ESPN does not publish are computed from
+  league-wide data, with the derivation recorded — not fabricated and not quietly
+  dropped.
+- ☐ Every new endpoint is proxied, Zod-validated, cached, and under contract snapshot.
+- ☐ The league-wide injuries payload is filtered to one team at the proxy, so the browser
+  never receives the other 29.
+- ☐ MockProvider serves Celtics fixtures matching the design; every other team gets its
+  real record, rank and streak, with deliberate empty states for the rest.
+- ☐ Loading, empty and error each render deliberately on every tab, and one tab's failure
+  does not take the page down with it.
+- ☐ No serious or critical a11y violations on any of the five tabs.
+
+---
+
 ## Later
 
-Shot charts · win probability · following and alerts · other leagues (the data model and
-feed grouping already allow for this) · news.
+Shot charts · win probability · alerts · following players as well as teams · other
+leagues (the data model and feed grouping already allow for this) · news as a section
+rather than a team tab.
