@@ -21,6 +21,8 @@ const OUT = new URL('../src/data/espn/fixtures/', import.meta.url);
 
 /** Phoenix. Any team would do; one is captured so the roster shape is pinned. */
 const ROSTER_TEAM_ID = '21';
+/** Boston, because the team page design is the Celtics. */
+const TEAM_ID = '2';
 
 const today = new Date().toISOString().slice(0, 10).replaceAll('-', '');
 const date = process.argv[2] ?? today;
@@ -65,6 +67,26 @@ await capture(
   `roster-${ROSTER_TEAM_ID}-${capturedOn}`,
   `${WEB}/teams/${ROSTER_TEAM_ID}/roster?enable=stats`,
 );
+
+// The team page (M10). Two endpoints that look like they should work do not:
+// `teams/{id}/injuries` returns `{}`, and `v3/.../teams/{id}/statistics` 404s.
+// Injuries therefore come league-wide and are filtered at the proxy, and team
+// stats come from the by-team table, which is the whole league in one call —
+// which is also what makes a league rank computable, since ESPN's own `ranks`
+// are division ranks (1-5), not league ones.
+await capture(`team-${TEAM_ID}-${capturedOn}`, `${SITE}/teams/${TEAM_ID}`);
+await capture(
+  `team-schedule-${TEAM_ID}-${capturedOn}`,
+  `${SITE}/teams/${TEAM_ID}/schedule`,
+);
+// No `season` param: ESPN defaults to the current one, so this cannot rot at a
+// season rollover the way a pinned year would.
+await capture(
+  `team-stats-byteam-${capturedOn}`,
+  `${WEB}/statistics/byteam?region=us&lang=en&contentorigin=espn&limit=40`,
+);
+await capture(`injuries-${capturedOn}`, `${SITE}/injuries`);
+await capture(`team-news-${TEAM_ID}-${capturedOn}`, `${SITE}/news?team=${TEAM_ID}`);
 
 const live = scoreboard?.events?.filter(
   (e) => e.competitions[0].status.type.state === 'in',
