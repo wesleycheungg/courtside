@@ -232,9 +232,35 @@ describe('MockProvider.getTeamRoster', () => {
     expect(rookie?.seasonAverages).toBeUndefined();
   });
 
-  it('throws for a team with no roster fixture', async () => {
-    await expect(providerAt(DURING_Q3).getTeamRoster('gsw')).rejects.toThrow(
-      /no roster fixture/i,
+  it('has no roster for a team whose squad is not written, rather than failing', async () => {
+    // Every team in the league has a page now, and only the few the design
+    // covers have a written squad. This used to throw, which put
+    // "No roster fixture for team nyk" on screen where the Roster tab
+    // should simply have said it has none.
+    await expect(providerAt(DURING_Q3).getTeamRoster('gsw')).resolves.toEqual([]);
+  });
+
+  it('still throws for a team that does not exist', async () => {
+    await expect(providerAt(DURING_Q3).getTeamRoster('nope')).rejects.toThrow(
+      /Unknown team/,
     );
+  });
+
+  it('has a roster for every team that can appear before tip-off', async () => {
+    // What the old throw was really guarding: a scheduled fixture whose
+    // team has no squad would leave the pre-game box score empty. Asserted
+    // over the fixtures, so it fails in CI rather than in front of a reader.
+    const provider = providerAt(DURING_Q3);
+    const scheduled = (await provider.getGames('2026-11-04')).filter(
+      (game) => game.state.status === 'scheduled',
+    );
+
+    expect(scheduled.length).toBeGreaterThan(0);
+    for (const game of scheduled) {
+      for (const team of [game.away, game.home]) {
+        const roster = await provider.getTeamRoster(team.id);
+        expect(roster.length, `${team.id} has no roster fixture`).toBeGreaterThan(0);
+      }
+    }
   });
 });

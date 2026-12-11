@@ -7,8 +7,12 @@ import './GameHeader.css';
 function TeamColumn({ team }: { team: TeamRef }) {
   return (
     <div className="game-header__team">
-      <TeamLogo abbreviation={team.abbreviation} color={team.color} size="lg" />
-      <p className="game-header__team-name">{team.name}</p>
+      {/* Logo and name are one link, so the whole crest is a target rather
+          than just the word under it. */}
+      <Link to={`/team/${team.id}`} className="game-header__team-link">
+        <TeamLogo abbreviation={team.abbreviation} color={team.color} size="lg" />
+        <span className="game-header__team-name">{team.name}</span>
+      </Link>
       <p className="game-header__team-meta">{team.record}</p>
     </div>
   );
