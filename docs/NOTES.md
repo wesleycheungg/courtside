@@ -1086,3 +1086,51 @@ ordinary rotation night 6.4, a strong starter 8.5, a 40-point triple-double
   already parses, so there is no schema change and no snapshot churn. A live
   assertion that `STL`, `BLK`, `TO` and `FT` are still in that array belongs
   with the next contract pass.
+
+---
+
+## Flaky under load: assorted timeouts (first seen 2026-12-10)
+
+Found during M10, in a full `test:unit` run that had nothing to do with the
+work in progress.
+
+The first symptom was `db/validations.test.ts > a corrupted score > is caught
+by final_score_matches_quarters` failing about one run in ten. The initial
+guess written here was a PGlite race, seeding rows and reading them straight
+back. **That guess was wrong**, and the correction is the useful part.
+
+Repeating the full suite produced a _different_ failing test almost every
+time — `GameRow`, `HealthPage`, `DatePicker`, `BoxScoreTab`,
+`GameDetailPage` — with no overlap between runs, and every failure was
+`Test timed out in 5000ms` rather than an assertion. That is not five flaky
+tests; it is one flaky environment. The machine was carrying a load average
+of ~14 with about 75 MB of free memory at the time, and no stray vitest
+processes of our own. Vitest also reports creating a jsdom environment 43
+times, ~74 s in total, which is 41% of the tracked run time and the thing
+most exposed to a loaded box.
+
+**No test was changed and nothing was quarantined.** The suite passes
+cleanly when the machine is not saturated. Recorded per TEST_PLAN §9 because
+"it went green on the retry" is exactly the reasoning that rule exists to
+stop, and because the first diagnosis being wrong is worth more to the next
+reader than the symptom.
+
+Two things were ruled out before settling on load. The 450 KB by-team
+fixture added in M10 is the largest in the repo and is imported by two test
+files, so it was the obvious suspect: excluding those two files and then
+running the whole suite including them made no difference. And once the
+machine settled to a load average of 7-10, three consecutive full runs came
+back 697/697 with no retries and no changes.
+
+If this starts happening in CI rather than on one busy laptop, the lever is
+the default 5 s `testTimeout`, or vitest's own suggestion of
+`pool: 'vmThreads'` to stop rebuilding jsdom 43 times — not per-test retries.
+
+### Process note
+
+The run that found it was also a near miss. The gate was chained as
+`npm run test:unit 2>&1 | grep -E "Tests " && git commit`, and `grep` exits 0
+whenever it matches a line — including the line reporting two failures. The
+commit went through on a red suite. The tree was green when re-checked and
+the commit stands, but the lesson is to gate on the exit code of the test
+command itself, never on a pipeline ending in `grep`.
