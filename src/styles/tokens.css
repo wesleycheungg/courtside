@@ -20,6 +20,18 @@
   --color-secondary: #4c9aff;
   --color-on-team: #ffffff;
 
+  /* Two golds, not one. "Followed" and "uncertain" are different meanings
+     and should stay separately adjustable even though the hues are close. */
+  --color-favorite: #f5c518;
+  --color-warn: #e0a830;
+
+  /* A scrim for anything sitting on a team colour. Gold on a gold team is
+     1.06:1 — the follow control would vanish on Indiana — so controls over
+     the header get this behind them rather than relying on the team colour.
+     At 50% the gold clears AA on all 30; the worst, San Antonio's grey, is
+     5.1:1. */
+  --color-on-team-scrim: rgb(14 17 22 / 50%);
+
   /* Status — read off the designs. Live is deliberately distinct from accent
      so "in progress" never reads as "selected". */
   --color-live: #ff4d4f;

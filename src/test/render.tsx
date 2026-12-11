@@ -3,6 +3,9 @@ import { render, type RenderOptions, type RenderResult } from '@testing-library/
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { DataProviderScope } from '../data/ProviderContext';
+import { FavoritesScope } from '../data/favorites/FavoritesContext';
+import { ToastScope } from '../components/Toast';
+import type { FavoritesStore } from '../data/favorites/FavoritesStore';
 import type { DataProvider } from '../data/provider';
 
 interface Options extends Omit<RenderOptions, 'wrapper'> {
@@ -12,6 +15,17 @@ interface Options extends Omit<RenderOptions, 'wrapper'> {
   path?: string;
   /** Stub provider. Components get this instead of the real one. */
   provider?: DataProvider;
+  /** In-memory favorites, so a test never reaches for localStorage. */
+  favorites?: FavoritesStore;
+  /**
+   * Opt in to the toast host. It is deliberately off by default: the host
+   * keeps an empty `role="status"` mounted so an announcement is never
+   * inserted into a region that did not already exist, and a second status
+   * role would make `getByRole('status')` ambiguous in every loading-state
+   * test. The real app mounts it always — two live regions is legal, and
+   * only the query is ambiguous, not the page.
+   */
+  toasts?: boolean;
 }
 
 /**
@@ -19,11 +33,22 @@ interface Options extends Omit<RenderOptions, 'wrapper'> {
  * query client, and a data provider. Query retries are off so a failing query
  * fails the test promptly instead of being retried into a timeout.
  */
+function MaybeToasts({ enabled, children }: { enabled: boolean; children: ReactNode }) {
+  return enabled ? <ToastScope>{children}</ToastScope> : <>{children}</>;
+}
+
 export function renderWithProviders(
   ui: ReactElement,
   options: Options = {},
 ): RenderResult {
-  const { route = '/', path, provider, ...renderOptions } = options;
+  const {
+    route = '/',
+    path,
+    provider,
+    favorites,
+    toasts = false,
+    ...renderOptions
+  } = options;
 
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false, gcTime: 0 } },
@@ -33,15 +58,19 @@ export function renderWithProviders(
     return (
       <QueryClientProvider client={queryClient}>
         <DataProviderScope {...(provider ? { provider } : {})}>
-          <MemoryRouter initialEntries={[route]}>
-            {path ? (
-              <Routes>
-                <Route path={path} element={children} />
-              </Routes>
-            ) : (
-              children
-            )}
-          </MemoryRouter>
+          <FavoritesScope {...(favorites ? { store: favorites } : {})}>
+            <MaybeToasts enabled={toasts}>
+              <MemoryRouter initialEntries={[route]}>
+                {path ? (
+                  <Routes>
+                    <Route path={path} element={children} />
+                  </Routes>
+                ) : (
+                  children
+                )}
+              </MemoryRouter>
+            </MaybeToasts>
+          </FavoritesScope>
         </DataProviderScope>
       </QueryClientProvider>
     );
