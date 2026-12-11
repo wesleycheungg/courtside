@@ -14,12 +14,18 @@ export class HealthPage {
   readonly checkedAt: Locator;
   readonly refresh: Locator;
   readonly failure: Locator;
+  readonly loading: Locator;
 
   constructor(private readonly page: Page) {
     this.status = page.locator('.health__pill');
     this.checkedAt = page.getByText(/^Checked /);
     this.refresh = page.getByRole('button', { name: /^Refresh/ });
     this.failure = page.getByRole('alert');
+    // Named, because the app has more than one live region: the toast host
+    // is a permanently mounted status so an announcement is never inserted
+    // into a region that did not already exist. A bare getByRole('status')
+    // would match both, and would be a weaker assertion even if it did not.
+    this.loading = page.getByRole('status').filter({ hasText: 'Loading health report' });
   }
 
   panel(name: string): Locator {
