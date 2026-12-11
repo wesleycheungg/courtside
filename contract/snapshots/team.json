@@ -1,0 +1,32 @@
+{
+  "schema": "team",
+  "snapshotVersion": 1,
+  "fingerprint": "fbf6ecd80513",
+  "fields": {
+    "team": "object",
+    "team.abbreviation": "string",
+    "team.alternateColor": "string?",
+    "team.color": "string?",
+    "team.displayName": "string",
+    "team.id": "string",
+    "team.location": "string?",
+    "team.logo": "string?",
+    "team.logos": "array?",
+    "team.logos[]": "object",
+    "team.logos[].href": "string",
+    "team.logos[].rel": "array?",
+    "team.logos[].rel[]": "string",
+    "team.name": "string?",
+    "team.record": "object?",
+    "team.record.items": "array?",
+    "team.record.items[]": "object",
+    "team.record.items[].stats": "array?",
+    "team.record.items[].stats[]": "object",
+    "team.record.items[].stats[].name": "string",
+    "team.record.items[].stats[].value": "number",
+    "team.record.items[].summary": "string?",
+    "team.record.items[].type": "string?",
+    "team.shortDisplayName": "string?",
+    "team.standingSummary": "string?"
+  }
+}

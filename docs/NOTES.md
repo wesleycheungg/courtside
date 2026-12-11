@@ -1134,3 +1134,35 @@ whenever it matches a line — including the line reporting two failures. The
 commit went through on a red suite. The tree was green when re-checked and
 the commit stands, but the lesson is to gate on the exit code of the test
 command itself, never on a pipeline ending in `grep`.
+
+---
+
+## Upstream drift: a pre-game summary no longer carries team records (2026-12-10)
+
+Found by the live contract suite while adding the M10 endpoints to it — the
+suite doing exactly the job it exists for, on an endpoint this milestone does
+not touch.
+
+`contract/espn.contract.ts > ESPN summary > still sends the record key in
+singular form, or the plural one we also accept` now fails. Checked by hand
+against event 401909456 (BOS v SA, state `pre`): each competitor carries
+`id, uid, order, homeAway, team, possession` and **neither `record` nor
+`records`**. A finished game still carries them.
+
+**User-visible effect:** before tip-off, the game detail header shows no
+team records. It degrades rather than breaks — `record` is optional on
+`TeamRef`, so `overallRecord` returns undefined and the chip is simply
+absent — which is why nothing else noticed.
+
+**Deliberately not fixed in the M10 branch.** It is M3/M9 territory, and the
+fix is a design decision rather than a test tweak: either relax the
+assertion to pre-game-only and accept a header without records, or join the
+standings for them the way the team page header already does. Both are real
+choices and neither belongs in a branch about team pages.
+
+The contract suite is scheduled and off the PR path, so this reds no merge —
+but it will red every scheduled run until someone picks it up, which is the
+one failure mode that trains people to ignore a suite.
+
+All thirteen of the new M10 contract assertions passed against live ESPN in
+the same run.
