@@ -271,7 +271,7 @@ catch-up as well as the new quality tooling. It is the gate where CI starts bloc
 
 ---
 
-## M10 — Team page ☐
+## M10 — Team page ◐ (data layer done, page in progress)
 
 A team's own screen, and the favorites mechanism that finally gives Following something
 to list. Working notes, including what ESPN does and does not return, are in
@@ -342,16 +342,16 @@ _Tabs_
 
 _Data_
 
-- ☐ `getTeam`, `getTeamSchedule`, `getTeamStats`, `getTeamInjuries` and `getTeamNews` are
+- ☑ `getTeam`, `getTeamSchedule`, `getTeamStats`, `getTeamInjuries` and `getTeamNews` are
   on `DataProvider`; `getTeamRoster` gains height and age.
-- ☐ Margin, form, streak and stat rank are pure functions in `src/lib/`, with unit tests.
-- ☐ The four ratings and the league ranks ESPN does not publish are computed from
+- ☑ Margin, form, streak and stat rank are pure functions in `src/lib/`, with unit tests.
+- ☑ The four ratings and the league ranks ESPN does not publish are computed from
   league-wide data, with the derivation recorded — not fabricated and not quietly
   dropped.
-- ☐ Every new endpoint is proxied, Zod-validated, cached, and under contract snapshot.
-- ☐ The league-wide injuries payload is filtered to one team at the proxy, so the browser
+- ☑ Every new endpoint is proxied, Zod-validated, cached, and under contract snapshot.
+- ☑ The league-wide injuries payload is filtered to one team at the proxy, so the browser
   never receives the other 29.
-- ☐ MockProvider serves Celtics fixtures matching the design; every other team gets its
+- ☑ MockProvider serves Celtics fixtures matching the design; every other team gets its
   real record, rank and streak, with deliberate empty states for the rest.
 - ☐ Loading, empty and error each render deliberately on every tab, and one tab's failure
   does not take the page down with it.
