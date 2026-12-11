@@ -3,6 +3,7 @@ import { AppShell } from './AppShell';
 import { GamesPage } from '../features/games/GamesPage';
 import { GameDetailPage } from '../features/game/GameDetailPage';
 import { PlayerPage } from '../features/player/PlayerPage';
+import { TeamPage } from '../features/team/TeamPage';
 import { LeaguesPage } from '../features/leagues/LeaguesPage';
 import { HealthPage } from '../features/health/HealthPage';
 import { FollowingPage } from '../features/following/FollowingPage';
@@ -17,6 +18,7 @@ export const routes: RouteObject[] = [
       { index: true, element: <GamesPage /> },
       { path: 'game/:gameId', element: <GameDetailPage /> },
       { path: 'player/:playerId', element: <PlayerPage /> },
+      { path: 'team/:teamId', element: <TeamPage /> },
       { path: 'leagues', element: <LeaguesPage /> },
       { path: 'following', element: <FollowingPage /> },
       { path: 'news', element: <NewsPage /> },

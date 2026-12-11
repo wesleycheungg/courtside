@@ -4,6 +4,40 @@
   gap: var(--space-3);
   align-items: center;
   padding: var(--space-4);
+  /* The anchor point for the stretched game link below. */
+  position: relative;
+}
+
+/*
+ * The whole row opens the game, without the row being a link.
+ *
+ * A single <a> wrapping everything left nowhere to put a team link —
+ * nesting one is invalid HTML and a certain axe failure. Instead this link
+ * carries only the screen-reader summary and is stretched across the row by
+ * a pseudo-element, so the row stays fully clickable while the team names
+ * sit above it as ordinary siblings.
+ */
+.game-row__game-link {
+  /* Absolute, not just an ::after overlay: `.game-row` is a two-column grid,
+     and an in-flow link would be a third grid item — it pushed the status
+     into the teams' column and collapsed the team-name track to zero width.
+     Out of flow, it covers the row and takes part in no layout. */
+  position: absolute;
+  inset: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Raised above the overlay, so these catch their own clicks. */
+.game-row__team-link {
+  position: relative;
+  z-index: 1;
+  color: inherit;
+  text-decoration: none;
+}
+
+.game-row__team-link:hover {
+  text-decoration: underline;
 }
 
 .game-row__status {

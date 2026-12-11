@@ -1166,3 +1166,99 @@ one failure mode that trains people to ignore a suite.
 
 All thirteen of the new M10 contract assertions passed against live ESPN in
 the same run.
+
+---
+
+## M10 — Team page (2026-12-11)
+
+Route, five tabs, favorites and toasts, shipped as two stacked PRs: the data
+layer first with no layout attached, then the page on top.
+
+**Tests:** 784 unit and component, up from 524 — 260 added. 184 e2e across
+two viewports, up from 150. 42 axe scans, up from 30. 14 visual snapshots
+added, 0 changed. Smoke 38 tests in 35s, inside the two-minute budget. Full
+e2e 54s locally.
+
+### What ESPN does not have
+
+Four of the seven rows on the Stats tab do not exist upstream — no
+offensive, defensive or net rating, and no pace — and neither does a league
+rank, since ESPN's `ranks` array is division ranks, 1-5. Both gaps close
+because the by-team endpoint returns the whole league in one response, so
+the ratings are computed per team and then ranked against each other. The
+derivation is in `docs/M10-team-page.md`.
+
+The formula was written down wrong first. Rating the offence against the
+team's own possession estimate and the defence against the opponents' reads
+Boston's net as 7.42, when they actually outscored opponents by 8.75 per 100. The whole of that gap is the choice of denominator. One shared estimate
+makes net rating exactly the point differential per 100, which is what a
+reader takes it to mean, and a test asserts that identity rather than
+describing it.
+
+### Bugs found by looking rather than by testing
+
+- **The feed restructure collapsed a column, invisibly.** Giving the row a
+  stretched game link made it a third item in a two-column grid: the status
+  moved into the teams' column and the team-name track went to zero width.
+  Every test still passed — the names were in the DOM, just 0px wide. Only
+  the screenshot showed it. The link is absolutely positioned now, and the
+  visual baselines confirm the restructure changed no pixels.
+- **Twenty-nine teams showed a fixture detail as an error.** Opening any
+  team without a written squad read "Could not load team leaders. No roster
+  fixture for team nyk". `getTeamRoster` threw for a known team with no
+  fixture — right in M9, when only teams in a scheduled game needed one, and
+  wrong once every team had a page. It now returns an empty roster for a
+  known team and throws only for an unknown id, and the gap the throw really
+  guarded is a fixture-integrity test that fails in CI instead.
+- **The leader cards rendered scrambled** because `SummaryTab.css` already
+  defines `.leaders__link`, `.leaders__stat`, `.leaders__name` and
+  `.leaders__value`, and this app has no CSS modules. Rather than fix the
+  four by hand, every class the milestone introduced was scanned against
+  every other stylesheet; those four were the only real hits and
+  `.team-stats` against their `.team-stats__row` was a near miss worth
+  removing too.
+
+### Deliberate design choices
+
+- **Gold on a gold team is 1.06:1.** The follow control would have been
+  invisible on Indiana. Controls over the team-coloured header sit on a
+  scrim token; at 50% the gold clears AA on all 30, worst case San Antonio's
+  grey at 5.1:1. A small, deliberate departure from the mockup, which draws
+  the pill as gold on transparent — fine on Celtics green and nowhere else.
+- **Header text reaches 3:1, not 4.5:1, and cannot do better.** Atlanta and
+  Portland red and Brooklyn grey fail 4.5:1 against white _and_ near-black.
+  No text colour fixes that; only changing the background would, and the
+  background is the team's. So nothing smaller than large text sits directly
+  on the team colour — the chips carry their own scrim, which is what the
+  design already did. The step-1 acceptance criterion promised AA outright
+  and was corrected.
+- **`Team` carries no streak.** The header chip derives it from the schedule
+  the Form panel is already reading, so the two cannot contradict each
+  other — and ESPN's own `streak` is a bare number whose sign for a losing
+  run has never been observed.
+- **Favorites are not a `DataProvider` method**, for the same reason
+  `/api/health` is not one: user state, not league data. A mock favorites
+  list would not stand in for anything.
+- **The toast host keeps an empty `role="status"` mounted**, so an
+  announcement is never inserted into a region that did not already exist.
+  The cost is that a bare `getByRole('status')` is now ambiguous; the
+  loading regions are named in their Page Objects instead, which makes those
+  assertions say what they always meant.
+
+### Not done
+
+- **News thumbnails are live-only.** The mock carries none, because an
+  external image URL would break the rule that a fresh clone works with no
+  network. The design shows them and the ESPN provider supplies them.
+- **Injury rows do not link to players.** The league injuries payload
+  carries no `athlete.id`.
+- **A pre-game summary no longer carries team records.** Found by the
+  contract suite while adding M10's endpoints, on an endpoint this milestone
+  does not touch. Game detail headers show no record before tip-off. Written
+  up above and left for its own change, since the fix is a design decision.
+
+### Flaky
+
+The suite went red three times mid-milestone with a different test each
+time, always a 5s timeout rather than an assertion. It was machine load, not
+the tests — see the entry above, including the first diagnosis being wrong.

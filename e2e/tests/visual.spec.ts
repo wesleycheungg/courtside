@@ -37,6 +37,13 @@ const SCREENS = [
   { name: 'standings-east', path: '/leagues' },
   { name: 'standings-west', path: '/leagues?conf=west' },
   { name: 'player', path: '/player/tatum' },
+  // The team page. News is pinned with simTime because its relative times
+  // ("3h ago") are derived from the clock and would otherwise drift.
+  { name: 'team-overview', path: '/team/bos' },
+  { name: 'team-schedule', path: '/team/bos?tab=schedule' },
+  { name: 'team-roster', path: '/team/bos?tab=roster' },
+  { name: 'team-stats', path: '/team/bos?tab=stats' },
+  { name: 'team-news', path: `/team/bos?tab=news&simTime=${simTime.thirdQuarter}` },
 ];
 
 for (const screen of SCREENS) {
