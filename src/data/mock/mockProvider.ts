@@ -12,12 +12,17 @@ import type {
   Conference,
   Game,
   GameDetail,
+  Injury,
+  NewsItem,
   PlayEvent,
   Player,
   PlayerStatLine,
   RosterEntry,
+  Team,
   TeamFormLine,
+  TeamScheduleEntry,
   TeamStat,
+  TeamStatLine,
 } from '../types';
 import { pickStatLeaders } from '../statLeaders';
 import type { DataProvider } from '../provider';
@@ -25,9 +30,20 @@ import {
   normalizeConference,
   normalizeGame,
   normalizeRoster,
+  normalizeTeam,
   periodLabel,
 } from './normalize';
-import type { WireGame, WireRosters, WireStandings, WireTeam } from './wire';
+import type {
+  WireGame,
+  WireRosters,
+  WireStandings,
+  WireTeam,
+  WireTeamInjuries,
+  WireTeamNews,
+  WireTeamSchedules,
+  WireTeamStats,
+} from './wire';
+import { injuryStatusOf } from '../injuries';
 import {
   SIM_GAME_ID,
   applyDetailSnapshot,
@@ -42,6 +58,10 @@ import detailsFixture from './fixtures/details.json';
 import playsFixture from './fixtures/plays.json';
 import playersFixture from './fixtures/players.json';
 import rostersFixture from './fixtures/rosters.json';
+import teamSchedulesFixture from './fixtures/teamSchedules.json';
+import teamStatsFixture from './fixtures/teamStats.json';
+import teamInjuriesFixture from './fixtures/teamInjuries.json';
+import teamNewsFixture from './fixtures/teamNews.json';
 
 interface DetailFixture {
   teamStats: TeamStat[];
@@ -58,6 +78,10 @@ const details = detailsFixture as Record<string, DetailFixture>;
 const plays = playsFixture as Record<string, PlayEvent[]>;
 const players = playersFixture as Player[];
 const rosters = rostersFixture as WireRosters;
+const teamSchedules = teamSchedulesFixture as WireTeamSchedules;
+const teamStats = teamStatsFixture as WireTeamStats;
+const teamInjuries = teamInjuriesFixture as WireTeamInjuries;
+const teamNews = teamNewsFixture as WireTeamNews;
 
 /** The simulated game's static half; its score and state come from the clock. */
 const SIM_WIRE: WireGame = {
@@ -130,6 +154,90 @@ function buildDetail(game: Game, clock: Clock): GameDetail {
   };
 }
 
+/* ── team page ────────────────────────────────────────────────────────────── */
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * Where a team sits in its conference, read off the same standings fixture
+ * the Standings screen shows. Deriving it rather than storing it means the
+ * header chip and the standings snippet cannot disagree.
+ */
+function conferencePlacing(teamId: string): {
+  conference: 'east' | 'west';
+  rank: number;
+} {
+  const wire = standingsFixture as WireStandings;
+
+  for (const id of ['east', 'west'] as const) {
+    const conference = normalizeConference(
+      id,
+      id === 'east' ? 'Eastern Conference' : 'Western Conference',
+      wire[id],
+      teamsById,
+    );
+    const row = conference.standings.find((standing) => standing.team.id === teamId);
+    if (row) return { conference: id, rank: row.rank };
+  }
+
+  // Every team in teams.json is in the standings, so this is unreachable in
+  // practice — but a default beats a throw for a header chip.
+  return { conference: 'east', rank: 0 };
+}
+
+function buildTeam(teamId: string): Team {
+  const wire = teamsById.get(teamId);
+  // Loud, like getGame and getPlayer: an unknown team id is a broken link,
+  // not an empty page.
+  if (!wire) throw new Error(`Unknown team: ${teamId}`);
+
+  const placing = conferencePlacing(teamId);
+  const wireStandings = standingsFixture as WireStandings;
+  const row = [...wireStandings.east, ...wireStandings.west].find(
+    (entry) => entry.teamId === teamId,
+  );
+
+  return {
+    ...normalizeTeam(wire, row ? { wins: row.wins, losses: row.losses } : undefined),
+    conference: placing.conference,
+    ...(placing.rank > 0 ? { conferenceRank: placing.rank } : {}),
+  };
+}
+
+function buildSchedule(teamId: string, clock: Clock): TeamScheduleEntry[] {
+  const games = teamSchedules[teamId];
+  // Empty rather than a throw: every team has a page, but only the ones the
+  // design covers have a hand-written season behind them.
+  if (!games) return [];
+
+  const today = clock.now();
+
+  return games.flatMap((game) => {
+    const opponent = teamsById.get(game.opponentTeamId);
+    if (!opponent) return [];
+
+    const date = new Date(today + game.dayOffset * DAY_MS);
+    const startsAt = `${toDateKey(date.getTime())}T${game.tipoffUtc}.000Z`;
+    const played = game.teamScore !== undefined && game.opponentScore !== undefined;
+
+    return [
+      {
+        gameId: game.gameId,
+        startsAt,
+        isHome: game.isHome,
+        opponent: normalizeTeam(opponent),
+        state: played
+          ? ({ status: 'final', wentToOvertime: false } as const)
+          : ({ status: 'scheduled', tipoff: startsAt } as const),
+        ...(played
+          ? { teamScore: game.teamScore, opponentScore: game.opponentScore }
+          : {}),
+        ...(game.broadcast ? { broadcast: game.broadcast } : {}),
+      },
+    ];
+  });
+}
+
 export interface MockProviderOptions {
   clock: Clock;
 }
@@ -171,6 +279,42 @@ export function createMockProvider({ clock }: MockProviderOptions): DataProvider
       // arrived without one — a gap in the fixtures, not an empty roster.
       if (!wire) throw new Error(`No roster fixture for team ${teamId}`);
       return normalizeRoster(wire);
+    },
+
+    async getTeam(teamId: string): Promise<Team> {
+      return buildTeam(teamId);
+    },
+
+    async getTeamSchedule(teamId: string): Promise<TeamScheduleEntry[]> {
+      return buildSchedule(teamId, clock);
+    },
+
+    async getTeamStats(teamId: string): Promise<TeamStatLine[]> {
+      // Thirty teams in the league, which is what a rank is taken against.
+      return (teamStats[teamId] ?? []).map((stat) => ({ ...stat, outOf: 30 }));
+    },
+
+    async getTeamInjuries(teamId: string): Promise<Injury[]> {
+      return (teamInjuries[teamId] ?? []).map((injury) => ({
+        ...injury,
+        // Derived from the label, exactly as the ESPN normalizer does, so a
+        // "Questionable" reads the same under either provider.
+        status: injuryStatusOf(injury.statusLabel),
+      }));
+    },
+
+    async getTeamNews(teamId: string): Promise<NewsItem[]> {
+      const now = clock.now();
+      return (teamNews[teamId] ?? []).map((item) => ({
+        id: item.id,
+        headline: item.headline,
+        category: item.category,
+        // Relative to the injected clock, so "3h ago" stays true whenever
+        // the fixture is read and a screenshot never dates itself.
+        publishedAt: new Date(now - item.hoursAgo * 60 * 60 * 1000).toISOString(),
+        ...(item.thumbnailUrl ? { thumbnailUrl: item.thumbnailUrl } : {}),
+        url: item.url,
+      }));
     },
 
     async getPlayByPlay(id: string): Promise<PlayEvent[]> {

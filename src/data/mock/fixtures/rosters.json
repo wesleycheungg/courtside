@@ -462,5 +462,136 @@
       "height": "6' 3\"",
       "age": 29
     }
+  ],
+  "bos": [
+    {
+      "playerId": "tatum",
+      "firstName": "Jayson",
+      "lastName": "Tatum",
+      "jersey": "0",
+      "positionAbbrev": "F",
+      "height": "6' 8\"",
+      "age": 28,
+      "stats": {
+        "avgPoints": "27.4",
+        "avgRebounds": "8.6",
+        "avgAssists": "5.1",
+        "fieldGoalPct": "46.2"
+      }
+    },
+    {
+      "playerId": "bos-brown",
+      "firstName": "Jaylen",
+      "lastName": "Brown",
+      "jersey": "7",
+      "positionAbbrev": "G",
+      "height": "6' 6\"",
+      "age": 29,
+      "stats": {
+        "avgPoints": "24.1",
+        "avgRebounds": "5.8",
+        "avgAssists": "3.6",
+        "fieldGoalPct": "49.1"
+      }
+    },
+    {
+      "playerId": "bos-porzingis",
+      "firstName": "Kristaps",
+      "lastName": "Porziņģis",
+      "jersey": "8",
+      "positionAbbrev": "C",
+      "height": "7' 2\"",
+      "age": 30,
+      "stats": {
+        "avgPoints": "19.6",
+        "avgRebounds": "8.9",
+        "avgAssists": "2.1",
+        "fieldGoalPct": "51.4"
+      }
+    },
+    {
+      "playerId": "bos-white",
+      "firstName": "Derrick",
+      "lastName": "White",
+      "jersey": "9",
+      "positionAbbrev": "G",
+      "height": "6' 4\"",
+      "age": 31,
+      "stats": {
+        "avgPoints": "16.3",
+        "avgRebounds": "4.2",
+        "avgAssists": "5.4",
+        "fieldGoalPct": "44.8"
+      }
+    },
+    {
+      "playerId": "bos-holiday",
+      "firstName": "Jrue",
+      "lastName": "Holiday",
+      "jersey": "4",
+      "positionAbbrev": "G",
+      "height": "6' 3\"",
+      "age": 35,
+      "stats": {
+        "avgPoints": "12.5",
+        "avgRebounds": "4.9",
+        "avgAssists": "4.8",
+        "fieldGoalPct": "45.3"
+      }
+    },
+    {
+      "playerId": "bos-pritchard",
+      "firstName": "Payton",
+      "lastName": "Pritchard",
+      "jersey": "11",
+      "positionAbbrev": "G",
+      "height": "6' 1\"",
+      "age": 28,
+      "stats": {
+        "avgPoints": "10.8",
+        "avgRebounds": "3.1",
+        "avgAssists": "3.4",
+        "fieldGoalPct": "43.7"
+      }
+    },
+    {
+      "playerId": "bos-hauser",
+      "firstName": "Sam",
+      "lastName": "Hauser",
+      "jersey": "30",
+      "positionAbbrev": "F",
+      "height": "6' 7\"",
+      "age": 28,
+      "stats": {
+        "avgPoints": "8.2",
+        "avgRebounds": "3.4",
+        "avgAssists": "1.1",
+        "fieldGoalPct": "42.9"
+      }
+    },
+    {
+      "playerId": "bos-horford",
+      "firstName": "Al",
+      "lastName": "Horford",
+      "jersey": "42",
+      "positionAbbrev": "C",
+      "height": "6' 9\"",
+      "age": 39,
+      "stats": {
+        "avgPoints": "7.9",
+        "avgRebounds": "6.1",
+        "avgAssists": "2.3",
+        "fieldGoalPct": "47.6"
+      }
+    },
+    {
+      "playerId": "bos-walsh",
+      "firstName": "Jordan",
+      "lastName": "Walsh",
+      "jersey": "27",
+      "positionAbbrev": "F",
+      "height": "6' 7\"",
+      "age": 22
+    }
   ]
 }

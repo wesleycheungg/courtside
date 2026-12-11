@@ -1,0 +1,94 @@
+{
+  "bos": [
+    {
+      "gameId": "mock-bos-tor",
+      "opponentTeamId": "tor",
+      "isHome": true,
+      "dayOffset": -14,
+      "tipoffUtc": "00:30:00",
+      "teamScore": 105,
+      "opponentScore": 109,
+      "broadcast": "NBC"
+    },
+    {
+      "gameId": "mock-bos-phi",
+      "opponentTeamId": "phi",
+      "isHome": false,
+      "dayOffset": -12,
+      "tipoffUtc": "00:00:00",
+      "teamScore": 112,
+      "opponentScore": 104
+    },
+    {
+      "gameId": "mock-bos-mia",
+      "opponentTeamId": "mia",
+      "isHome": true,
+      "dayOffset": -10,
+      "tipoffUtc": "00:30:00",
+      "teamScore": 118,
+      "opponentScore": 101,
+      "broadcast": "ESPN"
+    },
+    {
+      "gameId": "mock-bos-chi",
+      "opponentTeamId": "chi",
+      "isHome": false,
+      "dayOffset": -7,
+      "tipoffUtc": "01:00:00",
+      "teamScore": 110,
+      "opponentScore": 102
+    },
+    {
+      "gameId": "mock-bos-cle",
+      "opponentTeamId": "cle",
+      "isHome": false,
+      "dayOffset": -5,
+      "tipoffUtc": "00:00:00",
+      "teamScore": 104,
+      "opponentScore": 112,
+      "broadcast": "TNT"
+    },
+    {
+      "gameId": "mock-bos-orl",
+      "opponentTeamId": "orl",
+      "isHome": true,
+      "dayOffset": -3,
+      "tipoffUtc": "00:30:00",
+      "teamScore": 115,
+      "opponentScore": 99
+    },
+    {
+      "gameId": "mock-bos-mil",
+      "opponentTeamId": "mil",
+      "isHome": true,
+      "dayOffset": -1,
+      "tipoffUtc": "00:30:00",
+      "teamScore": 121,
+      "opponentScore": 108,
+      "broadcast": "NBC"
+    },
+    {
+      "gameId": "mock-bos-nyk-next",
+      "opponentTeamId": "nyk",
+      "isHome": false,
+      "dayOffset": 2,
+      "tipoffUtc": "00:30:00",
+      "broadcast": "ESPN"
+    },
+    {
+      "gameId": "mock-bos-det-next",
+      "opponentTeamId": "det",
+      "isHome": true,
+      "dayOffset": 4,
+      "tipoffUtc": "00:00:00"
+    },
+    {
+      "gameId": "mock-bos-ind-next",
+      "opponentTeamId": "ind",
+      "isHome": true,
+      "dayOffset": 6,
+      "tipoffUtc": "00:30:00",
+      "broadcast": "Prime Video"
+    }
+  ]
+}

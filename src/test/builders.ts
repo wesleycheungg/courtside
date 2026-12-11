@@ -295,5 +295,10 @@ export function stubProvider(overrides: ProviderOverrides = {}): DataProvider {
     getPlayer: overrides.getPlayer ?? unimplemented('getPlayer'),
     getTeamRoster: overrides.getTeamRoster ?? unimplemented('getTeamRoster'),
     getPlayByPlay: overrides.getPlayByPlay ?? unimplemented('getPlayByPlay'),
+    getTeam: overrides.getTeam ?? unimplemented('getTeam'),
+    getTeamSchedule: overrides.getTeamSchedule ?? unimplemented('getTeamSchedule'),
+    getTeamStats: overrides.getTeamStats ?? unimplemented('getTeamStats'),
+    getTeamInjuries: overrides.getTeamInjuries ?? unimplemented('getTeamInjuries'),
+    getTeamNews: overrides.getTeamNews ?? unimplemented('getTeamNews'),
   };
 }
