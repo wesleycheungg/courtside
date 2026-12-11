@@ -226,6 +226,8 @@ describe('normalizeRosterPlayer', () => {
     lastName: 'Booker',
     jersey: '15',
     positionAbbrev: 'G',
+    height: `6' 5"`,
+    age: 30,
     stats: {
       avgPoints: '24.7',
       avgRebounds: '3.2',
@@ -261,6 +263,8 @@ describe('normalizeRosterPlayer', () => {
       lastName: 'Peat',
       jersey: '18',
       positionAbbrev: 'F',
+      height: `6' 8"`,
+      age: 19,
     });
 
     expect(rookie.seasonAverages).toBeUndefined();

@@ -57,6 +57,11 @@ export function normalizeRosterAthlete(athlete: EspnRosterAthlete): RosterEntry 
     name: athlete.displayName,
     position: athlete.position?.abbreviation ?? MISSING_POSITION,
     jerseyNumber: athlete.jersey ?? '',
+    // Empty like the jersey when the source has none: a blank cell is not a
+    // claim, whereas a dash looks like a measurement that was taken and lost.
+    height: athlete.displayHeight ?? '',
+    // Absent rather than zero — nobody is 0 years old.
+    ...(athlete.age == null ? {} : { age: athlete.age }),
     ...(averages ? { seasonAverages: averages } : {}),
   };
 }

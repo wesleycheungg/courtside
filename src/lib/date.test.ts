@@ -9,6 +9,7 @@ import {
   monthGrid,
   monthLabel,
   relativeDateLabel,
+  timeAgo,
   toDateKey,
   weekdayHeadings,
 } from './date';
@@ -178,5 +179,65 @@ describe('dayOfMonth', () => {
 describe('formatTipoff', () => {
   it('renders a time of day rather than a date', () => {
     expect(formatTipoff('2026-11-02T23:30:00.000Z')).toMatch(/\d{1,2}:\d{2}/);
+  });
+});
+
+describe('timeAgo', () => {
+  const now = Date.parse('2026-12-10T12:00:00.000Z');
+  const ago = (ms: number) => new Date(now - ms).toISOString();
+
+  const SECOND = 1000;
+  const MINUTE = 60 * SECOND;
+  const HOUR = 60 * MINUTE;
+  const DAY = 24 * HOUR;
+
+  it('reads anything inside the last minute as just now', () => {
+    expect(timeAgo(ago(0), now)).toBe('just now');
+    expect(timeAgo(ago(59 * SECOND), now)).toBe('just now');
+  });
+
+  it('counts minutes up to the hour', () => {
+    expect(timeAgo(ago(MINUTE), now)).toBe('1m ago');
+    expect(timeAgo(ago(42 * MINUTE), now)).toBe('42m ago');
+    expect(timeAgo(ago(59 * MINUTE), now)).toBe('59m ago');
+  });
+
+  it('counts hours up to the day', () => {
+    expect(timeAgo(ago(HOUR), now)).toBe('1h ago');
+    expect(timeAgo(ago(23 * HOUR), now)).toBe('23h ago');
+  });
+
+  it('counts days up to the week', () => {
+    expect(timeAgo(ago(DAY), now)).toBe('1d ago');
+    expect(timeAgo(ago(6 * DAY), now)).toBe('6d ago');
+  });
+
+  it('gives a plain date once it is over a week old', () => {
+    // "9d ago" is harder to place than a date.
+    const label = timeAgo(ago(9 * DAY), now);
+
+    expect(label).not.toMatch(/ago/);
+    expect(label).toMatch(/1/);
+  });
+
+  it('rounds down, so an hour and fifty-nine minutes is still 1h', () => {
+    expect(timeAgo(ago(HOUR + 59 * MINUTE), now)).toBe('1h ago');
+  });
+
+  it('does not jump a unit early at a boundary', () => {
+    expect(timeAgo(ago(HOUR - SECOND), now)).toBe('59m ago');
+    expect(timeAgo(ago(DAY - SECOND), now)).toBe('23h ago');
+  });
+
+  it('reads a future timestamp as just now rather than as a negative age', () => {
+    // Clock skew between the reader and the publisher, not a time machine.
+    expect(timeAgo(new Date(now + HOUR).toISOString(), now)).toBe('just now');
+  });
+
+  it('takes its clock as an argument, so the same input always reads the same', () => {
+    const later = now + 3 * HOUR;
+
+    expect(timeAgo(ago(0), now)).toBe('just now');
+    expect(timeAgo(ago(0), later)).toBe('3h ago');
   });
 });

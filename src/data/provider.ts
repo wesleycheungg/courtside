@@ -10,9 +10,14 @@ import type {
   Conference,
   Game,
   GameDetail,
+  Injury,
+  NewsItem,
   PlayEvent,
   Player,
   RosterEntry,
+  Team,
+  TeamScheduleEntry,
+  TeamStatLine,
 } from './types';
 import { type Clock, resolveClock, systemClock } from './clock';
 import { createMockProvider } from './mock/mockProvider';
@@ -34,6 +39,22 @@ export interface DataProvider {
    */
   getTeamRoster(teamId: string): Promise<RosterEntry[]>;
   getPlayByPlay(id: string): Promise<PlayEvent[]>;
+
+  /**
+   * The team page. Five calls rather than one, because the tabs load
+   * independently — opening Overview should not pay for News — and because a
+   * failure in one is not a failure of the page.
+   *
+   * `teamId` is the provider's own, as everywhere else: `bos` under mock,
+   * `2` under ESPN. The two namespaces never mix.
+   */
+  getTeam(teamId: string): Promise<Team>;
+  getTeamSchedule(teamId: string): Promise<TeamScheduleEntry[]>;
+  /** Empty for a team with nothing to rank yet, never a row of zeros. */
+  getTeamStats(teamId: string): Promise<TeamStatLine[]>;
+  /** Empty for a team with nobody injured, which is the common case. */
+  getTeamInjuries(teamId: string): Promise<Injury[]>;
+  getTeamNews(teamId: string): Promise<NewsItem[]>;
 }
 
 export interface ProviderOptions {

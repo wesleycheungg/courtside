@@ -1,0 +1,2287 @@
+{
+  "header": "NBA News",
+  "link": {
+    "language": "en",
+    "rel": ["index", "desktop", "league"],
+    "href": "https://www.espn.com/nba/",
+    "text": "All NBA News",
+    "shortText": "All News",
+    "isExternal": false,
+    "isPremium": false
+  },
+  "articles": [
+    {
+      "id": 50738997,
+      "nowId": "1-50738997",
+      "contentKey": "50738997-1-22-1",
+      "dataSourceIdentifier": "810ae63728c5b",
+      "type": "Preview",
+      "headline": "Spurs take on the Celtics, look for 4th straight win",
+      "description": "San Antonio Spurs (20-5, first in the Western Conference) vs. Boston Celtics (16-8, second in the Eastern Conference)",
+      "lastModified": "2026-12-10T07:04:40Z",
+      "published": "2026-12-10T07:04:40Z",
+      "images": [
+        {
+          "type": "stitcher",
+          "name": "espn.applewatch.awayhome.1",
+          "url": "https://s.espncdn.com/stitcher/sports/basketball/nba/events/401909456.png?templateId=espn.applewatch.awayhome.1"
+        },
+        {
+          "type": "stitcher",
+          "name": "espn.applewatch.homeaway.1",
+          "url": "https://s.espncdn.com/stitcher/sports/basketball/nba/events/401909456.png?templateId=espn.applewatch.homeaway.1"
+        },
+        {
+          "type": "stitcher",
+          "name": "espn.all.awayhome.16x9.1",
+          "ratio": "16x9",
+          "height": 173,
+          "width": 308,
+          "url": "https://s.espncdn.com/stitcher/sports/basketball/nba/events/401909456.png?templateId=espn.all.awayhome.16x9.1"
+        },
+        {
+          "type": "stitcher",
+          "name": "espn.all.homeaway.16x9.1",
+          "ratio": "16x9",
+          "height": 173,
+          "width": 308,
+          "url": "https://s.espncdn.com/stitcher/sports/basketball/nba/events/401909456.png?templateId=espn.all.homeaway.16x9.1"
+        },
+        {
+          "type": "stitcher",
+          "name": "espn.all.awayhome.1x1.1",
+          "ratio": "1x1",
+          "height": 308,
+          "width": 308,
+          "url": "https://s.espncdn.com/stitcher/sports/basketball/nba/events/401909456.png?templateId=espn.all.awayhome.1x1.1"
+        },
+        {
+          "type": "stitcher",
+          "name": "espn.all.homeaway.1x1.1",
+          "ratio": "1x1",
+          "height": 308,
+          "width": 308,
+          "url": "https://s.espncdn.com/stitcher/sports/basketball/nba/events/401909456.png?templateId=espn.all.homeaway.1x1.1"
+        },
+        {
+          "type": "stitcher",
+          "name": "espn.all.awayhome.5x2.1",
+          "ratio": "5x2",
+          "height": 124,
+          "width": 308,
+          "url": "https://s.espncdn.com/stitcher/sports/basketball/nba/events/401909456.png?templateId=espn.all.awayhome.5x2.1"
+        },
+        {
+          "type": "stitcher",
+          "name": "espn.all.homeaway.5x2.1",
+          "ratio": "5x2",
+          "height": 124,
+          "width": 308,
+          "url": "https://s.espncdn.com/stitcher/sports/basketball/nba/events/401909456.png?templateId=espn.all.homeaway.5x2.1"
+        },
+        {
+          "type": "stitcher",
+          "name": "espn.all.awayhome.16x9.2",
+          "ratio": "16x9",
+          "height": 353,
+          "width": 628,
+          "url": "https://s.espncdn.com/stitcher/sports/basketball/nba/events/401909456.png?templateId=espn.all.awayhome.16x9.2"
+        },
+        {
+          "type": "stitcher",
+          "name": "espn.all.homeaway.16x9.2",
+          "ratio": "16x9",
+          "height": 353,
+          "width": 628,
+          "url": "https://s.espncdn.com/stitcher/sports/basketball/nba/events/401909456.png?templateId=espn.all.homeaway.16x9.2"
+        },
+        {
+          "type": "stitcher",
+          "name": "espn.all.awayhome.5x2.2",
+          "ratio": "5x2",
+          "height": 251,
+          "width": 628,
+          "url": "https://s.espncdn.com/stitcher/sports/basketball/nba/events/401909456.png?templateId=espn.all.awayhome.5x2.2"
+        },
+        {
+          "type": "stitcher",
+          "name": "espn.all.homeaway.5x2.2",
+          "ratio": "5x2",
+          "height": 251,
+          "width": 628,
+          "url": "https://s.espncdn.com/stitcher/sports/basketball/nba/events/401909456.png?templateId=espn.all.homeaway.5x2.2"
+        }
+      ],
+      "categories": [
+        {
+          "id": 9577,
+          "type": "league",
+          "uid": "s:40~l:46",
+          "guid": "7b3729c9-7f69-308a-bf8a-ee15a6aba154",
+          "description": "NBA",
+          "sportId": 46,
+          "leagueId": 46,
+          "league": {
+            "id": 46,
+            "description": "NBA",
+            "abbreviation": "NBA",
+            "links": {
+              "mobile": {
+                "leagues": {
+                  "href": "https://www.espn.com/nba/"
+                }
+              },
+              "web": {
+                "leagues": {
+                  "href": "https://www.espn.com/nba/"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4245,
+          "type": "team",
+          "uid": "s:40~l:46~t:2",
+          "guid": "2ca761df-5f60-b2e9-22ed-e099c46d889b",
+          "description": "Boston Celtics",
+          "sportId": 46,
+          "teamId": 2,
+          "team": {
+            "id": 2,
+            "description": "Boston Celtics",
+            "abbreviation": "BOS",
+            "shortDisplayName": "Celtics",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/bos/boston-celtics"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/bos/boston-celtics"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4548,
+          "type": "team",
+          "uid": "s:40~l:46~t:24",
+          "guid": "8aef8547-32f5-0943-a1de-e734567674cc",
+          "description": "San Antonio Spurs",
+          "sportId": 46,
+          "teamId": 24,
+          "team": {
+            "id": 24,
+            "description": "San Antonio Spurs",
+            "abbreviation": "SA",
+            "shortDisplayName": "Spurs",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/sa/san-antonio-spurs"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/sa/san-antonio-spurs"
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "event",
+          "uid": "s:40~l:46~e:401909456",
+          "guid": "6f192bc6-70e8-345e-a300-bbb3f8c7d70c",
+          "description": "San Antonio Spurs @ Boston Celtics",
+          "eventId": 401909456,
+          "event": {
+            "id": 401909456,
+            "sport": "basketball",
+            "league": "nba",
+            "description": "San Antonio Spurs @ Boston Celtics"
+          }
+        }
+      ],
+      "links": {
+        "api": {
+          "self": {
+            "href": "https://content.core.api.espn.com/v1/sports/news/50738997"
+          }
+        },
+        "app": {
+          "sportscenter": {
+            "href": "sportscenter://x-callback-url/showStory?uid=50738997"
+          }
+        },
+        "mobile": {
+          "href": "http://m.espn.go.com/nba/story?storyId=50738997"
+        },
+        "web": {
+          "href": "http://www.espn.com/nba/preview?gameId=401909456"
+        }
+      },
+      "premium": false
+    },
+    {
+      "id": 44679680,
+      "nowId": "1-44679680",
+      "contentKey": "44679680-1-6-1",
+      "dataSourceIdentifier": "e791ebc716319",
+      "type": "Story",
+      "headline": "Updated NBA championship and MVP odds: Spurs, Wemby in front with Celtics next",
+      "description": "The NBA's top two favorites to win the NBA Finals this season will meet in Friday's NBA Cup championship.",
+      "lastModified": "2026-12-09T18:25:07Z",
+      "published": "2026-12-09T18:25:07Z",
+      "images": [
+        {
+          "dataSourceIdentifier": "8dc1f118971c7",
+          "id": 50732854,
+          "type": "header",
+          "name": "Victor Wembanyama [1296x729]",
+          "caption": "Victor Wembanyama is playing at another level so far in this, his fourth NBA season.",
+          "alt": "Victor Wembanyama #1 of the San Antonio Spurs looks to pass the ball during the game against the Memphis Grizzlies as part of the 2026 Emirates NBA Cup Semifinals on December 8, 2026 at FedExForum in Memphis, Tennessee.",
+          "credit": "Joe Murphy/NBAE via Getty Images",
+          "height": 729,
+          "width": 1296,
+          "url": "https://a.espncdn.com/photo/2026/1209/r1757751_1296x729_16-9.jpg"
+        }
+      ],
+      "categories": [
+        {
+          "id": 9577,
+          "type": "league",
+          "uid": "s:40~l:46",
+          "guid": "7b3729c9-7f69-308a-bf8a-ee15a6aba154",
+          "description": "NBA",
+          "sportId": 46,
+          "leagueId": 46,
+          "league": {
+            "id": 46,
+            "description": "NBA",
+            "abbreviation": "NBA",
+            "links": {
+              "mobile": {
+                "leagues": {
+                  "href": "https://www.espn.com/nba/"
+                }
+              },
+              "web": {
+                "leagues": {
+                  "href": "https://www.espn.com/nba/"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 611584,
+          "type": "league",
+          "guid": "550a1e9e-377e-3019-bf5e-19c027d50a49",
+          "description": "Sports Betting",
+          "sportId": 22000,
+          "leagueId": 22000,
+          "league": {
+            "id": 22000,
+            "description": "Sports Betting"
+          }
+        },
+        {
+          "id": 137817,
+          "type": "topic",
+          "guid": "14f579db-79ec-a898-9405-8fec63e16063",
+          "description": "news – sports betting",
+          "sportId": 0,
+          "topicId": 179
+        },
+        {
+          "id": 129403,
+          "type": "topic",
+          "guid": "35ca0660-5953-cf5d-cd90-758abb379355",
+          "description": "news - nba",
+          "sportId": 0,
+          "topicId": 122
+        },
+        {
+          "id": 159574,
+          "type": "athlete",
+          "uid": "s:40~l:46~a:3945274",
+          "guid": "583794eb-0f38-9bbd-3e25-9dd33b7f83b8",
+          "description": "Luka Doncic",
+          "sportId": 46,
+          "athleteId": 3945274,
+          "athlete": {
+            "id": 3945274,
+            "description": "Luka Doncic",
+            "links": {
+              "mobile": {
+                "athletes": {
+                  "href": "https://www.espn.com/nba/player/_/id/3945274/luka-doncic"
+                }
+              },
+              "web": {
+                "athletes": {
+                  "href": "https://www.espn.com/nba/player/_/id/3945274/luka-doncic"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 117636,
+          "type": "athlete",
+          "uid": "s:40~l:46~a:3032977",
+          "guid": "00985054-c4b3-4247-e825-ddf062d457c3",
+          "description": "Giannis Antetokounmpo",
+          "sportId": 46,
+          "athleteId": 3032977,
+          "athlete": {
+            "id": 3032977,
+            "description": "Giannis Antetokounmpo",
+            "links": {
+              "mobile": {
+                "athletes": {
+                  "href": "https://www.espn.com/nba/player/_/id/3032977/giannis-antetokounmpo"
+                }
+              },
+              "web": {
+                "athletes": {
+                  "href": "https://www.espn.com/nba/player/_/id/3032977/giannis-antetokounmpo"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 603357,
+          "type": "athlete",
+          "uid": "s:40~l:46~a:5104157",
+          "guid": "0e8844b2-d923-3926-82d2-f19a29d69490",
+          "description": "Victor Wembanyama",
+          "sportId": 46,
+          "athleteId": 5104157,
+          "athlete": {
+            "id": 5104157,
+            "description": "Victor Wembanyama",
+            "links": {
+              "mobile": {
+                "athletes": {
+                  "href": "https://www.espn.com/nba/player/_/id/5104157/victor-wembanyama"
+                }
+              },
+              "web": {
+                "athletes": {
+                  "href": "https://www.espn.com/nba/player/_/id/5104157/victor-wembanyama"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4548,
+          "type": "team",
+          "uid": "s:40~l:46~t:24",
+          "guid": "8aef8547-32f5-0943-a1de-e734567674cc",
+          "description": "San Antonio Spurs",
+          "sportId": 46,
+          "teamId": 24,
+          "team": {
+            "id": 24,
+            "description": "San Antonio Spurs",
+            "abbreviation": "SA",
+            "shortDisplayName": "Spurs",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/sa/san-antonio-spurs"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/sa/san-antonio-spurs"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4245,
+          "type": "team",
+          "uid": "s:40~l:46~t:2",
+          "guid": "2ca761df-5f60-b2e9-22ed-e099c46d889b",
+          "description": "Boston Celtics",
+          "sportId": 46,
+          "teamId": 2,
+          "team": {
+            "id": 2,
+            "description": "Boston Celtics",
+            "abbreviation": "BOS",
+            "shortDisplayName": "Celtics",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/bos/boston-celtics"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/bos/boston-celtics"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4695,
+          "type": "team",
+          "uid": "s:40~l:46~t:25",
+          "guid": "bd458c44-2d33-47eb-cebc-35d3d4ac595c",
+          "description": "Oklahoma City Thunder",
+          "sportId": 46,
+          "teamId": 25,
+          "team": {
+            "id": 25,
+            "description": "Oklahoma City Thunder",
+            "abbreviation": "OKC",
+            "shortDisplayName": "Thunder",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/okc/oklahoma-city-thunder"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/okc/oklahoma-city-thunder"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4533,
+          "type": "team",
+          "uid": "s:40~l:46~t:16",
+          "guid": "13f727cb-254d-b484-a337-93fcc0047add",
+          "description": "Minnesota Timberwolves",
+          "sportId": 46,
+          "teamId": 16,
+          "team": {
+            "id": 16,
+            "description": "Minnesota Timberwolves",
+            "abbreviation": "MIN",
+            "shortDisplayName": "Timberwolves",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/min/minnesota-timberwolves"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/min/minnesota-timberwolves"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4517,
+          "type": "team",
+          "uid": "s:40~l:46~t:10",
+          "guid": "78113ad4-1ac7-0c04-dada-388a6ff4e15e",
+          "description": "Houston Rockets",
+          "sportId": 46,
+          "teamId": 10,
+          "team": {
+            "id": 10,
+            "description": "Houston Rockets",
+            "abbreviation": "HOU",
+            "shortDisplayName": "Rockets",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/hou/houston-rockets"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/hou/houston-rockets"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4293,
+          "type": "team",
+          "uid": "s:40~l:46~t:18",
+          "guid": "61719eb2-11c3-4e3d-90c3-0a1319fd850b",
+          "description": "New York Knicks",
+          "sportId": 46,
+          "teamId": 18,
+          "team": {
+            "id": 18,
+            "description": "New York Knicks",
+            "abbreviation": "NY",
+            "shortDisplayName": "Knicks",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/ny/new-york-knicks"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/ny/new-york-knicks"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4323,
+          "type": "team",
+          "uid": "s:40~l:46~t:20",
+          "guid": "ca1685ed-b799-53e4-7924-e58ea6eb8f3a",
+          "description": "Philadelphia 76ers",
+          "sportId": 46,
+          "teamId": 20,
+          "team": {
+            "id": 20,
+            "description": "Philadelphia 76ers",
+            "abbreviation": "PHI",
+            "shortDisplayName": "76ers",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/phi/philadelphia-76ers"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/phi/philadelphia-76ers"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 696244,
+          "type": "contributor",
+          "guid": "b4b4279f-6f4d-329a-a5c2-1eeceea9f2bb",
+          "description": "Doug Greenberg",
+          "slug": "doug-greenberg",
+          "contributor": {
+            "id": 4050,
+            "description": "Doug Greenberg"
+          }
+        }
+      ],
+      "byline": "Doug Greenberg",
+      "links": {
+        "api": {
+          "self": {
+            "href": "https://content.core.api.espn.com/v1/sports/news/44679680"
+          }
+        },
+        "app": {
+          "sportscenter": {
+            "href": "sportscenter://x-callback-url/showStory?uid=44679680"
+          }
+        },
+        "mobile": {
+          "href": "http://m.espn.go.com/wireless/story?storyId=44679680"
+        },
+        "web": {
+          "href": "https://www.espn.com/espn/betting/story/_/id/44679680/2026-nba-finals-championship-mvp-odds"
+        }
+      },
+      "premium": false
+    },
+    {
+      "id": 50730962,
+      "nowId": "1-50730962",
+      "contentKey": "50730962-1-21-1",
+      "dataSourceIdentifier": "266f8822ed395",
+      "type": "Recap",
+      "headline": "Tatum makes season-high 7 3s as the Celtics beat the Hawks 111-97 to reach the NBA Cup final",
+      "description": "— Jayson Tatum scored 33 points, making a season-high seven 3-pointers, and the Boston Celtics beat the Atlanta Hawks 111-97 on Tuesday night to advance to the NBA Cup final.",
+      "lastModified": "2026-12-09T12:09:37Z",
+      "published": "2026-12-09T12:09:37Z",
+      "images": [
+        {
+          "type": "stitcher",
+          "name": "espn.applewatch.awayhome.1",
+          "url": "https://s.espncdn.com/stitcher/sports/basketball/nba/events/401937079.png?templateId=espn.applewatch.awayhome.1"
+        },
+        {
+          "type": "stitcher",
+          "name": "espn.applewatch.homeaway.1",
+          "url": "https://s.espncdn.com/stitcher/sports/basketball/nba/events/401937079.png?templateId=espn.applewatch.homeaway.1"
+        },
+        {
+          "type": "stitcher",
+          "name": "espn.all.awayhome.16x9.1",
+          "ratio": "16x9",
+          "height": 173,
+          "width": 308,
+          "url": "https://s.espncdn.com/stitcher/sports/basketball/nba/events/401937079.png?templateId=espn.all.awayhome.16x9.1"
+        },
+        {
+          "type": "stitcher",
+          "name": "espn.all.homeaway.16x9.1",
+          "ratio": "16x9",
+          "height": 173,
+          "width": 308,
+          "url": "https://s.espncdn.com/stitcher/sports/basketball/nba/events/401937079.png?templateId=espn.all.homeaway.16x9.1"
+        },
+        {
+          "type": "stitcher",
+          "name": "espn.all.awayhome.1x1.1",
+          "ratio": "1x1",
+          "height": 308,
+          "width": 308,
+          "url": "https://s.espncdn.com/stitcher/sports/basketball/nba/events/401937079.png?templateId=espn.all.awayhome.1x1.1"
+        },
+        {
+          "type": "stitcher",
+          "name": "espn.all.homeaway.1x1.1",
+          "ratio": "1x1",
+          "height": 308,
+          "width": 308,
+          "url": "https://s.espncdn.com/stitcher/sports/basketball/nba/events/401937079.png?templateId=espn.all.homeaway.1x1.1"
+        },
+        {
+          "type": "stitcher",
+          "name": "espn.all.awayhome.5x2.1",
+          "ratio": "5x2",
+          "height": 124,
+          "width": 308,
+          "url": "https://s.espncdn.com/stitcher/sports/basketball/nba/events/401937079.png?templateId=espn.all.awayhome.5x2.1"
+        },
+        {
+          "type": "stitcher",
+          "name": "espn.all.homeaway.5x2.1",
+          "ratio": "5x2",
+          "height": 124,
+          "width": 308,
+          "url": "https://s.espncdn.com/stitcher/sports/basketball/nba/events/401937079.png?templateId=espn.all.homeaway.5x2.1"
+        },
+        {
+          "type": "stitcher",
+          "name": "espn.all.awayhome.16x9.2",
+          "ratio": "16x9",
+          "height": 353,
+          "width": 628,
+          "url": "https://s.espncdn.com/stitcher/sports/basketball/nba/events/401937079.png?templateId=espn.all.awayhome.16x9.2"
+        },
+        {
+          "type": "stitcher",
+          "name": "espn.all.homeaway.16x9.2",
+          "ratio": "16x9",
+          "height": 353,
+          "width": 628,
+          "url": "https://s.espncdn.com/stitcher/sports/basketball/nba/events/401937079.png?templateId=espn.all.homeaway.16x9.2"
+        },
+        {
+          "type": "stitcher",
+          "name": "espn.all.awayhome.5x2.2",
+          "ratio": "5x2",
+          "height": 251,
+          "width": 628,
+          "url": "https://s.espncdn.com/stitcher/sports/basketball/nba/events/401937079.png?templateId=espn.all.awayhome.5x2.2"
+        },
+        {
+          "type": "stitcher",
+          "name": "espn.all.homeaway.5x2.2",
+          "ratio": "5x2",
+          "height": 251,
+          "width": 628,
+          "url": "https://s.espncdn.com/stitcher/sports/basketball/nba/events/401937079.png?templateId=espn.all.homeaway.5x2.2"
+        },
+        {
+          "type": "Media",
+          "name": "Jayson Tatum sinks it from the logo at the buzzer",
+          "caption": "Jayson Tatum sinks it from the logo at the buzzer",
+          "height": 324,
+          "width": 576,
+          "url": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1208/6362d7a8d6ff41648630c9c4c6dc38bc1321/6362d7a8d6ff41648630c9c4c6dc38bc1321.jpg"
+        }
+      ],
+      "categories": [
+        {
+          "id": 9577,
+          "type": "league",
+          "uid": "s:40~l:46",
+          "guid": "7b3729c9-7f69-308a-bf8a-ee15a6aba154",
+          "description": "NBA",
+          "sportId": 46,
+          "leagueId": 46,
+          "league": {
+            "id": 46,
+            "description": "NBA",
+            "abbreviation": "NBA",
+            "links": {
+              "mobile": {
+                "leagues": {
+                  "href": "https://www.espn.com/nba/"
+                }
+              },
+              "web": {
+                "leagues": {
+                  "href": "https://www.espn.com/nba/"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4358,
+          "type": "team",
+          "uid": "s:40~l:46~t:1",
+          "guid": "15096a54-f015-c987-5ec8-55afedf6272f",
+          "description": "Atlanta Hawks",
+          "sportId": 46,
+          "teamId": 1,
+          "team": {
+            "id": 1,
+            "description": "Atlanta Hawks",
+            "abbreviation": "ATL",
+            "shortDisplayName": "Hawks",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/atl/atlanta-hawks"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/atl/atlanta-hawks"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4245,
+          "type": "team",
+          "uid": "s:40~l:46~t:2",
+          "guid": "2ca761df-5f60-b2e9-22ed-e099c46d889b",
+          "description": "Boston Celtics",
+          "sportId": 46,
+          "teamId": 2,
+          "team": {
+            "id": 2,
+            "description": "Boston Celtics",
+            "abbreviation": "BOS",
+            "shortDisplayName": "Celtics",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/bos/boston-celtics"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/bos/boston-celtics"
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "event",
+          "uid": "s:40~l:46~e:401937079",
+          "guid": "acff9fee-1879-38da-a7f0-7b56fe97d7cd",
+          "description": "Boston Celtics @ Atlanta Hawks",
+          "eventId": 401937079,
+          "event": {
+            "id": 401937079,
+            "sport": "basketball",
+            "league": "nba",
+            "description": "Boston Celtics @ Atlanta Hawks",
+            "links": {
+              "mobile": {
+                "event": {
+                  "href": "https://www.espn.com/nba/game/_/gameId/401937079"
+                }
+              },
+              "web": {
+                "event": {
+                  "href": "https://www.espn.com/nba/game/_/gameId/401937079"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "links": {
+        "api": {
+          "self": {
+            "href": "https://content.core.api.espn.com/v1/sports/news/50730962"
+          }
+        },
+        "app": {
+          "sportscenter": {
+            "href": "sportscenter://x-callback-url/showStory?uid=50730962"
+          }
+        },
+        "mobile": {
+          "href": "http://m.espn.go.com/nba/story?storyId=50730962"
+        },
+        "web": {
+          "href": "http://www.espn.com/nba/recap?gameId=401937079"
+        }
+      },
+      "premium": false
+    },
+    {
+      "id": 50725768,
+      "nowId": "1-50725768",
+      "contentKey": "50725768-1-6-1",
+      "dataSourceIdentifier": "b55c9b5433bc0",
+      "type": "Story",
+      "headline": "NBA Power Rankings: Where all 30 teams rank this week",
+      "description": "Contender or pretenders? Lessons learned from the NBA Cup and updated rankings for all 30 teams.",
+      "lastModified": "2026-12-09T12:07:27Z",
+      "published": "2026-12-09T12:07:27Z",
+      "images": [
+        {
+          "dataSourceIdentifier": "efdc4adea0490",
+          "id": 50726316,
+          "type": "header",
+          "name": "NBA Power Rankings 12-9 [1296x729]",
+          "caption": "Jayson Tatum has played in just 38 regular-season games since rupturing his Achilles in the 2025 playoffs.",
+          "alt": "NBA Power Rankings 12-9",
+          "credit": "ESPN Illustration",
+          "height": 729,
+          "width": 1296,
+          "url": "https://a.espncdn.com/photo/2026/1208/nba_power_rankings_26_12_09_16x9_1296x729.jpg"
+        },
+        {
+          "type": "Media",
+          "name": "Jayson Tatum sinks it from the logo at the buzzer",
+          "caption": "Jayson Tatum sinks it from the logo at the buzzer",
+          "height": 324,
+          "width": 576,
+          "url": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1208/6362d7a8d6ff41648630c9c4c6dc38bc1321/6362d7a8d6ff41648630c9c4c6dc38bc1321.jpg"
+        }
+      ],
+      "categories": [
+        {
+          "id": 9577,
+          "type": "league",
+          "uid": "s:40~l:46",
+          "guid": "7b3729c9-7f69-308a-bf8a-ee15a6aba154",
+          "description": "NBA",
+          "sportId": 46,
+          "leagueId": 46,
+          "league": {
+            "id": 46,
+            "description": "NBA",
+            "abbreviation": "NBA",
+            "links": {
+              "mobile": {
+                "leagues": {
+                  "href": "https://www.espn.com/nba/"
+                }
+              },
+              "web": {
+                "leagues": {
+                  "href": "https://www.espn.com/nba/"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4323,
+          "type": "team",
+          "uid": "s:40~l:46~t:20",
+          "guid": "ca1685ed-b799-53e4-7924-e58ea6eb8f3a",
+          "description": "Philadelphia 76ers",
+          "sportId": 46,
+          "teamId": 20,
+          "team": {
+            "id": 20,
+            "description": "Philadelphia 76ers",
+            "abbreviation": "PHI",
+            "shortDisplayName": "76ers",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/phi/philadelphia-76ers"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/phi/philadelphia-76ers"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4245,
+          "type": "team",
+          "uid": "s:40~l:46~t:2",
+          "guid": "2ca761df-5f60-b2e9-22ed-e099c46d889b",
+          "description": "Boston Celtics",
+          "sportId": 46,
+          "teamId": 2,
+          "team": {
+            "id": 2,
+            "description": "Boston Celtics",
+            "abbreviation": "BOS",
+            "shortDisplayName": "Celtics",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/bos/boston-celtics"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/bos/boston-celtics"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4422,
+          "type": "team",
+          "uid": "s:40~l:46~t:8",
+          "guid": "4e096981-dc02-51d0-3dcd-2468fcc1e22d",
+          "description": "Detroit Pistons",
+          "sportId": 46,
+          "teamId": 8,
+          "team": {
+            "id": 8,
+            "description": "Detroit Pistons",
+            "abbreviation": "DET",
+            "shortDisplayName": "Pistons",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/det/detroit-pistons"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/det/detroit-pistons"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4358,
+          "type": "team",
+          "uid": "s:40~l:46~t:1",
+          "guid": "15096a54-f015-c987-5ec8-55afedf6272f",
+          "description": "Atlanta Hawks",
+          "sportId": 46,
+          "teamId": 1,
+          "team": {
+            "id": 1,
+            "description": "Atlanta Hawks",
+            "abbreviation": "ATL",
+            "shortDisplayName": "Hawks",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/atl/atlanta-hawks"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/atl/atlanta-hawks"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4293,
+          "type": "team",
+          "uid": "s:40~l:46~t:18",
+          "guid": "61719eb2-11c3-4e3d-90c3-0a1319fd850b",
+          "description": "New York Knicks",
+          "sportId": 46,
+          "teamId": 18,
+          "team": {
+            "id": 18,
+            "description": "New York Knicks",
+            "abbreviation": "NY",
+            "shortDisplayName": "Knicks",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/ny/new-york-knicks"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/ny/new-york-knicks"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4469,
+          "type": "team",
+          "uid": "s:40~l:46~t:28",
+          "guid": "5a9c33b8-63fd-ff34-a833-925fe89320a6",
+          "description": "Toronto Raptors",
+          "sportId": 46,
+          "teamId": 28,
+          "team": {
+            "id": 28,
+            "description": "Toronto Raptors",
+            "abbreviation": "TOR",
+            "shortDisplayName": "Raptors",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/tor/toronto-raptors"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/tor/toronto-raptors"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4408,
+          "type": "team",
+          "uid": "s:40~l:46~t:5",
+          "guid": "ec79ad1f-e6d2-7762-a2db-7fe97d35126b",
+          "description": "Cleveland Cavaliers",
+          "sportId": 46,
+          "teamId": 5,
+          "team": {
+            "id": 5,
+            "description": "Cleveland Cavaliers",
+            "abbreviation": "CLE",
+            "shortDisplayName": "Cavaliers",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/cle/cleveland-cavaliers"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/cle/cleveland-cavaliers"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4259,
+          "type": "team",
+          "uid": "s:40~l:46~t:14",
+          "guid": "81e3212c-30ef-9b1b-5edb-453b13ff265a",
+          "description": "Miami Heat",
+          "sportId": 46,
+          "teamId": 14,
+          "team": {
+            "id": 14,
+            "description": "Miami Heat",
+            "abbreviation": "MIA",
+            "shortDisplayName": "Heat",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/mia/miami-heat"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/mia/miami-heat"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 127884,
+          "type": "team",
+          "uid": "s:40~l:46~t:30",
+          "guid": "377633c2-0dd1-91a1-83c0-9ed2d0c00ea1",
+          "description": "Charlotte Hornets",
+          "sportId": 46,
+          "teamId": 30,
+          "team": {
+            "id": 30,
+            "description": "Charlotte Hornets",
+            "abbreviation": "CHA",
+            "shortDisplayName": "Hornets",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/cha/charlotte-hornets"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/cha/charlotte-hornets"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4339,
+          "type": "team",
+          "uid": "s:40~l:46~t:27",
+          "guid": "64d73af6-b8ec-e213-87e8-a4eab3a692e7",
+          "description": "Washington Wizards",
+          "sportId": 46,
+          "teamId": 27,
+          "team": {
+            "id": 27,
+            "description": "Washington Wizards",
+            "abbreviation": "WSH",
+            "shortDisplayName": "Wizards",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/wsh/washington-wizards"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/wsh/washington-wizards"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4438,
+          "type": "team",
+          "uid": "s:40~l:46~t:11",
+          "guid": "547fc042-3e02-4795-9637-9ab84322b625",
+          "description": "Indiana Pacers",
+          "sportId": 46,
+          "teamId": 11,
+          "team": {
+            "id": 11,
+            "description": "Indiana Pacers",
+            "abbreviation": "IND",
+            "shortDisplayName": "Pacers",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/ind/indiana-pacers"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/ind/indiana-pacers"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4309,
+          "type": "team",
+          "uid": "s:40~l:46~t:19",
+          "guid": "74c23102-8c27-c8e6-ec1b-8a8fd4d42554",
+          "description": "Orlando Magic",
+          "sportId": 46,
+          "teamId": 19,
+          "team": {
+            "id": 19,
+            "description": "Orlando Magic",
+            "abbreviation": "ORL",
+            "shortDisplayName": "Magic",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/orl/orlando-magic"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/orl/orlando-magic"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 104965,
+          "type": "team",
+          "uid": "s:40~l:46~t:17",
+          "guid": "926db769-d35e-e282-9d7e-a05001d774ab",
+          "description": "Brooklyn Nets",
+          "sportId": 46,
+          "teamId": 17,
+          "team": {
+            "id": 17,
+            "description": "Brooklyn Nets",
+            "abbreviation": "BKN",
+            "shortDisplayName": "Nets",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/bkn/brooklyn-nets"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/bkn/brooklyn-nets"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4392,
+          "type": "team",
+          "uid": "s:40~l:46~t:4",
+          "guid": "e588ccf1-ba03-ea43-c34c-9a9c8d1895ca",
+          "description": "Chicago Bulls",
+          "sportId": 46,
+          "teamId": 4,
+          "team": {
+            "id": 4,
+            "description": "Chicago Bulls",
+            "abbreviation": "CHI",
+            "shortDisplayName": "Bulls",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/chi/chicago-bulls"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/chi/chicago-bulls"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4453,
+          "type": "team",
+          "uid": "s:40~l:46~t:15",
+          "guid": "f59bbabc-eedb-9ad2-c5dd-9bcd9f450a2f",
+          "description": "Milwaukee Bucks",
+          "sportId": 46,
+          "teamId": 15,
+          "team": {
+            "id": 15,
+            "description": "Milwaukee Bucks",
+            "abbreviation": "MIL",
+            "shortDisplayName": "Bucks",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/mil/milwaukee-bucks"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/mil/milwaukee-bucks"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4630,
+          "type": "team",
+          "uid": "s:40~l:46~t:13",
+          "guid": "2876e98b-b9bc-2920-4319-46e6943f8be4",
+          "description": "Los Angeles Lakers",
+          "sportId": 46,
+          "teamId": 13,
+          "team": {
+            "id": 13,
+            "description": "Los Angeles Lakers",
+            "abbreviation": "LAL",
+            "shortDisplayName": "Lakers",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/lal/los-angeles-lakers"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/lal/los-angeles-lakers"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4548,
+          "type": "team",
+          "uid": "s:40~l:46~t:24",
+          "guid": "8aef8547-32f5-0943-a1de-e734567674cc",
+          "description": "San Antonio Spurs",
+          "sportId": 46,
+          "teamId": 24,
+          "team": {
+            "id": 24,
+            "description": "San Antonio Spurs",
+            "abbreviation": "SA",
+            "shortDisplayName": "Spurs",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/sa/san-antonio-spurs"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/sa/san-antonio-spurs"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4695,
+          "type": "team",
+          "uid": "s:40~l:46~t:25",
+          "guid": "bd458c44-2d33-47eb-cebc-35d3d4ac595c",
+          "description": "Oklahoma City Thunder",
+          "sportId": 46,
+          "teamId": 25,
+          "team": {
+            "id": 25,
+            "description": "Oklahoma City Thunder",
+            "abbreviation": "OKC",
+            "shortDisplayName": "Thunder",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/okc/oklahoma-city-thunder"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/okc/oklahoma-city-thunder"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4600,
+          "type": "team",
+          "uid": "s:40~l:46~t:9",
+          "guid": "77a8546f-24bf-a333-8161-bf9f75396c49",
+          "description": "Golden State Warriors",
+          "sportId": 46,
+          "teamId": 9,
+          "team": {
+            "id": 9,
+            "description": "Golden State Warriors",
+            "abbreviation": "GS",
+            "shortDisplayName": "Warriors",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/gs/golden-state-warriors"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/gs/golden-state-warriors"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4533,
+          "type": "team",
+          "uid": "s:40~l:46~t:16",
+          "guid": "13f727cb-254d-b484-a337-93fcc0047add",
+          "description": "Minnesota Timberwolves",
+          "sportId": 46,
+          "teamId": 16,
+          "team": {
+            "id": 16,
+            "description": "Minnesota Timberwolves",
+            "abbreviation": "MIN",
+            "shortDisplayName": "Timberwolves",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/min/minnesota-timberwolves"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/min/minnesota-timberwolves"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4517,
+          "type": "team",
+          "uid": "s:40~l:46~t:10",
+          "guid": "78113ad4-1ac7-0c04-dada-388a6ff4e15e",
+          "description": "Houston Rockets",
+          "sportId": 46,
+          "teamId": 10,
+          "team": {
+            "id": 10,
+            "description": "Houston Rockets",
+            "abbreviation": "HOU",
+            "shortDisplayName": "Rockets",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/hou/houston-rockets"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/hou/houston-rockets"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4584,
+          "type": "team",
+          "uid": "s:40~l:46~t:29",
+          "guid": "af5d4942-aeb5-2d07-2a8a-f70b54617e51",
+          "description": "Memphis Grizzlies",
+          "sportId": 46,
+          "teamId": 29,
+          "team": {
+            "id": 29,
+            "description": "Memphis Grizzlies",
+            "abbreviation": "MEM",
+            "shortDisplayName": "Grizzlies",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/mem/memphis-grizzlies"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/mem/memphis-grizzlies"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4659,
+          "type": "team",
+          "uid": "s:40~l:46~t:22",
+          "guid": "ed294c02-3c44-db14-9e06-1b4e8cff9558",
+          "description": "Portland Trail Blazers",
+          "sportId": 46,
+          "teamId": 22,
+          "team": {
+            "id": 22,
+            "description": "Portland Trail Blazers",
+            "abbreviation": "POR",
+            "shortDisplayName": "Trail Blazers",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/por/portland-trail-blazers"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/por/portland-trail-blazers"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4485,
+          "type": "team",
+          "uid": "s:40~l:46~t:6",
+          "guid": "f00d1f4e-4ce6-d581-466c-5b52531cf7ad",
+          "description": "Dallas Mavericks",
+          "sportId": 46,
+          "teamId": 6,
+          "team": {
+            "id": 6,
+            "description": "Dallas Mavericks",
+            "abbreviation": "DAL",
+            "shortDisplayName": "Mavericks",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/dal/dallas-mavericks"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/dal/dallas-mavericks"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4502,
+          "type": "team",
+          "uid": "s:40~l:46~t:7",
+          "guid": "c4aceb39-0eb9-a30b-1120-9cb5b12b677a",
+          "description": "Denver Nuggets",
+          "sportId": 46,
+          "teamId": 7,
+          "team": {
+            "id": 7,
+            "description": "Denver Nuggets",
+            "abbreviation": "DEN",
+            "shortDisplayName": "Nuggets",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/den/denver-nuggets"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/den/denver-nuggets"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 114922,
+          "type": "team",
+          "uid": "s:40~l:46~t:3",
+          "guid": "9461f397-7882-94c0-c18c-e89bdc9e570e",
+          "description": "New Orleans Pelicans",
+          "sportId": 46,
+          "teamId": 3,
+          "team": {
+            "id": 3,
+            "description": "New Orleans Pelicans",
+            "abbreviation": "NO",
+            "shortDisplayName": "Pelicans",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/no/new-orleans-pelicans"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/no/new-orleans-pelicans"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4644,
+          "type": "team",
+          "uid": "s:40~l:46~t:21",
+          "guid": "c6eade89-5971-0e84-8ccb-cd91482b2b50",
+          "description": "Phoenix Suns",
+          "sportId": 46,
+          "teamId": 21,
+          "team": {
+            "id": 21,
+            "description": "Phoenix Suns",
+            "abbreviation": "PHX",
+            "shortDisplayName": "Suns",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/phx/phoenix-suns"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/phx/phoenix-suns"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 154798,
+          "type": "team",
+          "uid": "s:40~l:46~t:12",
+          "guid": "083a58a6-b849-3501-e67b-059290d12295",
+          "description": "LA Clippers",
+          "sportId": 46,
+          "teamId": 12,
+          "team": {
+            "id": 12,
+            "description": "LA Clippers",
+            "abbreviation": "LAC",
+            "shortDisplayName": "Clippers",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/lac/la-clippers"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/lac/la-clippers"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4676,
+          "type": "team",
+          "uid": "s:40~l:46~t:23",
+          "guid": "e266c4ea-9af3-1bd8-06fb-fd608fd30e26",
+          "description": "Sacramento Kings",
+          "sportId": 46,
+          "teamId": 23,
+          "team": {
+            "id": 23,
+            "description": "Sacramento Kings",
+            "abbreviation": "SAC",
+            "shortDisplayName": "Kings",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/sac/sacramento-kings"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/sac/sacramento-kings"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4564,
+          "type": "team",
+          "uid": "s:40~l:46~t:26",
+          "guid": "77cea2fb-1388-b7c8-d171-2e72b3aecbfb",
+          "description": "Utah Jazz",
+          "sportId": 46,
+          "teamId": 26,
+          "team": {
+            "id": 26,
+            "description": "Utah Jazz",
+            "abbreviation": "UTAH",
+            "shortDisplayName": "Jazz",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/utah/utah-jazz"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/utah/utah-jazz"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 701917,
+          "type": "contributor",
+          "guid": "11ff8a66-a3b9-356a-b8f3-cf3e50464120",
+          "description": "NBA Insiders",
+          "slug": "nba-insiders",
+          "contributor": {
+            "id": 2496,
+            "description": "NBA Insiders"
+          }
+        }
+      ],
+      "byline": "NBA Insiders",
+      "links": {
+        "api": {
+          "self": {
+            "href": "https://content.core.api.espn.com/v1/sports/news/50725768"
+          }
+        },
+        "app": {
+          "sportscenter": {
+            "href": "sportscenter://x-callback-url/showStory?uid=50725768"
+          }
+        },
+        "mobile": {
+          "href": "http://m.espn.go.com/nba/story?storyId=50725768"
+        },
+        "web": {
+          "href": "https://www.espn.com/nba/story/_/id/50725768/nba-power-rankings-all-30-nba-cup-lessons"
+        }
+      },
+      "premium": false
+    },
+    {
+      "id": 49577473,
+      "nowId": "1-49577473",
+      "contentKey": "49577473-1-6-1",
+      "dataSourceIdentifier": "1a3859eda3e6d",
+      "type": "Story",
+      "headline": "2026 NBA Cup: Schedule, scores, semifinal takeaways and updates",
+      "description": "Here's everything you need to know about the fourth annual in-season tournament, including which teams are headed to the NBA Cup final.",
+      "lastModified": "2026-12-09T07:12:17Z",
+      "published": "2026-12-09T07:12:17Z",
+      "images": [
+        {
+          "dataSourceIdentifier": "7b3b91dd3bb3d",
+          "id": 50728952,
+          "type": "header",
+          "name": "wemby [608x342]",
+          "credit": "Photo by Joe Murphy/NBAE via Getty Images",
+          "height": 342,
+          "width": 608,
+          "url": "https://a.espncdn.com/photo/2026/1209/r1757597_608x342_16-9.jpg"
+        },
+        {
+          "dataSourceIdentifier": "3fa3720067cd5",
+          "id": 50689942,
+          "type": "header",
+          "name": "wemby [608x342]",
+          "credit": "AP Photo/LM Otero",
+          "height": 342,
+          "width": 608,
+          "url": "https://a.espncdn.com/photo/2026/1205/r1755792_608x342_16-9.jpg"
+        },
+        {
+          "dataSourceIdentifier": "6404de9790961",
+          "id": 50688801,
+          "type": "header",
+          "name": "wiggins [608x342]",
+          "credit": "Photo by Joe Boatman/NBAE via Getty Images",
+          "height": 342,
+          "width": 608,
+          "url": "https://a.espncdn.com/photo/2026/1205/r1755762_608x342_16-9.jpg"
+        },
+        {
+          "type": "Media",
+          "name": "Jayson Tatum sinks it from the logo at the buzzer",
+          "caption": "Jayson Tatum sinks it from the logo at the buzzer",
+          "height": 324,
+          "width": 576,
+          "url": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1208/6362d7a8d6ff41648630c9c4c6dc38bc1321/6362d7a8d6ff41648630c9c4c6dc38bc1321.jpg"
+        }
+      ],
+      "categories": [
+        {
+          "id": 9577,
+          "type": "league",
+          "uid": "s:40~l:46",
+          "guid": "7b3729c9-7f69-308a-bf8a-ee15a6aba154",
+          "description": "NBA",
+          "sportId": 46,
+          "leagueId": 46,
+          "league": {
+            "id": 46,
+            "description": "NBA",
+            "abbreviation": "NBA",
+            "links": {
+              "mobile": {
+                "leagues": {
+                  "href": "https://www.espn.com/nba/"
+                }
+              },
+              "web": {
+                "leagues": {
+                  "href": "https://www.espn.com/nba/"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 409221,
+          "type": "topic",
+          "guid": "b95f420f-72e3-eee7-c241-735028efdf13",
+          "description": "event",
+          "sportId": 0,
+          "topicId": 778
+        },
+        {
+          "id": 4245,
+          "type": "team",
+          "uid": "s:40~l:46~t:2",
+          "guid": "2ca761df-5f60-b2e9-22ed-e099c46d889b",
+          "description": "Boston Celtics",
+          "sportId": 46,
+          "teamId": 2,
+          "team": {
+            "id": 2,
+            "description": "Boston Celtics",
+            "abbreviation": "BOS",
+            "shortDisplayName": "Celtics",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/bos/boston-celtics"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/bos/boston-celtics"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4358,
+          "type": "team",
+          "uid": "s:40~l:46~t:1",
+          "guid": "15096a54-f015-c987-5ec8-55afedf6272f",
+          "description": "Atlanta Hawks",
+          "sportId": 46,
+          "teamId": 1,
+          "team": {
+            "id": 1,
+            "description": "Atlanta Hawks",
+            "abbreviation": "ATL",
+            "shortDisplayName": "Hawks",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/atl/atlanta-hawks"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/atl/atlanta-hawks"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4485,
+          "type": "team",
+          "uid": "s:40~l:46~t:6",
+          "guid": "f00d1f4e-4ce6-d581-466c-5b52531cf7ad",
+          "description": "Dallas Mavericks",
+          "sportId": 46,
+          "teamId": 6,
+          "team": {
+            "id": 6,
+            "description": "Dallas Mavericks",
+            "abbreviation": "DAL",
+            "shortDisplayName": "Mavericks",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/dal/dallas-mavericks"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/dal/dallas-mavericks"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4422,
+          "type": "team",
+          "uid": "s:40~l:46~t:8",
+          "guid": "4e096981-dc02-51d0-3dcd-2468fcc1e22d",
+          "description": "Detroit Pistons",
+          "sportId": 46,
+          "teamId": 8,
+          "team": {
+            "id": 8,
+            "description": "Detroit Pistons",
+            "abbreviation": "DET",
+            "shortDisplayName": "Pistons",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/det/detroit-pistons"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/det/detroit-pistons"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4584,
+          "type": "team",
+          "uid": "s:40~l:46~t:29",
+          "guid": "af5d4942-aeb5-2d07-2a8a-f70b54617e51",
+          "description": "Memphis Grizzlies",
+          "sportId": 46,
+          "teamId": 29,
+          "team": {
+            "id": 29,
+            "description": "Memphis Grizzlies",
+            "abbreviation": "MEM",
+            "shortDisplayName": "Grizzlies",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/mem/memphis-grizzlies"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/mem/memphis-grizzlies"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4323,
+          "type": "team",
+          "uid": "s:40~l:46~t:20",
+          "guid": "ca1685ed-b799-53e4-7924-e58ea6eb8f3a",
+          "description": "Philadelphia 76ers",
+          "sportId": 46,
+          "teamId": 20,
+          "team": {
+            "id": 20,
+            "description": "Philadelphia 76ers",
+            "abbreviation": "PHI",
+            "shortDisplayName": "76ers",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/phi/philadelphia-76ers"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/phi/philadelphia-76ers"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4659,
+          "type": "team",
+          "uid": "s:40~l:46~t:22",
+          "guid": "ed294c02-3c44-db14-9e06-1b4e8cff9558",
+          "description": "Portland Trail Blazers",
+          "sportId": 46,
+          "teamId": 22,
+          "team": {
+            "id": 22,
+            "description": "Portland Trail Blazers",
+            "abbreviation": "POR",
+            "shortDisplayName": "Trail Blazers",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/por/portland-trail-blazers"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/por/portland-trail-blazers"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4548,
+          "type": "team",
+          "uid": "s:40~l:46~t:24",
+          "guid": "8aef8547-32f5-0943-a1de-e734567674cc",
+          "description": "San Antonio Spurs",
+          "sportId": 46,
+          "teamId": 24,
+          "team": {
+            "id": 24,
+            "description": "San Antonio Spurs",
+            "abbreviation": "SA",
+            "shortDisplayName": "Spurs",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/sa/san-antonio-spurs"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/sa/san-antonio-spurs"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "byline": "ESPN",
+      "links": {
+        "api": {
+          "self": {
+            "href": "https://content.core.api.espn.com/v1/sports/news/49577473"
+          }
+        },
+        "app": {
+          "sportscenter": {
+            "href": "sportscenter://x-callback-url/showStory?uid=49577473"
+          }
+        },
+        "mobile": {
+          "href": "http://m.espn.go.com/nba/story?storyId=49577473"
+        },
+        "web": {
+          "href": "https://www.espn.com/nba/story/_/id/49577473/2026-nba-season-tournament-cup-semifinal-highlights-updates"
+        }
+      },
+      "premium": false
+    },
+    {
+      "id": 50717440,
+      "nowId": "1-50717440",
+      "contentKey": "50717440-1-6-1",
+      "dataSourceIdentifier": "479652571b417",
+      "type": "Story",
+      "headline": "Top moments, highlights as Spurs, Celtics advance to NBA Cup final in Indianapolis",
+      "description": "The San Antonio Spurs and Boston Celtics advanced after winning their respective NBA Cup semifinals on Tuesday.",
+      "lastModified": "2026-12-09T13:10:36Z",
+      "published": "2026-12-09T13:10:36Z",
+      "images": [
+        {
+          "dataSourceIdentifier": "715771bb752fe",
+          "id": 50727917,
+          "type": "header",
+          "name": "spurs grizz live file [608x342]",
+          "credit": "(Photo by Joe Murphy/NBAE via Getty Images)",
+          "height": 342,
+          "width": 608,
+          "url": "https://a.espncdn.com/photo/2026/1209/r1757575_608x342_16-9.jpg"
+        },
+        {
+          "dataSourceIdentifier": "c9599fa10000f",
+          "id": 50726749,
+          "type": "header",
+          "name": "hawks celtics live file [608x342]",
+          "credit": "(Photo by David Dow/NBAE via Getty Images)",
+          "height": 342,
+          "width": 608,
+          "url": "https://a.espncdn.com/photo/2026/1209/r1757529_608x342_16-9.jpg"
+        },
+        {
+          "dataSourceIdentifier": "87f3b8f0f7081",
+          "id": 50717574,
+          "type": "header",
+          "name": "nba cup live file [608x342]",
+          "credit": "(Photo By Winslow Townson/Getty Images)",
+          "height": 342,
+          "width": 608,
+          "url": "https://a.espncdn.com/photo/2026/1208/r1757049_608x342_16-9.jpg"
+        },
+        {
+          "type": "Media",
+          "name": "Jayson Tatum sinks it from the logo at the buzzer",
+          "caption": "Jayson Tatum sinks it from the logo at the buzzer",
+          "height": 324,
+          "width": 576,
+          "url": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1208/6362d7a8d6ff41648630c9c4c6dc38bc1321/6362d7a8d6ff41648630c9c4c6dc38bc1321.jpg"
+        }
+      ],
+      "categories": [
+        {
+          "id": 9577,
+          "type": "league",
+          "uid": "s:40~l:46",
+          "guid": "7b3729c9-7f69-308a-bf8a-ee15a6aba154",
+          "description": "NBA",
+          "sportId": 46,
+          "leagueId": 46,
+          "league": {
+            "id": 46,
+            "description": "NBA",
+            "abbreviation": "NBA",
+            "links": {
+              "mobile": {
+                "leagues": {
+                  "href": "https://www.espn.com/nba/"
+                }
+              },
+              "web": {
+                "leagues": {
+                  "href": "https://www.espn.com/nba/"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4358,
+          "type": "team",
+          "uid": "s:40~l:46~t:1",
+          "guid": "15096a54-f015-c987-5ec8-55afedf6272f",
+          "description": "Atlanta Hawks",
+          "sportId": 46,
+          "teamId": 1,
+          "team": {
+            "id": 1,
+            "description": "Atlanta Hawks",
+            "abbreviation": "ATL",
+            "shortDisplayName": "Hawks",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/atl/atlanta-hawks"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/atl/atlanta-hawks"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4245,
+          "type": "team",
+          "uid": "s:40~l:46~t:2",
+          "guid": "2ca761df-5f60-b2e9-22ed-e099c46d889b",
+          "description": "Boston Celtics",
+          "sportId": 46,
+          "teamId": 2,
+          "team": {
+            "id": 2,
+            "description": "Boston Celtics",
+            "abbreviation": "BOS",
+            "shortDisplayName": "Celtics",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/bos/boston-celtics"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/bos/boston-celtics"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4548,
+          "type": "team",
+          "uid": "s:40~l:46~t:24",
+          "guid": "8aef8547-32f5-0943-a1de-e734567674cc",
+          "description": "San Antonio Spurs",
+          "sportId": 46,
+          "teamId": 24,
+          "team": {
+            "id": 24,
+            "description": "San Antonio Spurs",
+            "abbreviation": "SA",
+            "shortDisplayName": "Spurs",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/sa/san-antonio-spurs"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/sa/san-antonio-spurs"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 4584,
+          "type": "team",
+          "uid": "s:40~l:46~t:29",
+          "guid": "af5d4942-aeb5-2d07-2a8a-f70b54617e51",
+          "description": "Memphis Grizzlies",
+          "sportId": 46,
+          "teamId": 29,
+          "team": {
+            "id": 29,
+            "description": "Memphis Grizzlies",
+            "abbreviation": "MEM",
+            "shortDisplayName": "Grizzlies",
+            "links": {
+              "mobile": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/mem/memphis-grizzlies"
+                }
+              },
+              "web": {
+                "teams": {
+                  "href": "https://www.espn.com/nba/team/_/name/mem/memphis-grizzlies"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 701887,
+          "type": "contributor",
+          "guid": "3139123a-2bc7-3127-b40d-448cdb859378",
+          "description": "ESPN Staff Profile",
+          "slug": "espn-staff-profile",
+          "contributor": {
+            "id": 2462,
+            "description": "ESPN Staff Profile"
+          }
+        }
+      ],
+      "byline": "ESPN staff",
+      "links": {
+        "api": {
+          "self": {
+            "href": "https://content.core.api.espn.com/v1/sports/news/50717440"
+          }
+        },
+        "app": {
+          "sportscenter": {
+            "href": "sportscenter://x-callback-url/showStory?uid=50717440"
+          }
+        },
+        "mobile": {
+          "href": "http://m.espn.go.com/nba/story?storyId=50717440"
+        },
+        "web": {
+          "href": "https://www.espn.com/nba/story/_/id/50717440/nba-cup-semifinals-live-updates-highlights"
+        }
+      },
+      "premium": false
+    }
+  ]
+}

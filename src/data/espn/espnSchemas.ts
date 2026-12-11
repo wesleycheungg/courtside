@@ -290,6 +290,194 @@ export type EspnGameLog = z.infer<typeof espnGameLogSchema>;
  * `splits` object with no `categories` key — so every level of the statistics
  * tree is optional.
  */
+/**
+ * The single-team endpoint, `nba/teams/{id}`.
+ *
+ * `record.items` repeats the flat name/value shape standings use, so every
+ * lookup has to tolerate a missing stat. `standingSummary` is deliberately
+ * not read anywhere: it is the *division* standing — "2nd in Atlantic
+ * Division" — and the header chip shows the conference.
+ */
+export const espnTeamRecordItemSchema = z.object({
+  type: z.string().optional(),
+  summary: z.string().optional(),
+  stats: z.array(z.object({ name: z.string(), value: z.number() })).optional(),
+});
+
+export const espnTeamDetailSchema = z.object({
+  team: espnTeamSchema.extend({
+    logos: z
+      .array(z.object({ href: z.string(), rel: z.array(z.string()).optional() }))
+      .optional(),
+    standingSummary: z.string().optional(),
+    record: z.object({ items: z.array(espnTeamRecordItemSchema).optional() }).optional(),
+  }),
+});
+
+export type EspnTeamDetail = z.infer<typeof espnTeamDetailSchema>;
+
+/**
+ * A team's season schedule, `nba/teams/{id}/schedule`.
+ *
+ * Three things differ from the scoreboard, all of them load-bearing:
+ * `score` is an object here rather than a bare string; `winner` is **absent**
+ * on a game that has not been played rather than `false`; and the competitor's
+ * team carries no colour, so the teams endpoint remains the only source for
+ * one.
+ */
+export const espnScheduleCompetitorSchema = z.object({
+  id: z.string(),
+  homeAway: z.enum(['home', 'away']),
+  winner: z.boolean().optional(),
+  score: z.object({ value: z.number(), displayValue: z.string().optional() }).optional(),
+  team: espnTeamSchema,
+});
+
+export const espnBroadcastSchema = z.object({
+  type: z.object({ shortName: z.string().optional() }).optional(),
+  media: z.object({ shortName: z.string().optional() }).optional(),
+});
+
+export const espnScheduleEventSchema = z.object({
+  id: z.string(),
+  date: z.string(),
+  competitions: z
+    .array(
+      z.object({
+        competitors: z.array(espnScheduleCompetitorSchema).min(2),
+        // An empty array on a game already played, not an absent key.
+        broadcasts: z.array(espnBroadcastSchema).optional(),
+        status: espnStatusSchema,
+      }),
+    )
+    .min(1),
+});
+
+export const espnTeamScheduleSchema = z.object({
+  team: z.object({ id: z.string() }),
+  events: z.array(espnScheduleEventSchema),
+});
+
+export type EspnTeamSchedule = z.infer<typeof espnTeamScheduleSchema>;
+export type EspnScheduleEvent = z.infer<typeof espnScheduleEventSchema>;
+export type EspnBroadcast = z.infer<typeof espnBroadcastSchema>;
+
+/**
+ * The league-wide by-team stats table, `v3/.../statistics/byteam`.
+ *
+ * The whole league in one response, which is what makes a league rank
+ * computable at all. Three things about its shape:
+ *
+ *   - Stat **names live only at the top level**, in `categories[].names`, and
+ *     join to each team's `values` **positionally**.
+ *   - Each category appears twice per team, `splitId: "0"` for the team and
+ *     `"900"` for its opponents. It is a string, and absent on `differential`.
+ *   - `values` are numbers and `totals` are preformatted display strings.
+ *
+ * `ranks` is parsed but never read: those are division ranks, 1-5, with "-"
+ * for most entries. See `src/lib/statRank.ts`.
+ */
+export const espnByTeamCategorySchema = z.object({
+  name: z.string(),
+  splitId: z.string().optional(),
+  names: z.array(z.string()).optional(),
+  values: z.array(z.number()).optional(),
+  totals: z.array(z.string()).optional(),
+  ranks: z.array(z.string()).optional(),
+});
+
+export const espnByTeamStatsSchema = z.object({
+  categories: z.array(espnByTeamCategorySchema),
+  teams: z.array(
+    z.object({
+      team: z.object({ id: z.string(), abbreviation: z.string().optional() }),
+      categories: z.array(espnByTeamCategorySchema),
+    }),
+  ),
+});
+
+export type EspnByTeamStats = z.infer<typeof espnByTeamStatsSchema>;
+export type EspnByTeamEntry = EspnByTeamStats['teams'][number];
+
+/**
+ * League-wide injuries, `nba/injuries`.
+ *
+ * Team-scoped is not an option: `teams/{id}/injuries` returns `{}`. Groups
+ * are keyed by team id, and **a team with no injuries is absent from the
+ * array entirely** rather than present and empty — which is how the empty
+ * state gets exercised, Boston having had none at capture.
+ *
+ * An injury carries no `athlete.id`, so a row names a player it cannot link
+ * to, and `status` is not modelled as an enum: only "Out" has ever been seen
+ * while the design shows Questionable and Probable.
+ */
+export const espnInjuryItemSchema = z.object({
+  id: z.string().optional(),
+  status: z.string().optional(),
+  shortComment: z.string().optional(),
+  athlete: z.object({
+    displayName: z.string(),
+    position: z.object({ abbreviation: z.string().optional() }).nullish(),
+  }),
+  details: z
+    .object({
+      type: z.string().optional(),
+      detail: z.string().optional(),
+      side: z.string().optional(),
+      returnDate: z.string().optional(),
+    })
+    .optional(),
+  type: z
+    .object({
+      description: z.string().optional(),
+      abbreviation: z.string().optional(),
+    })
+    .optional(),
+});
+
+export const espnInjuriesSchema = z.object({
+  injuries: z.array(
+    z.object({
+      id: z.string(),
+      displayName: z.string().optional(),
+      injuries: z.array(espnInjuryItemSchema),
+    }),
+  ),
+});
+
+export type EspnInjuries = z.infer<typeof espnInjuriesSchema>;
+
+/**
+ * Team news, `nba/news?team={id}`.
+ *
+ * `id` arrives as a number here, unlike every other id ESPN sends us, so it
+ * is accepted either way and stringified at the boundary. `type` is the
+ * useful category — Preview, Recap, Story — where `categories[]` is mostly
+ * "NBA" repeated. Images come in kinds: `header` is a photograph, `stitcher`
+ * a generated matchup graphic.
+ */
+export const espnNewsImageSchema = z.object({
+  type: z.string().optional(),
+  url: z.string(),
+});
+
+export const espnNewsArticleSchema = z.object({
+  id: z.union([z.string(), z.number()]),
+  type: z.string().optional(),
+  headline: z.string(),
+  published: z.string(),
+  images: z.array(espnNewsImageSchema).optional(),
+  links: z.object({ web: z.object({ href: z.string() }).optional() }).optional(),
+});
+
+export type EspnNewsImage = z.infer<typeof espnNewsImageSchema>;
+
+export const espnNewsSchema = z.object({
+  articles: z.array(espnNewsArticleSchema),
+});
+
+export type EspnNews = z.infer<typeof espnNewsSchema>;
+
 export const espnRosterStatSchema = z.object({
   name: z.string(),
   displayName: z.string().optional(),
@@ -303,6 +491,10 @@ export const espnRosterAthleteSchema = z.object({
   id: z.string(),
   displayName: z.string(),
   jersey: z.string().nullish(),
+  // Both have always been present, but `jersey` taught us that an athlete
+  // field can arrive null rather than absent, so neither is assumed.
+  displayHeight: z.string().nullish(),
+  age: z.number().int().positive().nullish(),
   position: z.object({ abbreviation: z.string().optional() }).nullish(),
   statistics: z
     .object({

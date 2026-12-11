@@ -133,6 +133,8 @@ export function normalizeRosterPlayer(wire: WireRosterPlayer): RosterEntry {
     name: `${wire.firstName} ${wire.lastName}`,
     position: wire.positionAbbrev,
     jerseyNumber: wire.jersey,
+    height: wire.height,
+    age: wire.age,
     // A player with no games yet has no average. Parsing an absent stat to 0
     // would put a rookie alongside a genuine 0.0 scorer in the table and the
     // sort order alike.

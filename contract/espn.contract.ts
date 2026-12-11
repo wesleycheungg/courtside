@@ -613,3 +613,283 @@ describe('ESPN team roster', () => {
     TIMEOUT,
   );
 });
+
+/* ── team page ────────────────────────────────────────────────────────────── */
+
+/** Boston, the team the mock fixtures and the design are built around. */
+const CONTRACT_TEAM_ID = '2';
+
+describe('ESPN team', () => {
+  it(
+    'still matches the schema and still reports an overall record',
+    async () => {
+      const payload = await fetchJson(espnUrls.team(CONTRACT_TEAM_ID));
+      expectParses('team', payload);
+      await expectNoTypeDrift('team', payload);
+
+      const parsed = contractSchemas.team.parse(payload);
+      const overall = parsed.team.record?.items?.find((item) => item.type === 'total');
+
+      // The header's record chip. A W-L string, not two numbers to join.
+      expect(overall?.summary).toMatch(/^\d+-\d+$/);
+    },
+    TIMEOUT,
+  );
+
+  it(
+    'still describes a division rather than a conference in standingSummary',
+    async () => {
+      // Load-bearing: the header chip claims a conference, so if this ever
+      // became "2nd in Eastern Conference" we could drop the standings join —
+      // and if we had read it as a conference all along, we would have been
+      // wrong every day. Reported, not failed; it is upstream's wording.
+      const payload = await fetchJson(espnUrls.team(CONTRACT_TEAM_ID));
+      const parsed = contractSchemas.team.parse(payload);
+      const summary = parsed.team.standingSummary ?? '';
+
+      if (!/Division/i.test(summary)) {
+        notes.push(
+          `_\`team.standingSummary\` no longer names a division ("${summary}"). The standings join in getTeam may be unnecessary._`,
+        );
+      }
+    },
+    TIMEOUT,
+  );
+});
+
+describe('ESPN team schedule', () => {
+  it(
+    'still matches the schema and still carries a whole season',
+    async () => {
+      const payload = await fetchJson(espnUrls.teamSchedule(CONTRACT_TEAM_ID));
+      expectParses('teamSchedule', payload);
+      await expectNoTypeDrift('teamSchedule', payload);
+
+      const parsed = contractSchemas.teamSchedule.parse(payload);
+      expect(parsed.events.length).toBeGreaterThan(70);
+    },
+    TIMEOUT,
+  );
+
+  it(
+    'still omits `winner` on a game that has not been played',
+    async () => {
+      // The normalizer tells played from unplayed by absence. If ESPN starts
+      // sending `winner: false` before tip-off, every upcoming game becomes a
+      // loss — a silently wrong screen, not a parse error.
+      const payload = await fetchJson(espnUrls.teamSchedule(CONTRACT_TEAM_ID));
+      const parsed = contractSchemas.teamSchedule.parse(payload);
+
+      const upcoming = parsed.events.filter(
+        (event) => event.competitions[0]?.status.type.completed === false,
+      );
+      if (upcoming.length === 0) {
+        notes.push(
+          '_No unplayed games on the sampled schedule; the `winner` branch was not exercised._',
+        );
+        return;
+      }
+
+      for (const event of upcoming) {
+        for (const side of event.competitions[0]?.competitors ?? []) {
+          expect(
+            side.winner,
+            `${event.id} carries a winner before tip-off`,
+          ).toBeUndefined();
+          expect(
+            side.score,
+            `${event.id} carries a score before tip-off`,
+          ).toBeUndefined();
+        }
+      }
+    },
+    TIMEOUT,
+  );
+
+  it(
+    'still sends a score as an object rather than the scoreboard string',
+    async () => {
+      const payload = await fetchJson(espnUrls.teamSchedule(CONTRACT_TEAM_ID));
+      const parsed = contractSchemas.teamSchedule.parse(payload);
+
+      const played = parsed.events.find(
+        (event) => event.competitions[0]?.status.type.completed === true,
+      );
+      if (!played) return;
+
+      for (const side of played.competitions[0]?.competitors ?? []) {
+        expect(typeof side.score?.value).toBe('number');
+      }
+    },
+    TIMEOUT,
+  );
+});
+
+describe('ESPN team stats', () => {
+  it(
+    'still matches the schema and still returns the whole league',
+    async () => {
+      const payload = await fetchJson(espnUrls.teamStats());
+      expectParses('teamStats', payload);
+      await expectNoTypeDrift('teamStats', payload);
+
+      // A league rank is taken against this field. Thirty teams or the rank
+      // is not a league rank.
+      const parsed = contractSchemas.teamStats.parse(payload);
+      expect(parsed.teams).toHaveLength(30);
+    },
+    TIMEOUT,
+  );
+
+  it(
+    'still carries both the team split and the opponent split',
+    async () => {
+      // Split 900 is the only reason a defensive rating is computable.
+      const payload = await fetchJson(espnUrls.teamStats());
+      const parsed = contractSchemas.teamStats.parse(payload);
+
+      for (const entry of parsed.teams) {
+        const splits = new Set(entry.categories.map((category) => category.splitId));
+        expect(splits, `${entry.team.abbreviation} is missing a split`).toContain('0');
+        expect(splits, `${entry.team.abbreviation} is missing a split`).toContain('900');
+      }
+    },
+    TIMEOUT,
+  );
+
+  it(
+    'still carries every stat name the ratings are computed from',
+    async () => {
+      // Read positionally off `categories[].names`, so a renamed or dropped
+      // stat is a missing rating rather than a parse failure.
+      const payload = await fetchJson(espnUrls.teamStats());
+      const parsed = contractSchemas.teamStats.parse(payload);
+
+      const names = new Map(
+        parsed.categories
+          .filter((category) => category.names)
+          .map((category) => [category.name, category.names ?? []]),
+      );
+
+      for (const stat of [
+        'points',
+        'fieldGoalsAttempted',
+        'freeThrowsAttempted',
+        'offensiveRebounds',
+        'turnovers',
+        'threePointFieldGoalPct',
+        'avgTurnovers',
+      ]) {
+        expect(names.get('offensive'), `offensive is missing ${stat}`).toContain(stat);
+      }
+      for (const stat of ['gamesPlayed', 'avgRebounds']) {
+        expect(names.get('general'), `general is missing ${stat}`).toContain(stat);
+      }
+    },
+    TIMEOUT,
+  );
+
+  it(
+    'still ranks by division rather than by league',
+    async () => {
+      // If ESPN ever published a real league rank we could stop computing
+      // one. Until then, a rank above 5 would mean the opposite — so this is
+      // reported rather than failed.
+      const payload = await fetchJson(espnUrls.teamStats());
+      const parsed = contractSchemas.teamStats.parse(payload);
+
+      const ranks = parsed.teams
+        .flatMap((entry) => entry.categories.flatMap((category) => category.ranks ?? []))
+        .map(Number)
+        .filter((rank) => Number.isFinite(rank));
+
+      if (ranks.some((rank) => rank > 5)) {
+        notes.push(
+          '_`teamStats` ranks now exceed 5, so they may be league ranks rather than division ranks. `statRank` could become unnecessary._',
+        );
+      }
+    },
+    TIMEOUT,
+  );
+});
+
+describe('ESPN injuries', () => {
+  it(
+    'still matches the schema, league-wide',
+    async () => {
+      const payload = await fetchJson(espnUrls.injuries());
+      expectParses('injuries', payload);
+      await expectNoTypeDrift('injuries', payload);
+    },
+    TIMEOUT,
+  );
+
+  it(
+    'still carries no athlete id, which is why an injury row cannot link',
+    async () => {
+      const payload = (await fetchJson(espnUrls.injuries())) as {
+        injuries?: { injuries?: { athlete?: Record<string, unknown> }[] }[];
+      };
+      const athletes = (payload.injuries ?? []).flatMap((group) =>
+        (group.injuries ?? []).map((item) => item.athlete ?? {}),
+      );
+      if (athletes.length === 0) return;
+
+      if (athletes.some((athlete) => 'id' in athlete)) {
+        notes.push(
+          '_Injury athletes now carry an `id`. Injury rows could link to player pages._',
+        );
+      }
+    },
+    TIMEOUT,
+  );
+
+  it(
+    'still reports statuses beyond the three the badge knows',
+    () => {
+      // Only "Out" has ever been captured. This records what is actually out
+      // there, so the mock's Questionable and Probable can be checked against
+      // reality rather than against the design alone.
+      return fetchJson(espnUrls.injuries()).then((payload) => {
+        const parsed = contractSchemas.injuries.parse(payload);
+        const statuses = new Set(
+          parsed.injuries.flatMap((group) =>
+            group.injuries.map((item) => item.status ?? '(none)'),
+          ),
+        );
+        const known = new Set(['Out', 'Questionable', 'Probable']);
+        const unknown = [...statuses].filter((status) => !known.has(status));
+
+        if (unknown.length > 0) {
+          notes.push(
+            `_Injury statuses seen beyond the three the badge styles: ${unknown.join(', ')}. They render via the \`unknown\` branch._`,
+          );
+        }
+      });
+    },
+    TIMEOUT,
+  );
+});
+
+describe('ESPN team news', () => {
+  it(
+    'still matches the schema and still links every article',
+    async () => {
+      const payload = await fetchJson(espnUrls.teamNews(CONTRACT_TEAM_ID));
+      expectParses('teamNews', payload);
+      await expectNoTypeDrift('teamNews', payload);
+
+      // An article with no link is dropped, so a change here is a thinner
+      // News tab rather than a broken one.
+      const parsed = contractSchemas.teamNews.parse(payload);
+      const linkless = parsed.articles.filter((article) => !article.links?.web?.href);
+
+      if (linkless.length > 0) {
+        notes.push(
+          `_${String(linkless.length)} of ${String(parsed.articles.length)} news articles carry no web link and are dropped._`,
+        );
+      }
+    },
+    TIMEOUT,
+  );
+});

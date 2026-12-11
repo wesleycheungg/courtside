@@ -11,23 +11,38 @@ import type {
   Conference,
   Game,
   GameDetail,
+  Injury,
+  NewsItem,
   PlayEvent,
   Player,
   RosterEntry,
+  Team,
+  TeamScheduleEntry,
+  TeamStatLine,
 } from '../types';
 import { z } from 'zod';
 import {
   espnAthleteSchema,
+  espnByTeamStatsSchema,
   espnGameLogSchema,
+  espnInjuriesSchema,
+  espnNewsSchema,
   espnRosterSchema,
   espnScoreboardSchema,
   espnStandingsSchema,
   espnSummarySchema,
+  espnTeamDetailSchema,
+  espnTeamScheduleSchema,
   espnTeamsSchema,
   type EspnTeam,
 } from './espnSchemas';
 import { normalizeEspnAthlete } from './normalizeAthlete';
 import { normalizeEspnRoster } from './normalizeRoster';
+import { normalizeEspnInjuries } from './normalizeInjuries';
+import { normalizeEspnTeamDetail } from './normalizeTeamDetail';
+import { normalizeEspnTeamNews } from './normalizeTeamNews';
+import { normalizeEspnTeamSchedule } from './normalizeTeamSchedule';
+import { normalizeEspnTeamStats } from './normalizeTeamStats';
 import {
   normalizeEspnScoreboard,
   normalizeEspnStandings,
@@ -127,6 +142,48 @@ export function createEspnProvider({
         z.object({ athlete: espnAthleteSchema, gamelog: espnGameLogSchema }),
       );
       return normalizeEspnAthlete(athlete, gamelog);
+    },
+
+    async getTeam(teamId: string): Promise<Team> {
+      // The conference and the place in it come from the standings: this
+      // endpoint's `standingSummary` is the division one.
+      const [detail, conferences] = await Promise.all([
+        getJson(`${baseUrl}/team?team=${teamId}`, espnTeamDetailSchema),
+        this.getStandings(),
+      ]);
+      return normalizeEspnTeamDetail(detail, conferences);
+    },
+
+    async getTeamSchedule(teamId: string): Promise<TeamScheduleEntry[]> {
+      // The schedule carries no team colours, so the teams endpoint is
+      // joined in — the same cache the standings already use.
+      const [schedule, teams] = await Promise.all([
+        getJson(`${baseUrl}/team-schedule?team=${teamId}`, espnTeamScheduleSchema),
+        loadTeams(),
+      ]);
+      return normalizeEspnTeamSchedule(schedule, teams);
+    },
+
+    async getTeamStats(teamId: string): Promise<TeamStatLine[]> {
+      // Deliberately unscoped: a league rank is taken against all 30 teams,
+      // and the proxy serves every team page from one cached response.
+      const league = await getJson(`${baseUrl}/team-stats`, espnByTeamStatsSchema);
+      return normalizeEspnTeamStats(league, teamId);
+    },
+
+    async getTeamInjuries(teamId: string): Promise<Injury[]> {
+      // Already filtered to this team at the proxy; the normalizer filters
+      // again so it does not matter which side did it.
+      const report = await getJson(
+        `${baseUrl}/team-injuries?team=${teamId}`,
+        espnInjuriesSchema,
+      );
+      return normalizeEspnInjuries(report, teamId);
+    },
+
+    async getTeamNews(teamId: string): Promise<NewsItem[]> {
+      const news = await getJson(`${baseUrl}/team-news?team=${teamId}`, espnNewsSchema);
+      return normalizeEspnTeamNews(news);
     },
   };
 }

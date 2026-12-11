@@ -1,0 +1,28 @@
+{
+  "schema": "injuries",
+  "snapshotVersion": 1,
+  "fingerprint": "5639af279172",
+  "fields": {
+    "injuries": "array",
+    "injuries[]": "object",
+    "injuries[].displayName": "string?",
+    "injuries[].id": "string",
+    "injuries[].injuries": "array",
+    "injuries[].injuries[]": "object",
+    "injuries[].injuries[].athlete": "object",
+    "injuries[].injuries[].athlete.displayName": "string",
+    "injuries[].injuries[].athlete.position": "object|null?",
+    "injuries[].injuries[].athlete.position.abbreviation": "string?",
+    "injuries[].injuries[].details": "object?",
+    "injuries[].injuries[].details.detail": "string?",
+    "injuries[].injuries[].details.returnDate": "string?",
+    "injuries[].injuries[].details.side": "string?",
+    "injuries[].injuries[].details.type": "string?",
+    "injuries[].injuries[].id": "string?",
+    "injuries[].injuries[].shortComment": "string?",
+    "injuries[].injuries[].status": "string?",
+    "injuries[].injuries[].type": "object?",
+    "injuries[].injuries[].type.abbreviation": "string?",
+    "injuries[].injuries[].type.description": "string?"
+  }
+}

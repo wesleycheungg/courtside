@@ -18,6 +18,7 @@ import type {
   RosterEntry,
   Standing,
   TeamRef,
+  TeamScheduleEntry,
 } from '../data/types';
 import type { DataProvider } from '../data/provider';
 
@@ -207,12 +208,38 @@ export function aRosterEntry(overrides: Overrides<RosterEntry> = {}): RosterEntr
       name: 'Jayson Tatum',
       position: 'F',
       jerseyNumber: '0',
+      height: `6' 8"`,
+      age: 28,
       seasonAverages: {
         points: 27.4,
         rebounds: 8.6,
         assists: 5.1,
         fieldGoalPercent: 46.2,
       },
+    },
+    overrides,
+  );
+}
+
+export function aScheduleEntry(
+  overrides: Overrides<TeamScheduleEntry> = {},
+): TeamScheduleEntry {
+  return build(
+    {
+      gameId: 'game-1',
+      startsAt: '2026-11-02T23:30:00.000Z',
+      isHome: true,
+      opponent: aTeam({
+        id: 'mil',
+        name: 'Bucks',
+        displayName: 'Milwaukee Bucks',
+        abbreviation: 'MIL',
+        color: '#00471B',
+      }),
+      state: finalState,
+      teamScore: 121,
+      opponentScore: 108,
+      broadcast: 'NBC',
     },
     overrides,
   );
@@ -268,5 +295,10 @@ export function stubProvider(overrides: ProviderOverrides = {}): DataProvider {
     getPlayer: overrides.getPlayer ?? unimplemented('getPlayer'),
     getTeamRoster: overrides.getTeamRoster ?? unimplemented('getTeamRoster'),
     getPlayByPlay: overrides.getPlayByPlay ?? unimplemented('getPlayByPlay'),
+    getTeam: overrides.getTeam ?? unimplemented('getTeam'),
+    getTeamSchedule: overrides.getTeamSchedule ?? unimplemented('getTeamSchedule'),
+    getTeamStats: overrides.getTeamStats ?? unimplemented('getTeamStats'),
+    getTeamInjuries: overrides.getTeamInjuries ?? unimplemented('getTeamInjuries'),
+    getTeamNews: overrides.getTeamNews ?? unimplemented('getTeamNews'),
   };
 }

@@ -27,21 +27,26 @@ native apps.
 Priority drives how much coverage something gets and at which levels. P1 items get coverage
 at more than one level and block a release; P3 items get a single cheap check.
 
-| ID  | Risk                                                                   | Likelihood | Impact | Priority | Mitigation                                                                           |
-| --- | ---------------------------------------------------------------------- | ---------- | ------ | -------- | ------------------------------------------------------------------------------------ |
-| R1  | Score or status rendered incorrectly after normalization               | Med        | High   | **P1**   | Unit tests over fixtures for every status; component tests per state                 |
-| R2  | ESPN changes response shape; app breaks in production                  | High       | High   | **P1**   | Zod at the boundary; contract suite on a schedule; proxy logs the failing field path |
-| R3  | Live game stops updating, or keeps polling after all games end         | Med        | High   | **P1**   | Deterministic sim clock; e2e for live→final; assertion that polling halts            |
-| R4  | Final score disagrees with the sum of quarter scores                   | Low        | High   | **P1**   | SQL data-validation tests (M6); component assertion in score-by-quarter              |
-| R5  | Wrong date's games shown due to timezone handling                      | Med        | Med    | **P2**   | Unit tests across timezones and the UTC day boundary; CI pinned to a non-UTC TZ      |
-| R6  | Proxy cache serves stale data past its window, or fails open to ESPN   | Med        | Med    | **P2**   | Unit tests on cache expiry; contract test asserts no direct browser→ESPN calls       |
-| R7  | Standings order or GB math wrong                                       | Low        | Med    | **P2**   | Unit tests on the sort and GB formula; SQL validation (M6)                           |
-| R8  | Accessibility regressions (contrast, focus, labels) on a dark theme    | Med        | Med    | **P2**   | axe scans in CI; keyboard traversal test; contrast checked at token level            |
-| R9  | Mobile layout breaks at 390×844                                        | Med        | Med    | **P2**   | Playwright mobile project; visual snapshots at both viewports                        |
-| R10 | Empty and error states render as blank screens                         | Med        | Low    | **P3**   | Component tests for each state                                                       |
-| R11 | Cosmetic drift from the design                                         | High       | Low    | **P3**   | Visual regression snapshots                                                          |
-| R12 | Placeholder screens (Following, News) regress                          | Low        | Low    | **P3**   | Covered incidentally by the nav smoke test                                           |
-| R13 | A player's season averages are missing or partial, and render as zeros | High       | Low    | **P3**   | Normalizer returns no averages rather than zeros; component dashes the stat columns  |
+| ID  | Risk                                                                         | Likelihood | Impact | Priority | Mitigation                                                                                                             |
+| --- | ---------------------------------------------------------------------------- | ---------- | ------ | -------- | ---------------------------------------------------------------------------------------------------------------------- |
+| R1  | Score or status rendered incorrectly after normalization                     | Med        | High   | **P1**   | Unit tests over fixtures for every status; component tests per state                                                   |
+| R2  | ESPN changes response shape; app breaks in production                        | High       | High   | **P1**   | Zod at the boundary; contract suite on a schedule; proxy logs the failing field path                                   |
+| R3  | Live game stops updating, or keeps polling after all games end               | Med        | High   | **P1**   | Deterministic sim clock; e2e for live→final; assertion that polling halts                                              |
+| R4  | Final score disagrees with the sum of quarter scores                         | Low        | High   | **P1**   | SQL data-validation tests (M6); component assertion in score-by-quarter                                                |
+| R5  | Wrong date's games shown due to timezone handling                            | Med        | Med    | **P2**   | Unit tests across timezones and the UTC day boundary; CI pinned to a non-UTC TZ                                        |
+| R6  | Proxy cache serves stale data past its window, or fails open to ESPN         | Med        | Med    | **P2**   | Unit tests on cache expiry; contract test asserts no direct browser→ESPN calls                                         |
+| R7  | Standings order or GB math wrong                                             | Low        | Med    | **P2**   | Unit tests on the sort and GB formula; SQL validation (M6)                                                             |
+| R8  | Accessibility regressions (contrast, focus, labels) on a dark theme          | Med        | Med    | **P2**   | axe scans in CI; keyboard traversal test; contrast checked at token level                                              |
+| R9  | Mobile layout breaks at 390×844                                              | Med        | Med    | **P2**   | Playwright mobile project; visual snapshots at both viewports                                                          |
+| R10 | Empty and error states render as blank screens                               | Med        | Low    | **P3**   | Component tests for each state                                                                                         |
+| R11 | Cosmetic drift from the design                                               | High       | Low    | **P3**   | Visual regression snapshots                                                                                            |
+| R12 | Placeholder screens (Following, News) regress                                | Low        | Low    | **P3**   | Covered incidentally by the nav smoke test                                                                             |
+| R13 | A player's season averages are missing or partial, and render as zeros       | High       | Low    | **P3**   | Normalizer returns no averages rather than zeros; component dashes the stat columns                                    |
+| R14 | A derived team rating or league rank is wrong, and looks authoritative       | Med        | High   | **P1**   | ESPN publishes neither: pure functions in `src/lib/` with values pinned by unit tests, rank direction tested both ways |
+| R15 | Team-coloured header makes its own text unreadable                           | Med        | Med    | **P2**   | `onTeamColor` chosen by contrast and asserted across all 30 team colours; axe scan per tab                             |
+| R16 | A followed team is lost, duplicated, or corrupts the stored list             | Med        | Med    | **P2**   | Store unit tests for add, remove, undo and malformed JSON; e2e follows, reloads, and asserts persistence               |
+| R17 | A team link nested in the feed's row link breaks the row for keyboard and AT | Med        | Med    | **P2**   | Row restructured so links are siblings, not nested; axe scan plus the existing feed keyboard test                      |
+| R18 | A team with no schedule, injuries or news renders as a blank panel           | High       | Low    | **P3**   | Component tests per empty state; the mock's other 29 teams exercise them in dev                                        |
 
 ## 4. Test levels
 

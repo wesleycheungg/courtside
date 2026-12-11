@@ -1,4 +1,4 @@
-import type { RosterEntry } from './types';
+import type { RosterEntry, TeamLeader } from './types';
 
 /**
  * Best scorers first.
@@ -21,5 +21,49 @@ export function sortRoster(entries: RosterEntry[]): RosterEntry[] {
     }
 
     return a.name.localeCompare(b.name);
+  });
+}
+
+/** Which season average each leader card reads. */
+const LEADER_STATS = [
+  { stat: 'points', of: 'points' },
+  { stat: 'rebounds', of: 'rebounds' },
+  { stat: 'assists', of: 'assists' },
+] as const;
+
+/**
+ * The points, rebounds and assists leaders, for the Overview cards.
+ *
+ * Derived from the roster rather than fetched: the roster already carries
+ * every player's season averages, so a separate leaders endpoint would be a
+ * second source that could disagree with the Roster tab one swipe away.
+ *
+ * A player with no games played cannot lead anything — they have no average,
+ * and treating that as 0.0 would let a team with nine injured players be led
+ * by someone who has not played. Ties break on name, so the same roster
+ * always names the same leader.
+ */
+export function pickTeamLeaders(entries: RosterEntry[]): TeamLeader[] {
+  return LEADER_STATS.flatMap(({ stat, of }) => {
+    let best: { entry: RosterEntry; value: number } | undefined;
+
+    for (const entry of entries) {
+      const value = entry.seasonAverages?.[of];
+      if (value === undefined) continue;
+
+      if (
+        !best ||
+        value > best.value ||
+        (value === best.value && entry.name.localeCompare(best.entry.name) < 0)
+      ) {
+        best = { entry, value };
+      }
+    }
+
+    if (!best) return [];
+
+    return [
+      { stat, playerId: best.entry.playerId, name: best.entry.name, value: best.value },
+    ];
   });
 }

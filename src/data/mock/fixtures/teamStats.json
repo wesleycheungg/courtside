@@ -1,0 +1,11 @@
+{
+  "bos": [
+    { "label": "Offensive rating", "value": "118.4", "rank": 2 },
+    { "label": "Defensive rating", "value": "108.1", "rank": 4 },
+    { "label": "Net rating", "value": "+10.3", "rank": 2 },
+    { "label": "3PT%", "value": "38.6%", "rank": 1 },
+    { "label": "Rebounds", "value": "46.2", "rank": 7 },
+    { "label": "Pace", "value": "99.4", "rank": 12 },
+    { "label": "Turnovers", "value": "12.8", "rank": 5 }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "bos": [
+    {
+      "id": "bos-news-1",
+      "headline": "Tatum's fourth-quarter surge carries Celtics past Bucks",
+      "category": "Recap",
+      "hoursAgo": 3,
+      "url": "https://www.espn.com/nba/"
+    },
+    {
+      "id": "bos-news-2",
+      "headline": "Porzingis on the glass: how Boston fixed its rebounding",
+      "category": "Story",
+      "hoursAgo": 14,
+      "url": "https://www.espn.com/nba/"
+    },
+    {
+      "id": "bos-news-3",
+      "headline": "Celtics at Knicks: what to watch on Friday",
+      "category": "Preview",
+      "hoursAgo": 29,
+      "url": "https://www.espn.com/nba/"
+    },
+    {
+      "id": "bos-news-4",
+      "headline": "Holiday listed questionable with an ankle sprain",
+      "category": "Story",
+      "hoursAgo": 50,
+      "url": "https://www.espn.com/nba/"
+    }
+  ]
+}

@@ -147,8 +147,73 @@ export const rosterEntrySchema = z.object({
   name: z.string().min(1),
   position: z.string().min(1),
   jerseyNumber: z.string(),
+  height: z.string(),
+  age: z.number().int().positive().optional(),
   seasonAverages: seasonAveragesSchema.optional(),
 });
+
+export const teamSchema = teamRefSchema.extend({
+  conference: z.enum(['east', 'west']),
+  // 1-15: a conference, not the league.
+  conferenceRank: z.number().int().min(1).max(15).optional(),
+});
+
+export const teamStatLineSchema = z
+  .object({
+    label: z.string().min(1),
+    value: z.string().min(1),
+    rank: z.number().int().positive(),
+    outOf: z.number().int().positive(),
+  })
+  // A rank outside its own field is not a rank. Caught here rather than at the
+  // bar, which would silently clamp it to full and read as best in the league.
+  .refine((stat) => stat.rank <= stat.outOf, {
+    message: 'rank cannot exceed the size of the field it was ranked against',
+    path: ['rank'],
+  });
+
+export const injurySchema = z.object({
+  playerName: z.string().min(1),
+  position: z.string().min(1).optional(),
+  injury: z.string().min(1),
+  note: z.string().min(1).optional(),
+  status: z.enum(['out', 'questionable', 'probable', 'unknown']),
+  statusLabel: z.string().min(1),
+});
+
+export const newsItemSchema = z.object({
+  id: z.string().min(1),
+  headline: z.string().min(1),
+  category: z.string().min(1).optional(),
+  publishedAt: z.iso.datetime(),
+  thumbnailUrl: z.string().url().optional(),
+  url: z.string().url(),
+});
+
+export const teamLeaderSchema = z.object({
+  stat: z.enum(['points', 'rebounds', 'assists']),
+  playerId: z.string().min(1),
+  name: z.string().min(1),
+  value: z.number().nonnegative(),
+});
+
+export const teamScheduleEntrySchema = z
+  .object({
+    gameId: z.string().min(1),
+    startsAt: z.iso.datetime(),
+    isHome: z.boolean(),
+    opponent: teamRefSchema,
+    state: gameStateSchema,
+    teamScore: z.number().int().nonnegative().optional(),
+    opponentScore: z.number().int().nonnegative().optional(),
+    broadcast: z.string().min(1).optional(),
+  })
+  // Half a scoreline is worse than none: it would render as "104-" and the
+  // margin would read as the whole of one side's total.
+  .refine(
+    (entry) => (entry.teamScore === undefined) === (entry.opponentScore === undefined),
+    { message: 'a score must name both sides or neither', path: ['teamScore'] },
+  );
 
 export const shootingSplitSchema = z.object({
   label: z.string().min(1),

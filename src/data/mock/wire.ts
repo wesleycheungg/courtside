@@ -63,6 +63,9 @@ export interface WireRosterPlayer {
   lastName: string;
   jersey: string;
   positionAbbrev: string;
+  /** As a source would format it, e.g. `6' 5"`. */
+  height: string;
+  age: number;
   /** Absent for a player who has not appeared this season — never zeroed. */
   stats?: WireRosterStats;
 }
@@ -85,3 +88,56 @@ export interface WireStandings {
   east: WireStandingRow[];
   west: WireStandingRow[];
 }
+
+/* ── team page ────────────────────────────────────────────────────────────── */
+
+export interface WireTeamScheduleGame {
+  gameId: string;
+  opponentTeamId: string;
+  isHome: boolean;
+  /** Days from today; negative is in the past. Keeps the fixture undated. */
+  dayOffset: number;
+  tipoffUtc: string;
+  /** Both or neither. Absent means the game has not been played. */
+  teamScore?: number;
+  opponentScore?: number;
+  broadcast?: string;
+}
+
+/**
+ * Keyed by teamId. A team with no entry gets an empty schedule rather than an
+ * error: every team in the league has a page, but only the ones the design
+ * covers have a hand-written season behind them.
+ */
+export type WireTeamSchedules = Record<string, WireTeamScheduleGame[]>;
+
+export interface WireTeamStat {
+  label: string;
+  value: string;
+  rank: number;
+}
+
+export type WireTeamStats = Record<string, WireTeamStat[]>;
+
+export interface WireInjury {
+  playerName: string;
+  position?: string;
+  injury: string;
+  note?: string;
+  /** The human label; the status enum is derived from it, as ESPN's is. */
+  statusLabel: string;
+}
+
+export type WireTeamInjuries = Record<string, WireInjury[]>;
+
+export interface WireNewsItem {
+  id: string;
+  headline: string;
+  category: string;
+  /** Hours before the injected clock, so "2h ago" stays true whenever it runs. */
+  hoursAgo: number;
+  thumbnailUrl?: string;
+  url: string;
+}
+
+export type WireTeamNews = Record<string, WireNewsItem[]>;

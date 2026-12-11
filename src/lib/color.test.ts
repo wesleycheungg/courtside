@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { badgeBackground, barColor, contrastRatio, relativeLuminance } from './color';
+import teamsFixture from '../data/mock/fixtures/teams.json';
+import {
+  LARGE_TEXT_CONTRAST,
+  badgeBackground,
+  barColor,
+  contrastRatio,
+  onTeamColor,
+  relativeLuminance,
+} from './color';
 
 describe('relativeLuminance', () => {
   it('spans black to white', () => {
@@ -57,6 +65,79 @@ describe('badgeBackground', () => {
 
   it('passes through a value that is not a hex colour', () => {
     expect(badgeBackground('rebeccapurple')).toBe('rebeccapurple');
+  });
+});
+
+describe('onTeamColor', () => {
+  /**
+   * Every colour in the league, read from the fixture rather than listed
+   * here, so adding a team cannot quietly skip the contrast floor.
+   */
+  const leagueColors = (teamsFixture as { abbrev: string; colorHex: string }[]).map(
+    (team) => ({ abbrev: team.abbrev, hex: `#${team.colorHex}` }),
+  );
+
+  const toneColor = { light: '#ffffff', dark: '#0e1116' } as const;
+
+  it('covers the whole league', () => {
+    expect(leagueColors).toHaveLength(30);
+  });
+
+  it('clears the large-text floor for every team', () => {
+    for (const { abbrev, hex } of leagueColors) {
+      const tone = onTeamColor(hex);
+      expect(
+        contrastRatio(hex, toneColor[tone]),
+        `${abbrev} ${hex} -> ${tone}`,
+      ).toBeGreaterThanOrEqual(LARGE_TEXT_CONTRAST);
+    }
+  });
+
+  it('always picks the more readable of the two', () => {
+    for (const { abbrev, hex } of leagueColors) {
+      const tone = onTeamColor(hex);
+      const chosen = contrastRatio(hex, toneColor[tone]);
+      const rejected = contrastRatio(hex, toneColor[tone === 'light' ? 'dark' : 'light']);
+
+      expect(chosen, `${abbrev} ${hex}`).toBeGreaterThanOrEqual(rejected);
+    }
+  });
+
+  it('turns the text dark on the light end of the league', () => {
+    expect(onTeamColor('#E56020')).toBe('dark'); // Suns orange
+    expect(onTeamColor('#1D9099')).toBe('dark'); // Hornets teal
+    expect(onTeamColor('#FDB927')).toBe('dark'); // a bright gold
+  });
+
+  it('keeps the text light on the dark end', () => {
+    expect(onTeamColor('#007A33')).toBe('light'); // Celtics green, the design
+    expect(onTeamColor('#0E2240')).toBe('light'); // Nuggets navy
+    expect(onTeamColor('#000000')).toBe('light'); // Nets black
+  });
+
+  /**
+   * Three colours cannot reach 4.5:1 against white or near-black, so no
+   * choice of text colour makes small text on the raw team colour legible.
+   * The header's answer is that small text never sits there — the chips have
+   * their own pills. This records which teams force that rule, so if it is
+   * ever relaxed the reason is still on file.
+   */
+  it('cannot reach the normal-text floor for three teams, whichever tone it picks', () => {
+    const unreachable = leagueColors
+      .filter(({ hex }) => {
+        const best = Math.max(
+          contrastRatio(hex, '#ffffff'),
+          contrastRatio(hex, '#0e1116'),
+        );
+        return best < 4.5;
+      })
+      .map(({ abbrev }) => abbrev);
+
+    expect(unreachable.sort()).toEqual(['ATL', 'BKN', 'POR']);
+  });
+
+  it('assumes light text for a value that is not a hex colour', () => {
+    expect(onTeamColor('rebeccapurple')).toBe('light');
   });
 });
 

@@ -1,0 +1,24 @@
+{
+  "bos": [
+    {
+      "playerName": "Jrue Holiday",
+      "position": "G",
+      "injury": "Ankle",
+      "note": "Game-time decision",
+      "statusLabel": "Questionable"
+    },
+    {
+      "playerName": "Al Horford",
+      "position": "C",
+      "injury": "Rest",
+      "note": "Load management",
+      "statusLabel": "Out"
+    },
+    {
+      "playerName": "Sam Hauser",
+      "position": "F",
+      "injury": "Wrist",
+      "statusLabel": "Probable"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "teamNews",
+  "snapshotVersion": 1,
+  "fingerprint": "c2f7724bc6f8",
+  "fields": {
+    "articles": "array",
+    "articles[]": "object",
+    "articles[].headline": "string",
+    "articles[].id": "union(number|string)",
+    "articles[].images": "array?",
+    "articles[].images[]": "object",
+    "articles[].images[].type": "string?",
+    "articles[].images[].url": "string",
+    "articles[].links": "object?",
+    "articles[].links.web": "object?",
+    "articles[].links.web.href": "string",
+    "articles[].published": "string",
+    "articles[].type": "string?"
+  }
+}
