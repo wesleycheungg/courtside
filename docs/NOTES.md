@@ -1262,3 +1262,12 @@ describing it.
 The suite went red three times mid-milestone with a different test each
 time, always a 5s timeout rather than an assertion. It was machine load, not
 the tests — see the entry above, including the first diagnosis being wrong.
+
+`claude-review` also failed once on the part-2 PR and passed on re-run with
+no findings. Not a test, but recorded for the same reason TEST_PLAN §9 asks
+for: it went green on a retry, and that is the sentence that should never
+pass unremarked. It errored after six turns in eleven seconds with
+`permission_denials_count: 2`; the CI log prints only the init and result
+objects, so which tool was denied is not recoverable from it. The same job
+passed on the part-1 PR. If it recurs, the thing to check first is whether
+the bot is trying to read the binary PNG snapshots this PR adds.
