@@ -287,9 +287,9 @@ an endpoint and the endpoints cannot be blocked on a design.
 _Route and entry points_
 
 - ☑ `/team/:teamId` renders a team page, and a direct hit or a refresh works.
-- ☑ Team names in the standings table and the Following list navigate to it. The games
-  feed and the game detail header deliberately do not: a feed row has one destination,
-  the game, and the detail header identifies the two sides rather than linking out.
+- ☑ Team names in the standings table, the Following list, and the game detail header
+  all navigate to it — in the header, logo and name are one link, so the whole crest is
+  the target. The games feed deliberately does not: a row has one destination, the game.
 - ☑ No feed row nests one interactive element inside another: the stretched game link
   is the row's only link, and the whole row is still clickable.
 - ☑ The back control returns to the previous screen.

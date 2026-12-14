@@ -47,6 +47,22 @@ describe('GameDetailPage — header', () => {
     expect(screen.getByText('Celtics')).toBeInTheDocument();
   });
 
+  it('links each crest to its team page, logo and name as one target', async () => {
+    renderDetail();
+
+    // The accessible name is the team name alone — the logo is decorative —
+    // so each crest reads as one link rather than two.
+    expect(await screen.findByRole('link', { name: 'Knicks' })).toHaveAttribute(
+      'href',
+      '/team/nyk',
+    );
+
+    const celtics = screen.getByRole('link', { name: 'Celtics' });
+    expect(celtics).toHaveAttribute('href', '/team/bos');
+    // The logo rides inside the link, not beside it.
+    expect(within(celtics).getByText('BOS')).toBeInTheDocument();
+  });
+
   it('gives the scoreline an accessible name naming both teams', async () => {
     renderDetail();
 

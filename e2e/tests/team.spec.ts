@@ -41,12 +41,22 @@ test.describe('team page', () => {
     await expect(feed.teamPageLinks()).toHaveCount(0);
   });
 
-  test('is not reachable from the game detail header @regression', async ({ page }) => {
+  test('opens from the game detail header @smoke', async ({ page }) => {
     const detail = new GameDetailPage(page);
     await detail.goto('mock-final-gsw-okc');
+    await detail.headerCrest().first().click();
 
-    await expect(detail.headerTeamNames().first()).toBeVisible();
-    await expect(detail.headerTeamPageLinks()).toHaveCount(0);
+    await expect(page).toHaveURL(/\/team\//);
+    await expect(new TeamPage(page).tabs).toBeVisible();
+  });
+
+  test('opens from the logo as well as the name @regression', async ({ page }) => {
+    // Logo and name are one link, so the whole crest is a target.
+    const detail = new GameDetailPage(page);
+    await detail.goto('mock-final-gsw-okc');
+    await detail.headerCrestLogo().first().click();
+
+    await expect(page).toHaveURL(/\/team\//);
   });
 
   test('shows the record, rank and streak chips @smoke', async ({ page }) => {
