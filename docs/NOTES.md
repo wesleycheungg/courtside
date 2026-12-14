@@ -1300,3 +1300,29 @@ absolutely positioned across the row, the team names raised above it with
 just an overlay. `.game-row__team-link` and `.game-header__team-link` are
 deleted, and the comments explaining why links sit as siblings are gone with
 them. The row is now a single tab stop.
+
+---
+
+## The game header crest links to the team page again (2026-12-14)
+
+Reverses half of the change above. The feed row keeps its single
+destination, but the two crests in the game detail header are links once
+more: logo and name inside one `<a>`, so the whole crest is the target
+rather than just the word under it. The logo is `aria-hidden`, so the link's
+accessible name is the team name alone and each crest reads as one link, not
+two.
+
+**Tests:** 784 unit and component, up from 783 — one added asserting both
+crests carry the right `href` and that the logo rides inside the link. The
+e2e assertion that the header holds no team link became two: a click on the
+crest, and a click on the logo half specifically, which is the part a
+name-only link would silently drop. 28 visual snapshots passed unchanged.
+
+### Why the earlier reasoning was wrong about the header
+
+The removal argued that a header should identify the two sides rather than
+offer a way out of the game just opened. That argument was always weaker for
+the header than for the feed: a feed row's job is to be a target, so a
+second one inside it competes, while a detail header is a place a reader
+arrives and reads. Nothing wraps it, so nesting was never the risk here —
+the only reason the crest had a `z-index` and the row did not.

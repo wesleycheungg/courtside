@@ -40,14 +40,14 @@ export class GameDetailPage {
     return this.page.locator('.game-header__numbers');
   }
 
-  /** The two crest names in the header, which are text rather than links. */
-  headerTeamNames(): Locator {
-    return this.page.locator('.game-header__team-name');
+  /** A crest in the header: logo and team name, as one link to the team page. */
+  headerCrest(): Locator {
+    return this.page.locator('.game-header__crest');
   }
 
-  /** Any link out of the header to a team page — there should be none. */
-  headerTeamPageLinks(): Locator {
-    return this.page.locator('.game-header a[href*="/team/"]');
+  /** The logo half of a crest, to prove the whole crest is the target. */
+  headerCrestLogo(): Locator {
+    return this.headerCrest().locator('.team-logo');
   }
 
   teamChip(abbreviation: string): Locator {
