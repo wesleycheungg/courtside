@@ -1,4 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
+import { GameDetailPage } from '../pages/GameDetailPage';
+import { GamesFeedPage } from '../pages/GamesPage';
 import { FollowingPage, TeamPage, type TeamTab } from '../pages/TeamPage';
 
 const BOSTON = 'bos';
@@ -30,27 +32,21 @@ test.describe('team page', () => {
     await expect(team.name).toHaveText('Boston Celtics');
   });
 
-  test('opens from a team name in the games feed @smoke', async ({ page }) => {
-    // The feed row restructure: the row opens the game, the names open the
-    // teams, and neither link is nested inside the other.
-    await page.goto('/');
-    await page.locator('.game-row__team-link').first().click();
+  test('is not reachable from a feed row @regression', async ({ page }) => {
+    // The row has one destination, the game: a team name is plain text.
+    const feed = new GamesFeedPage(page);
+    await feed.goto();
 
-    await expect(page).toHaveURL(/\/team\//);
-    await expect(new TeamPage(page).tabs).toBeVisible();
+    await expect(feed.teamNames().first()).toBeVisible();
+    await expect(feed.teamPageLinks()).toHaveCount(0);
   });
 
-  test('opens from the game detail header @regression', async ({ page }) => {
-    await page.goto('/game/mock-final-gsw-okc');
-    await page.locator('.game-header__team-link').first().click();
+  test('is not reachable from the game detail header @regression', async ({ page }) => {
+    const detail = new GameDetailPage(page);
+    await detail.goto('mock-final-gsw-okc');
 
-    await expect(page).toHaveURL(/\/team\//);
-  });
-
-  test('nests no link inside another in the feed @regression', async ({ page }) => {
-    // Invalid HTML, and assistive tech cannot reach the inner one.
-    await page.goto('/');
-    await expect(page.locator('.game-row a a')).toHaveCount(0);
+    await expect(detail.headerTeamNames().first()).toBeVisible();
+    await expect(detail.headerTeamPageLinks()).toHaveCount(0);
   });
 
   test('shows the record, rank and streak chips @smoke', async ({ page }) => {
