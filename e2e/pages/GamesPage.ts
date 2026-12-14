@@ -25,6 +25,16 @@ export class GamesFeedPage {
     await this.leagueSection.waitFor();
   }
 
+  /** The team names in the feed, which are text rather than links. */
+  teamNames(): Locator {
+    return this.page.locator('.game-row__name');
+  }
+
+  /** Any link out of a row to a team page — there should be none. */
+  teamPageLinks(): Locator {
+    return this.page.locator('.game-row a[href*="/team/"]');
+  }
+
   filterChip(name: 'All' | RegExp): Locator {
     return this.filters.getByRole('button', { name });
   }

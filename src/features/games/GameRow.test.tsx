@@ -103,47 +103,28 @@ describe('GameRow — links and records', () => {
       />,
     );
 
-    // The game link carries only the spoken summary — the visible team names
-    // are their own links — so it is found by that rather than by text.
+    // The game link carries only the spoken summary, not the visible team
+    // names, so it is found by that rather than by text.
     expect(screen.getByRole('link', { name: /Knicks at Celtics/ })).toHaveAttribute(
       'href',
       '/game/abc123',
     );
   });
 
-  it('links each team name to its team page', () => {
-    // Siblings of the game link, never nested inside it: a link within a
-    // link is invalid HTML and assistive tech cannot reach the inner one.
-    renderWithProviders(
-      <GameRow
-        game={aGame({
-          away: aTeam({ id: 'nyk', name: 'Knicks', abbreviation: 'NYK' }),
-          home: aTeam({ id: 'bos', name: 'Celtics' }),
-        })}
-      />,
-    );
-
-    expect(screen.getByRole('link', { name: 'Knicks' })).toHaveAttribute(
-      'href',
-      '/team/nyk',
-    );
-    expect(screen.getByRole('link', { name: 'Celtics' })).toHaveAttribute(
-      'href',
-      '/team/bos',
-    );
-  });
-
-  it('nests no link inside another', () => {
+  it('leaves the team names as plain text, with the game the only link', () => {
     const { container } = renderWithProviders(
       <GameRow
         game={aGame({
+          id: 'abc123',
           away: aTeam({ id: 'nyk', name: 'Knicks', abbreviation: 'NYK' }),
           home: aTeam({ id: 'bos', name: 'Celtics' }),
         })}
       />,
     );
 
-    expect(container.querySelectorAll('a a')).toHaveLength(0);
+    expect(screen.queryByRole('link', { name: 'Knicks' })).toBeNull();
+    expect(screen.queryByRole('link', { name: 'Celtics' })).toBeNull();
+    expect(container.querySelectorAll('a')).toHaveLength(1);
   });
 
   it('shows each team record when the provider supplies one', () => {

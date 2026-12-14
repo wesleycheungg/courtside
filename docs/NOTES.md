@@ -1271,3 +1271,32 @@ pass unremarked. It errored after six turns in eleven seconds with
 objects, so which tool was denied is not recoverable from it. The same job
 passed on the part-1 PR. If it recurs, the thing to check first is whether
 the bot is trying to read the binary PNG snapshots this PR adds.
+
+---
+
+## Team links removed from the feed and the game header (2026-12-14)
+
+M10 gave three entry points to the team page: the standings table, each team
+name in a feed row, and each crest in the game detail header. Two of those
+are now gone. A feed row has one destination — the game — and the detail
+header identifies the two sides rather than offering a way out of the game
+you just opened. The standings table and the Following list keep their links.
+
+**Tests:** 783 unit and component, down from 784 — two GameRow link tests
+replaced by one asserting a row has exactly one `<a>`. The two e2e tests that
+clicked through from the feed and the header became assertions that no
+`a[href*="/team/"]` exists in `.game-row` or `.game-header`, behind new Page
+Object locators rather than raw selectors. 28 visual snapshots passed
+unchanged, which is the useful result: the names were already styled by
+`.game-row__name` and `.game-header__team-name`, so dropping the anchors
+moved nothing but the hover underline.
+
+### Why this is a simplification, not a regression
+
+The nested-link problem R17 was written for came from wanting a link inside
+a link. The fix at the time was the stretched-overlay row: the game link
+absolutely positioned across the row, the team names raised above it with
+`z-index`. With no team links left, the raising goes away and the overlay is
+just an overlay. `.game-row__team-link` and `.game-header__team-link` are
+deleted, and the comments explaining why links sit as siblings are gone with
+them. The row is now a single tab stop.

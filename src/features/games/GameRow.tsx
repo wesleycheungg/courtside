@@ -54,14 +54,9 @@ function TeamLine({ team, score, showScore, won, dimmed }: TeamLineProps) {
   return (
     <div className={`game-row__team${modifier}`}>
       <TeamLogo abbreviation={team.abbreviation} color={team.color} />
-      {/*
-       * A sibling of the game link, never a child of it: a link inside a
-       * link is invalid HTML, and assistive tech has no way to offer the
-       * inner one. `game-row__team-link` lifts it above the overlay below.
-       */}
-      <Link to={`/team/${team.id}`} className="game-row__name game-row__team-link">
-        {team.name}
-      </Link>
+      {/* Plain text, not a link: the row has one destination, the game.
+          Team pages are reached from the standings and the Following tab. */}
+      <span className="game-row__name">{team.name}</span>
       {team.record ? <span className="game-row__record">{team.record}</span> : null}
       {showScore ? <span className="game-row__score">{score}</span> : null}
     </div>
@@ -89,14 +84,11 @@ function summarize(game: Game): string {
 }
 
 /**
- * A feed row with three destinations: the game, and each team.
+ * A feed row with one destination: the game.
  *
- * The row used to be one big `<Link>`, which left nowhere to put a team
- * link — nesting one would be invalid HTML and a certain axe failure. So the
- * row is now a plain container with the game link stretched across it by a
- * `::after` overlay, and the two team names raised above that overlay as
- * siblings. Every pixel is still clickable and every destination is a real
- * link in the tab order.
+ * The row is a plain container with the game link stretched across it by an
+ * absolutely positioned overlay, rather than one big `<Link>` wrapping the
+ * lot. Every pixel is clickable and the row is a single tab stop.
  */
 export function GameRow({ game }: { game: Game }) {
   const showScores = game.state.status !== 'scheduled';
