@@ -54,7 +54,14 @@ function TeamLine({ team, score, showScore, won, dimmed }: TeamLineProps) {
   return (
     <div className={`game-row__team${modifier}`}>
       <TeamLogo abbreviation={team.abbreviation} color={team.color} />
-      <span className="game-row__name">{team.name}</span>
+      {/*
+       * A sibling of the game link, never a child of it: a link inside a
+       * link is invalid HTML, and assistive tech has no way to offer the
+       * inner one. `game-row__team-link` lifts it above the overlay below.
+       */}
+      <Link to={`/team/${team.id}`} className="game-row__name game-row__team-link">
+        {team.name}
+      </Link>
       {team.record ? <span className="game-row__record">{team.record}</span> : null}
       {showScore ? <span className="game-row__score">{score}</span> : null}
     </div>
@@ -81,16 +88,28 @@ function summarize(game: Game): string {
   }
 }
 
+/**
+ * A feed row with three destinations: the game, and each team.
+ *
+ * The row used to be one big `<Link>`, which left nowhere to put a team
+ * link — nesting one would be invalid HTML and a certain axe failure. So the
+ * row is now a plain container with the game link stretched across it by a
+ * `::after` overlay, and the two team names raised above that overlay as
+ * siblings. Every pixel is still clickable and every destination is a real
+ * link in the tab order.
+ */
 export function GameRow({ game }: { game: Game }) {
   const showScores = game.state.status !== 'scheduled';
 
   return (
-    <Link to={`/game/${game.id}`} className="game-row">
-      {/* Context for screen readers, placed inside the link so it joins the
-          visible text rather than replacing it. An aria-label here would fail
-          WCAG 2.5.3, which requires the accessible name to contain the
-          visible label. */}
-      <span className="visually-hidden">{summarize(game)}.</span>
+    <div className="game-row">
+      <Link to={`/game/${game.id}`} className="game-row__game-link">
+        {/* Context for screen readers, placed inside the link so it joins the
+            visible text rather than replacing it. An aria-label here would
+            fail WCAG 2.5.3, which requires the accessible name to contain
+            the visible label. */}
+        <span className="visually-hidden">{summarize(game)}.</span>
+      </Link>
       <StatusCell game={game} />
       <div className="game-row__teams">
         <TeamLine
@@ -108,6 +127,6 @@ export function GameRow({ game }: { game: Game }) {
           dimmed={isDimmed(game, 'home')}
         />
       </div>
-    </Link>
+    </div>
   );
 }

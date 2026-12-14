@@ -1,4 +1,5 @@
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
+import { resolveClock, systemClock, type Clock } from './clock';
 import { getProvider } from './provider';
 import type { DataProvider } from './provider';
 
@@ -19,6 +20,20 @@ interface DataProviderScopeProps {
 export function DataProviderScope({ provider, children }: DataProviderScopeProps) {
   const value = useMemo(() => provider ?? getProvider(), [provider]);
   return <ProviderContext.Provider value={value}>{children}</ProviderContext.Provider>;
+}
+
+/**
+ * The same clock the provider runs on, for components that need to say how
+ * long ago something was.
+ *
+ * Resolved from the query string exactly as `getProvider` does, so
+ * `?simTime=` pins "3h ago" as firmly as it pins a live game — an e2e
+ * assertion on a relative time would otherwise be a wall-clock dependency.
+ */
+// eslint-disable-next-line react-refresh/only-export-components
+export function useClock(): Clock {
+  const search = typeof window === 'undefined' ? '' : window.location.search;
+  return useMemo(() => resolveClock(search, systemClock), [search]);
 }
 
 // A context plus its hook is the idiomatic pairing; splitting them across two

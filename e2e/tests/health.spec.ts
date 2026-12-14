@@ -128,9 +128,8 @@ test.describe('health page', () => {
     const release = await health.stubHealthWhenReleased(HEALTHY);
     await health.goto();
 
-    const loading = page.getByRole('status');
-    await expect(loading).toContainText('Loading health report');
-    await expect(loading).toHaveAttribute('aria-busy', 'true');
+    await expect(health.loading).toContainText('Loading health report');
+    await expect(health.loading).toHaveAttribute('aria-busy', 'true');
     // The skeleton stands in the content's place, so the panels are already
     // the height they will be.
     expect(await page.locator('.panel').count()).toBe(3);

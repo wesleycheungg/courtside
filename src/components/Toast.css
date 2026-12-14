@@ -1,0 +1,85 @@
+/*
+ * The live region is always present and usually empty, so it must take no
+ * space and catch no clicks when there is nothing in it.
+ */
+.toast-host {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  /* Clear of the bottom nav, which the toast must never cover. */
+  bottom: calc(var(--bottom-nav-height) + var(--space-3));
+  z-index: 20;
+  width: min(100% - var(--space-8), var(--app-max-width));
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 45%);
+  pointer-events: auto;
+}
+
+.toast__message {
+  flex: 1;
+  margin: 0;
+  font-size: var(--text-sm);
+  /* A team name should not be truncated in the message that names it. */
+  overflow-wrap: anywhere;
+}
+
+.toast__action {
+  flex-shrink: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-accent);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.toast__action:hover {
+  background: rgb(255 122 26 / 12%);
+}
+
+.toast__dismiss {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.toast__dismiss:hover {
+  background: rgb(242 244 247 / 8%);
+  color: var(--color-text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toast {
+    animation: toast-in 160ms ease-out;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

@@ -271,7 +271,7 @@ catch-up as well as the new quality tooling. It is the gate where CI starts bloc
 
 ---
 
-## M10 — Team page ◐ (data layer done, page in progress)
+## M10 — Team page ☑
 
 A team's own screen, and the favorites mechanism that finally gives Following something
 to list. Working notes, including what ESPN does and does not return, are in
@@ -286,59 +286,59 @@ an endpoint and the endpoints cannot be blocked on a design.
 
 _Route and entry points_
 
-- ☐ `/team/:teamId` renders a team page, and a direct hit or a refresh works.
-- ☐ Team names in the standings table, the games feed, and the game detail header all
+- ☑ `/team/:teamId` renders a team page, and a direct hit or a refresh works.
+- ☑ Team names in the standings table, the games feed, and the game detail header all
   navigate to it.
-- ☐ No feed row nests one interactive element inside another: the game link and the two
+- ☑ No feed row nests one interactive element inside another: the game link and the two
   team links are siblings, and the whole row is still clickable.
-- ☐ The back control returns to the previous screen.
+- ☑ The back control returns to the previous screen.
 
 _Header_
 
-- ☐ The header carries the team's own colour, from the data, with a fallback for a team
+- ☑ The header carries the team's own colour, from the data, with a fallback for a team
   that has none.
-- ☐ Header text switches to dark on a light team colour, clearing AA for large text on
+- ☑ Header text switches to dark on a light team colour, clearing AA for large text on
   all 30 of them.
-- ☐ Nothing smaller than large text sits directly on the team colour. Three league
+- ☑ Nothing smaller than large text sits directly on the team colour. Three league
   colours cannot clear the normal-text ratio against white _or_ near-black, so the
   chips carry their own pill rather than relying on a text colour that cannot exist.
-- ☐ Record, conference rank, and streak render as chips; the rank chip links to
+- ☑ Record, conference rank, and streak render as chips; the rank chip links to
   standings.
-- ☐ The Follow / Following control carries `aria-pressed`, and its star is filled only
+- ☑ The Follow / Following control carries `aria-pressed`, and its star is filled only
   when following.
 
 _Favorites_
 
-- ☐ Favorites go through a `FavoritesStore` interface with localStorage behind it; no
+- ☑ Favorites go through a `FavoritesStore` interface with localStorage behind it; no
   component imports the implementation, so a backend can replace it later.
-- ☐ A followed team survives a reload.
-- ☐ Unfollowing raises a toast naming the team, carrying Undo and a dismiss control, and
+- ☑ A followed team survives a reload.
+- ☑ Unfollowing raises a toast naming the team, carrying Undo and a dismiss control, and
   it clears itself after five seconds.
-- ☐ Undo restores the team.
-- ☐ Following raises a short toast with no undo.
-- ☐ Toasts are announced to assistive tech rather than only drawn.
-- ☐ The Following tab lists followed teams, each linking to its team page.
+- ☑ Undo restores the team.
+- ☑ Following raises a short toast with no undo.
+- ☑ Toasts are announced to assistive tech rather than only drawn.
+- ☑ The Following tab lists followed teams, each linking to its team page.
 
 _Tabs_
 
-- ☐ The open tab is reflected in the URL and survives a refresh; `?tab=roster` deep-links
+- ☑ The open tab is reflected in the URL and survives a refresh; `?tab=roster` deep-links
   straight to the roster.
-- ☐ Form shows the last five results with a W/L chip, opponent, score and margin, each
+- ☑ Form shows the last five results with a W/L chip, opponent, score and margin, each
   linking to its game; "Show all" expands to the full season and collapses again.
-- ☐ Season trend charts point margin per game, wins above the zero line and losses below,
+- ☑ Season trend charts point margin per game, wins above the zero line and losses below,
   and carries a text summary that conveys the same thing without the chart.
-- ☐ Team leaders show points, rebounds and assists, each linking to that player.
-- ☐ The standings snippet shows the team with its neighbours above and below, marks the
+- ☑ Team leaders show points, rebounds and assists, each linking to that player.
+- ☑ The standings snippet shows the team with its neighbours above and below, marks the
   team's own row by more than colour, and links to the full table.
-- ☐ The injury report lists player, injury, note and a status badge; a team with no
+- ☑ The injury report lists player, injury, note and a status badge; a team with no
   injuries says so rather than rendering an empty panel.
-- ☐ Schedule lists upcoming games with date, opponent, time and TV, then results, newest
+- ☑ Schedule lists upcoming games with date, opponent, time and TV, then results, newest
   first.
-- ☐ Roster lists number, name, position, height and age, each row linking to the player.
-- ☐ Stats show offensive, defensive and net rating, 3PT%, rebounds, pace and turnovers,
+- ☑ Roster lists number, name, position, height and age, each row linking to the player.
+- ☑ Stats show offensive, defensive and net rating, 3PT%, rebounds, pace and turnovers,
   each with a league rank and a bar where fuller means a better rank — including for
   defensive rating and turnovers, where lower is better.
-- ☐ News shows headline, category, time ago and a thumbnail.
+- ☑ News shows headline, category, time ago and a thumbnail.
 
 _Data_
 
@@ -353,9 +353,9 @@ _Data_
   never receives the other 29.
 - ☑ MockProvider serves Celtics fixtures matching the design; every other team gets its
   real record, rank and streak, with deliberate empty states for the rest.
-- ☐ Loading, empty and error each render deliberately on every tab, and one tab's failure
+- ☑ Loading, empty and error each render deliberately on every tab, and one tab's failure
   does not take the page down with it.
-- ☐ No serious or critical a11y violations on any of the five tabs.
+- ☑ No serious or critical a11y violations on any of the five tabs.
 
 ---
 

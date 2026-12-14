@@ -51,6 +51,14 @@ const SCREENS = [
   { name: 'game detail — plays', path: '/game/mock-final-gsw-okc?tab=plays' },
   { name: 'game detail — shots', path: '/game/mock-final-gsw-okc?tab=shots' },
   { name: 'standings', path: '/leagues' },
+  { name: 'team — overview', path: '/team/bos' },
+  { name: 'team — schedule', path: '/team/bos?tab=schedule' },
+  { name: 'team — roster', path: '/team/bos?tab=roster' },
+  { name: 'team — stats', path: '/team/bos?tab=stats' },
+  { name: 'team — news', path: '/team/bos?tab=news' },
+  // Every team has a page; most have empty tabs, which is its own markup.
+  { name: 'team — empty states', path: '/team/lal' },
+  { name: 'following — empty', path: '/following' },
   { name: 'player', path: '/player/tatum' },
   { name: 'not found', path: '/nope' },
 ];

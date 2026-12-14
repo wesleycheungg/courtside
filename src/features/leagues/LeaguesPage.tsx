@@ -1,4 +1,4 @@
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Page } from '../../components/Page';
 import { TeamLogo } from '../../components/TeamLogo';
 import type { Conference, ConferenceId, Standing } from '../../data/types';
@@ -24,7 +24,9 @@ function StandingRow({ row, bandStart }: { row: Standing; bandStart: boolean }) 
           {label ? <span className="visually-hidden">. {label}</span> : null}
         </span>
         <TeamLogo abbreviation={row.team.abbreviation} color={row.team.color} />
-        <span className="standings__name">{row.team.name}</span>
+        <Link to={`/team/${row.team.id}`} className="standings__name">
+          {row.team.name}
+        </Link>
       </th>
       <td>{row.wins}</td>
       <td className="standings__muted">{row.losses}</td>

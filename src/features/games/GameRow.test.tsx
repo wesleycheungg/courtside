@@ -93,9 +93,57 @@ describe('GameRow — scheduled', () => {
 
 describe('GameRow — links and records', () => {
   it('links to the game detail screen', () => {
-    renderWithProviders(<GameRow game={aGame({ id: 'abc123' })} />);
+    renderWithProviders(
+      <GameRow
+        game={aGame({
+          id: 'abc123',
+          away: aTeam({ id: 'nyk', name: 'Knicks', abbreviation: 'NYK' }),
+          home: aTeam({ id: 'bos', name: 'Celtics' }),
+        })}
+      />,
+    );
 
-    expect(screen.getByRole('link')).toHaveAttribute('href', '/game/abc123');
+    // The game link carries only the spoken summary — the visible team names
+    // are their own links — so it is found by that rather than by text.
+    expect(screen.getByRole('link', { name: /Knicks at Celtics/ })).toHaveAttribute(
+      'href',
+      '/game/abc123',
+    );
+  });
+
+  it('links each team name to its team page', () => {
+    // Siblings of the game link, never nested inside it: a link within a
+    // link is invalid HTML and assistive tech cannot reach the inner one.
+    renderWithProviders(
+      <GameRow
+        game={aGame({
+          away: aTeam({ id: 'nyk', name: 'Knicks', abbreviation: 'NYK' }),
+          home: aTeam({ id: 'bos', name: 'Celtics' }),
+        })}
+      />,
+    );
+
+    expect(screen.getByRole('link', { name: 'Knicks' })).toHaveAttribute(
+      'href',
+      '/team/nyk',
+    );
+    expect(screen.getByRole('link', { name: 'Celtics' })).toHaveAttribute(
+      'href',
+      '/team/bos',
+    );
+  });
+
+  it('nests no link inside another', () => {
+    const { container } = renderWithProviders(
+      <GameRow
+        game={aGame({
+          away: aTeam({ id: 'nyk', name: 'Knicks', abbreviation: 'NYK' }),
+          home: aTeam({ id: 'bos', name: 'Celtics' }),
+        })}
+      />,
+    );
+
+    expect(container.querySelectorAll('a a')).toHaveLength(0);
   });
 
   it('shows each team record when the provider supplies one', () => {
@@ -126,10 +174,12 @@ describe('GameRow — links and records', () => {
   });
 
   it('names both teams', () => {
-    renderWithProviders(<GameRow game={aGame()} />);
-    const row = screen.getByRole('link');
+    // Scoped to the row rather than to the game link: the names are no
+    // longer inside it, they are siblings of it.
+    const { container } = renderWithProviders(<GameRow game={aGame()} />);
+    const row = container.querySelector('.game-row');
 
-    expect(within(row).getByText('Knicks')).toBeInTheDocument();
-    expect(within(row).getByText('Celtics')).toBeInTheDocument();
+    expect(within(row as HTMLElement).getByText('Knicks')).toBeInTheDocument();
+    expect(within(row as HTMLElement).getByText('Celtics')).toBeInTheDocument();
   });
 });

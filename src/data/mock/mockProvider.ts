@@ -273,12 +273,20 @@ export function createMockProvider({ clock }: MockProviderOptions): DataProvider
     },
 
     async getTeamRoster(teamId: string): Promise<RosterEntry[]> {
+      // Loud only for a team that does not exist, like getGame and
+      // getPlayer. A *known* team with no roster fixture is now an ordinary
+      // case rather than a gap: every team in the league has a page, and
+      // only the few the design covers have a written squad. Throwing here
+      // put "No roster fixture for team nyk" on screen where the Roster tab
+      // should simply have said it has none.
+      //
+      // The gap this used to guard — a scheduled game whose team has no
+      // roster — is covered by a fixture-integrity test instead, which
+      // catches it in CI rather than in front of a reader.
+      if (!teamsById.has(teamId)) throw new Error(`Unknown team: ${teamId}`);
+
       const wire = rosters[teamId];
-      // Loud, like getGame and getPlayer. Only a team that can appear in a
-      // `pre` game needs a roster, so a miss means a new scheduled fixture
-      // arrived without one — a gap in the fixtures, not an empty roster.
-      if (!wire) throw new Error(`No roster fixture for team ${teamId}`);
-      return normalizeRoster(wire);
+      return wire ? normalizeRoster(wire) : [];
     },
 
     async getTeam(teamId: string): Promise<Team> {
