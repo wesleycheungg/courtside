@@ -10,7 +10,7 @@ import './GameDetailPage.css';
 
 const TABS = [
   { id: 'summary', label: 'Summary' },
-  { id: 'boxscore', label: 'Box score' },
+  { id: 'boxscore', label: 'Box Score' },
   { id: 'plays', label: 'Plays' },
   { id: 'shots', label: 'Shots' },
 ] as const;

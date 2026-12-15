@@ -112,7 +112,7 @@ describe('GameDetailPage — tabs', () => {
     renderDetail({ route: '/game/g1?tab=boxscore' });
 
     expect(
-      await screen.findByRole('tab', { name: 'Box score', selected: true }),
+      await screen.findByRole('tab', { name: 'Box Score', selected: true }),
     ).toBeInTheDocument();
   });
 

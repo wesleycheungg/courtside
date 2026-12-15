@@ -63,7 +63,7 @@ describe('Game Leaders', () => {
 
     await user.click(await screen.findByRole('link', { name: 'Full Box Score' }));
 
-    expect(screen.getByRole('tab', { name: 'Box score' })).toHaveAttribute(
+    expect(screen.getByRole('tab', { name: 'Box Score' })).toHaveAttribute(
       'aria-selected',
       'true',
     );

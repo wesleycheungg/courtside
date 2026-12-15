@@ -1,6 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 
-export type DetailTab = 'Summary' | 'Box score' | 'Plays' | 'Shots';
+export type DetailTab = 'Summary' | 'Box Score' | 'Plays' | 'Shots';
 
 export class GameDetailPage {
   readonly tabs: Locator;
