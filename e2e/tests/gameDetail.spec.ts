@@ -20,7 +20,7 @@ test.describe('game detail', () => {
     const detail = new GameDetailPage(page);
     await detail.goto(FINAL_GAME);
 
-    for (const tab of ['Box score', 'Plays', 'Shots', 'Summary'] as const) {
+    for (const tab of ['Box Score', 'Plays', 'Shots', 'Summary'] as const) {
       await detail.openTab(tab);
     }
   });
